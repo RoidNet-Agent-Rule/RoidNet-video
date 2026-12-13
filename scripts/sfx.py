@@ -1,5 +1,5 @@
 import wave,math,random,struct
-SR=44100;DUR=40.0;n=int(SR*DUR)
+SR=44100;DUR=26.6;n=int(SR*DUR)
 buf=[0.0]*n
 def add(t0,sig,gain=1.0):
     i0=int(t0*SR)
@@ -43,16 +43,16 @@ t=0.0
 while t<DUR-0.4:
     add(t,TI,1.0); add(t+0.25,KI,0.55); t+=0.5
 # beat starts (s)
-BEATS=[0.0,2.8,6.2,9.8,13.4,17.0,20.6,24.4,28.0,31.6,35.4]
-SLAM={0,6,11}
+BEATS=[0.0,2.2,5.0,7.4,9.8,12.2,14.6,17.6,20.0,22.0]
+SLAM={0,5,9}
 for i,b in enumerate(BEATS):
     if i>0: add(b-0.02,WH,1.0)
     if i in SLAM: add(b,TH,1.0)
     for w in (0.26,0.37,0.48):
         add(b+w,PO,0.85)
-add(1.70,TH,1.0)      # crack
-add(2.20,KI,0.9)
-add(35.30,TH,0.9)     # close lands
+add(1.35,TH,1.0)      # crack
+add(1.80,KI,0.9)
+add(22.05,TH,0.9)     # close lands
 mx=max(1e-9,max(abs(x) for x in buf))
 sc=0.72/mx
 with wave.open('/tmp/roidmotion/sfx.wav','wb') as w:

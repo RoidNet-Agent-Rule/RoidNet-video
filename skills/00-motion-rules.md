@@ -24,6 +24,14 @@ The first two seconds decide whether anyone watches. Checkable, not a mood:
 - No logo, no intro, no title card before the hook.
 - If the first two seconds could be removed without losing the viewer, they are the wrong two seconds.
 
+## Rule three: vary, always
+
+- **Every video uses at least two treatments from `07-accent-library.md`.** One treatment for a whole video is a rejected look.
+- **The treatments must differ inside the video**, and differ from the video before it. Never the same treatment twice in a row across a run.
+- **Vary the motion too**, from `08-motion-vocabulary.md`. A video that varies accents but repeats one move is still one note.
+- **No move twice in a row inside a video**, and do not open two consecutive videos with the same move.
+- Identity does not change with the variation: one palette, Almarai and Alexandria, flat fields, hard edges.
+
 ## Rules we actually apply
 
 1. **Springs and eased curves, always clamped.** No linear interpolation anywhere. Every interpolate has an easing and clamps at both ends.

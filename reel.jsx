@@ -1,25 +1,23 @@
 import React from 'react';
-import { display, hero, fontFaceCss, PALETTE } from './theme';import{AbsoluteFill,Composition,Img,staticFile,useCurrentFrame,useVideoConfig,registerRoot}from'remotion';
+import { display, hero, fontFaceCss, PALETTE, HIGHLIGHT } from './theme';import{AbsoluteFill,Composition,Img,staticFile,useCurrentFrame,useVideoConfig,registerRoot}from'remotion';
 const { ink: N, violet: V, cyan: C, coral: K, lemon: Y } = PALETTE;
 const L='#D9D5CB';
-const BG=['#EFECE6','#E9E7F6','#E4EEF1'];
+const BG=['#EFECE6','#EFECE6','#EFECE6'];
 const A=s=>({position:'absolute',...s});
 const cl=x=>Math.max(0,Math.min(1,x));
 const eo=t=>t<=0?0:t>=1?1:1-Math.pow(1-t,3);
 const over=t=>{const e=eo(t);return e+Math.sin(Math.PI*Math.min(1,t))*0.07*(1-t)};
 const PHONE='+90 551 018 54 88';
 const BEATS=[
- {d:2.8,in:'slam',bg:BG[0],acc:0,lines:[['ثانية.']],size:152,reg:'kinetic'},
- {d:3.4,in:'mir',bg:BG[1],acc:1,lines:[['ثانية التأخير'],['بموقعك']],size:80,reg:'kinetic'},
- {d:3.6,in:'rise',bg:BG[2],acc:0,lines:[['والزبون لسا'],['عم يستنى']],size:78,reg:'iso'},
- {d:3.6,in:'side',bg:V,acc:1,lines:[['القياس الأول']],size:44,reg:'bento',card:0},
- {d:3.6,in:'drop',bg:V,acc:2,lines:[['ثانية زيادة']],size:44,reg:'bento',card:1},
- {d:3.6,in:'flip',bg:V,acc:2,lines:[['شبكة بطيئة']],size:44,reg:'bento',card:2},
- {d:3.6,in:'slam',dark:1,acc:0,lines:[['هاد فرق'],['على الشاشة']],size:84,reg:'kinetic'},
- {d:3.8,in:'side',bg:BG[0],acc:0,lines:[['تصوير حقيقي']],size:42,reg:'real'},
- {d:3.6,in:'pop',bg:BG[1],acc:1,lines:[['وين بيروح'],['الزبون؟']],size:80,reg:'doodle'},
- {d:3.8,in:'drop',bg:BG[2],acc:2,lines:[['مو عدد الزبائن'],['اللي راحوا']],size:68,reg:'gone'},
- {d:3.8,in:'rise',bg:BG[0],acc:1,lines:[['شوف موقعك'],['بعين الزبون']],size:74,reg:'paper'},
+ {d:2.2,in:'slam',bg:PAPER,acc:0,lines:[['ثانية'],['التأخير']],size:96,hero:0,reg:'kinetic'},
+ {d:2.8,in:'mir',bg:PAPER,acc:0,lines:[['بموقعك'],['والزبون'],['عم يستنى']],size:66,reg:'iso'},
+ {d:2.4,in:'rise',bg:V,acc:0,lines:[['القياس الأول']],size:42,reg:'bento',card:0},
+ {d:2.4,in:'side',bg:V,acc:2,lines:[['ثانية زيادة']],size:42,reg:'bento',card:1},
+ {d:2.4,in:'drop',bg:V,acc:2,lines:[['شبكة بطيئة']],size:42,reg:'bento',card:2},
+ {d:2.4,in:'slam',dark:1,acc:0,lines:[['هاد فرق'],['على الشاشة']],size:76,reg:'kinetic',underline:1},
+ {d:3.0,in:'side',bg:PAPER,acc:0,lines:[['تصوير حقيقي']],size:40,reg:'real'},
+ {d:2.4,in:'pop',bg:PAPER,acc:0,lines:[['وين بيروح'],['الزبون؟']],size:76,reg:'doodle'},
+ {d:2.0,in:'flip',bg:PAPER,acc:0,lines:[['شوف موقعك'],['بعين الزبون']],size:70,reg:'paper'},
  {d:4.6,in:'slam',dark:1,acc:0,lines:[],size:70,reg:'end'}
 ];
 let acc=0;const ST=BEATS.map(b=>{const s=acc;acc+=b.d;return s});
@@ -40,9 +38,9 @@ function ent(kind,p){const e=eo(p);
  return{opacity:cl(p*3),transform:`perspective(800px) rotateX(${(1-e)*90}deg)`}}
 const ACC=[C,V,K];   // cyan is the accent chip; lemon is demoted to highlight bars
 function Chip({c,children}){return <span style={{display:'inline-block',background:ACC[c],color:c===0?N:'#fff',borderRadius:'0.14em',padding:'0 .14em'}}>{children}</span>}
-function Line({words,lt,kind,acc,accentWord}){return <div style={{display:'flex',flexDirection:'row-reverse',justifyContent:'center',flexWrap:'wrap',gap:'0 .2em'}}>
+function Line({words,lt,kind,acc,accentWord,useHero}){return <div style={{display:'flex',flexDirection:'row-reverse',justifyContent:'center',flexWrap:'wrap',gap:'0 .2em'}}>
  {words.map((w,j)=>{const dl=0.26+j*0.11+(kind==='mir'?0.45:0);const st=ent(kind,cl((lt-dl)/0.32));const isAcc=j===accentWord;
-  return <span key={j} style={{display:'inline-block',overflow:kind==='rise'?'hidden':'visible',verticalAlign:'bottom'}}><span style={{display:'inline-block',...st}}>{isAcc?<Chip c={acc}>{w}</Chip>:w}</span></span>})}</div>}
+  return <span key={j} style={{display:'inline-block',overflow:kind==='rise'?'hidden':'visible',verticalAlign:'bottom'}}><span style={{display:'inline-block',...st,...(useHero?{fontFamily:hero(1).fontFamily,fontWeight:hero(1).weight}:{})}}>{isAcc?<Chip c={acc}>{w}</Chip>:w}</span></span>})}</div>}
 const OFF={boxShadow:`12px 12px 0 ${N}`};
 function Iso({lt}){const sk='skewY(-12deg)';return <div style={{position:'relative',width:420,height:330,marginTop:30}}>
  {[{y:0,w:400,h:96,f:'#fff'},{y:96,w:400,h:96,f:L},{y:192,w:400,h:96,f:'#fff'}].map((p,i)=><div key={i} style={{position:'absolute',left:10,top:p.y,width:p.w,height:p.h,background:p.f,border:`5px solid ${N}`,transform:`${sk} translateX(${i*10}px)`,boxShadow:`10px 10px 0 ${N}`}}/>)}
@@ -102,6 +100,7 @@ function Beat({i,lt}){const b=BEATS[i],t=trIn(i,lt),push=1+0.05*cl(lt/b.d);
       <Img src={staticFile('assets/images/page-real.png')} style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'top'}}/></div>
      <div style={{position:'absolute',left:-104,top:420,width:186,height:118,border:`4px solid ${C}`,background:'#fff',overflow:'hidden',boxShadow:`8px 8px 0 ${N}`,transform:`scale(${0.9+0.1*cl((lt-0.9)/0.3)})`}}>
       <Img src={staticFile('assets/images/magnify.png')} style={{width:'100%',height:'100%',objectFit:'cover'}}/></div></div>}
+    {b.underline&&<div style={{marginTop:6,width:'72%',height:10,background:HIGHLIGHT,transform:`scaleX(${cl((lt-0.5)/0.25)})`}}/>}
     {b.reg==='end'&&<div style={{marginTop:18}}><Img src={staticFile('assets/images/wordmark.webp')} style={{width:120}}/></div>}
    </div></div>
   {i===0&&<svg viewBox="0 0 720 1280" style={{position:'absolute',inset:0,width:720,height:1280,fill:'none',stroke:N,strokeWidth:9,strokeLinecap:'round',opacity:cl((lt-1.7)/0.1)}}>
@@ -118,4 +117,4 @@ function Film(){const f=useCurrentFrame(),{fps}=useVideoConfig(),t=f/fps;
  <div style={A({top:42,left:42,fontFamily:display(30).fontFamily,fontWeight:900,fontSize:30,direction:'ltr',color:dk?'rgba(255,255,255,.45)':'rgba(11,16,32,.35)',zIndex:9})}>RoidNet</div>
  <div dir="ltr" style={A({top:44,right:42,fontFamily:display(20).fontFamily,fontWeight:700,fontSize:20,color:dk?'rgba(255,255,255,.75)':'rgba(11,16,32,.55)',unicodeBidi:'isolate',zIndex:9})}>{PHONE}</div>
  </AbsoluteFill>};
-registerRoot(()=> <Composition id="Reel" component={Film} width={720} height={1280} fps={30} durationInFrames={1200}/>);
+registerRoot(()=> <Composition id="Reel" component={Film} width={720} height={1280} fps={30} durationInFrames={798}/>);
