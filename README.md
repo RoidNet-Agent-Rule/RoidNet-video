@@ -2,6 +2,13 @@
 
 The Remotion project that renders RoidNet's vertical videos, plus the style rule sets, the fonts, the colours and the logo.
 
+## Tools
+
+Playwright drives a local Chrome to capture real screenshots and recordings of real sites, so the
+compositions hold real software instead of drawn mockups. GSAP supplies the easings (expo, power4,
+back, sine) that the frame-driven interpolations use. Both are in package.json. Nothing is paid and
+nothing renders off this machine.
+
 Everything here is deterministic: the same source renders the same frames. Nothing calls an external service, and there are no keys, tokens or client data in this repository.
 
 ## What is in it
@@ -18,11 +25,14 @@ scripts/sfx.py          synthesizes the whole sound bed to WAV, no assets needed
 fonts/                  Almarai and Alexandria, with their OFL licence files
 assets/logo/            the wordmark + where it appears
 assets/images/          the real capture and its magnified crop used by the reel
+assets/clips/           three silent 780x1688 screen recordings of roidnet.com, made by rec2.mjs
+                        (normal load, a scroll pass, and one throttled to 400ms / 400KB/s)
+rec2.mjs                records roidnet.com through Chrome DevTools Protocol with a real cursor
+stills.mjs              pulls any number of stills out of the rendered mp4
+rp.mjs                  renders a frame range to a segment, for joining in parts
+skills/09-pace-and-devices.md   pace targets, the counter and underline devices, the stills rule
 assets/patterns/        background patterns as our own CSS and SVG, offline
-components/             GridBackdrop and SplitWords, ready to drop into a beat
-skills/                 the rules (00, 00-graphic-standard), the styles, the craft references
-notes/                  the reference study, its measurements and the nine reference frames
-DECISIONS.md            one line per settled decision, with dates
+skills/                 the six style files and the shared motion rules
 ```
 
 ## How to run it

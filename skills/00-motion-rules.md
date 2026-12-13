@@ -43,6 +43,31 @@ The first two seconds decide whether anyone watches. Checkable, not a mood:
 7. **One theme object** holds colours, easings and spring presets. No hex value, easing or font name is written inside a composition; they come from `colours.ts` and `theme.ts`.
 8. **Render, extract frames, look at them, fix, re-render.** Every time, before anything is delivered. A render nobody looked at is not a render.
 
+## Tools we build with (installed in the repo, 13 Dec)
+
+- **Playwright** (`playwright-core`, driving the local Chrome). The big one. Do not draw a mockup
+  of a site: open the real site headless, inject a real cursor, move it, hover, click, scroll, and
+  record the real UI through CDP `Page.startScreencast` at 780x1688 for a 390x844 viewport. The
+  panels then hold real software, and the overlay motion (cursor travel, hover state, scroll,
+  paint) comes free and honest. Capture three passes: normal, scroll, and throttled
+  (`Network.emulateNetworkConditions`, 400ms latency and 400KB/s) for any slow-load claim.
+- **GSAP** (free for this use). Used for easing, not for timelines: `gsap.parseEase` feeds
+  expo.out, power4.out, back.out and sine.inOut into the frame-driven interpolations, so entrances
+  and camera moves carry weight and settle instead of reading linear. No GSAP timeline is seeked
+  inside a composition; Remotion still owns time.
+- **Not installed, deliberately:** shadcn/Radix and react-three-fiber. Real captures replace most
+  mockups, and the one control panel built by hand reads correctly at this size. Revisit only if a
+  beat needs authentic focus states or real 3D.
+
+## Stills and panels: the software standard
+
+The rule itself is `00-graphic-standard.md`. What follows is the concrete specification for a panel that holds software, and it does not repeat the rule:
+
+- 32px corner radius, a layered soft shadow, a hairline edge, window chrome carrying the real domain.
+- An inner shadow where the content is cropped, so the crop reads as a viewport rather than a cut-out.
+- Real software inside, not a diagram of software: a real capture, or a mockup of the real interface.
+- No collage, no sticky notes, no scribble, no hand-drawn frame, and never a flat rectangle as the main graphic.
+
 ## Numbers we use
 
 - Frames, not seconds, and derived from `fps` from `useVideoConfig()`.

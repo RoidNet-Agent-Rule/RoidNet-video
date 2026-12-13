@@ -1,5 +1,7 @@
 # 12 · GSAP inside Remotion
 
+> **Status, 13 Dec 2026:** in the current build GSAP is used for easing only, through `gsap.parseEase`, and no timeline is seeked inside a composition. The bridge below is kept because it is the correct way to do it if a beat ever needs a real timeline, and because getting it wrong is silent. `00-motion-rules.md` holds the decision.
+
 GSAP is allowed for orchestration we cannot express cleanly with `interpolate`: long nested timelines, per-character text reveals, SVG draw-on. Everything else stays native. Remotion owns time; GSAP only computes state.
 
 ## The bridge

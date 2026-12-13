@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import {bundle} from '@remotion/bundler';
 import {selectComposition,renderStill,renderMedia} from '@remotion/renderer';
-import fs from 'node:fs';
 const [n,mode,seconds,start,end]=process.argv.slice(2);const props={num:+n,sec:+seconds||39,audio:mode==='final',times:fs.existsSync(`interface-marks.json`)?JSON.parse(fs.readFileSync(`interface-marks.json`)):[]};
 fs.mkdirSync('out',{recursive:true});
 const serveUrl=await bundle({entryPoint:'./reel-hookB.jsx',publicDir:'.'});const browserExecutable=process.env.CHROME_BIN||'/usr/bin/google-chrome';const composition=await selectComposition({serveUrl,id:'Reel',inputProps:props,browserExecutable,logLevel:'error'});
