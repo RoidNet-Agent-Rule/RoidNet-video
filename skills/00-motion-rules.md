@@ -51,6 +51,6 @@ The first two seconds decide whether anyone watches. Checkable, not a mood:
 
 ## Not applied
 
-- Background mesh, colour grade overlay, film grain, vignette, glow on the hero element.
+- **The five-layer stack stays banned:** background mesh, grade overlay, film grain, vignette and glow all at once, on every beat. What the graphic standard allows instead, settled 13 Dec 2026: one restrained grade for the whole piece, one real texture layer, neither of them over type, no glow on the hero element. That is a surface, not a stack.
 - Any palette other than the locked five, and any face other than Almarai and Alexandria.
-- Ken Burns on stills: our stills are real captures inside hard frames, and a drifting capture implies a camera we did not have.
+- Ken Burns on stills: our stills are real captures inside panels, and a drifting capture implies a camera we did not have. The camera push happens on the panel, not as a drift across the capture inside it.

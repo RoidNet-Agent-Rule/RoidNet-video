@@ -21,7 +21,7 @@ assets/images/          the real capture and its magnified crop used by the reel
 assets/patterns/        background patterns as our own CSS and SVG, offline
 components/             GridBackdrop and SplitWords, ready to drop into a beat
 skills/                 the rules (00, 00-graphic-standard), the styles, the craft references
-notes/                  the reference study and its measurements
+notes/                  the reference study, its measurements and the nine reference frames
 DECISIONS.md            one line per settled decision, with dates
 ```
 

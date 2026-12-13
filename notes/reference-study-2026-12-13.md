@@ -26,7 +26,11 @@ The TikTok the owner set as the standard, measured frame by frame. This is the e
 - **Real screenshots plus generated mockups, no photographs.** Evidence beats stock imagery; where a real capture does not exist, a generated mockup of the real interface is allowed, and a photograph never is.
 - **Exact loop.** The last frame is the first frame. A rewatch is a seam, not a restart.
 
-## Open items
+## The frames
 
-- The nine reference frames are with the owner and are not in this repo yet. When they arrive they go in `notes/reference-frames/` with the frame numbers these measurements refer to, so the study can be checked against the source.
-- Nothing here was measured by us: the numbers come from the owner's own frame-by-frame pass. If a later measurement disagrees, the newer measurement wins and this file is corrected in place.
+The nine stills are in `reference-frames/`, in the order the owner sent them, with a manifest that carries their sha256 and what to look at in each. They are labelled by beat and **carry no timecodes**: the numbers above describe the piece as a whole. If timecodes arrive, they are added to the manifest and this file is corrected in place.
+
+## Provenance
+
+- Every measurement above is the owner's own frame-by-frame pass, sent 13 Dec 2026. We did not re-measure.
+- If a later measurement disagrees, the newer measurement wins and this file is corrected here, not in a new file.
