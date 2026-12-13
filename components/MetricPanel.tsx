@@ -57,7 +57,7 @@ export const MetricPanel: React.FC<{
 
         <Group align="baseline" gap={8}>
           <Text style={{ ...display(96), color: PALETTE.ink, lineHeight: 1 }}>{figure}</Text>
-          {unit ? <Text style={{ ...display(52), color: PALETTE.ink, lineHeight: 1 }}>{unit}</Text> : null}
+          {unit ? <Text style={{ ...display(60), color: PALETTE.ink, lineHeight: 1 }}>{unit}</Text> : null}
         </Group>
 
         <div style={{ height: 220, clipPath: `inset(0 ${Math.max(0, 100 - eased * 100)}% 0 0)` }}>
