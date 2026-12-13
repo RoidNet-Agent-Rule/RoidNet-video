@@ -153,3 +153,21 @@ stroke either. The next thing to try is drawing the chevron and the slash as a s
 
 Final state of the fit: lockup **0.882**, `<` 0.874, `/>` 0.778, `R` 0.92, `N` 0.92, `t` 0.97, `i` 0.95,
 `d` 0.90, `o` 0.85, `e` 0.82.
+
+## The light-field colourway (added 13 Dec 2026, pending the owner's nod)
+
+Checked on the field the film actually uses, warm paper `#EFECE6`, at 900px:
+
+| Variant | What happens on cream |
+|---|---|
+| `roidnet-logo-colour-transparent.svg` | **the white "Net" disappears.** White on cream measures 1.18:1, so the mark reads as "Roid" plus brackets. This is the same failure the 180x33 wordmark has. |
+| `roidnet-logo-mono-black.svg` | legible (16.06:1) but it loses the two-tone reading that makes the mark |
+| `roidnet-logo-colour-paper.svg` | blue "Roid" at 2.49:1 and ink "Net" at 16.06:1, so the two-tone reading survives and every letter is legible |
+
+So the transparent full-colour variant is the **dark-field** asset, not the film's asset. On paper the
+film should use `roidnet-logo-colour-paper.svg`, which is the same geometry with the white group
+replaced by ink `#0B1020`.
+
+This is a colourway, not a redraw: no coordinate changed. It needs his nod because it adds a fourth
+colour state to the brand, and if he would rather the mark only ever appear as blue-and-white on navy,
+then on paper the right answer is `roidnet-logo-mono-black.svg` or the tile, not this file.
