@@ -93,6 +93,21 @@ Use the pattern library in `references/motion-patterns.md`. Summary of rules:
 - **Banned in this house:** light sweeps and sheens, camera shake, oscillation. If a pattern list
   offers them, it is older than this file.
 
+## Narration voice
+
+The voice is **Sadachbia**. Not a candidate, not a per-video choice.
+
+- **The read**, verbatim: "Hype reel narration in Levantine Arabic: high energy, punchy, driving
+  rhythm, hard stress on the key words, an audible smile, rising into the questions, zero monotone,
+  quick between beats."
+- **The script stays his Levantine Arabic**, as he writes it. It is never translated into Modern
+  Standard Arabic.
+- **One take for the whole script.** Lines are cut out of it by silence, never generated one by one.
+- **Gate:** a film with a different voice, or with a flat read, does not ship.
+
+Charon is out. He rejected it twice tonight as not the RoidNet voice, and rejected a calm MSA read of
+it as not energetic.
+
 ## 7. Sound design
 
 Sound is half the quality. Plan it as a track list, not an afterthought.
@@ -143,6 +158,23 @@ Then: color tokens used, font and sizes, music direction with BPM, SFX list, and
 - No grey placeholder bars; every small line is real Arabic.
 - Above 1.6 change events per second.
 - Nothing cropped; the frame was frozen and looked at.
+
+## Measured gates
+
+Numbers, measured on this machine. A cut that misses one does not ship. They are not taste, they are
+what a rejected cut cost us.
+
+| Gate | Reference | Pass |
+|---|---|---|
+| Change events per second | 1.84 on the reference cut, 0.42 on the flat version | above 1.6 |
+| Headline width against the reference width | ratio 1.00 | at or above 0.99 |
+| Worst word offset against the line onsets | 100ms window | inside 100ms |
+
+- Change events are counted on the rendered frames, not on the shot list.
+- The width ratio runs against the face the composition actually uses, measured in the renderer. A font
+  that loaded somewhere in the page proves nothing.
+- The offset is the worst word in the piece against the onset of its line.
+- Violet and sheen are history, not rules: both were tried and rejected on sight.
 
 ## 11. Frame rules that are not negotiable
 

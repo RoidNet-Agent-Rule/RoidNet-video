@@ -29,50 +29,37 @@ One line per decision, newest last, with the date it was settled and where it li
 | 13 Dec 2026 | The 17-beat 28.57s cut is the reel of record. `reel.jsx` from the content agent's evening bundle replaces the 18-beat version, and its speed budget (180-200ms entrances, 50ms word stagger, camera resolved by about 0.34 of the beat, hard-cut exits, nothing under 0.8s or over 3s) is now a section of `skills/00-motion-rules.md`. Those numbers override the older 110ms stagger and 260ms entrance. | `reel.jsx`, `skills/00-motion-rules.md` |
 | 13 Dec 2026 | Tailwind is in, deliberately: tailwindcss 4.3.5 through `@remotion/tailwind-v4`'s webpack override, preflight never imported, and the only CSS file is `components/tailwind.css`, imported by the components that use utilities. The Tailwind-first galleries are unblocked. | `skills/15-libraries.md`, `components/tailwind.css` |
 | 13 Dec 2026 | `MetricPanel`'s chart takes a 44px margin on both sides so the first and last x-axis labels sit inside the card. The draw-on is complete by frame 20, so the last frame is the one that used to clip. | `components/MetricPanel.tsx` |
-| 13 Dec 2026 | The narration voice is Charon, always, for every RoidNet video, delivered with young creator energy: punchy and driving, quick but every word clear, strong stress on the key words, an audible smile, momentum forward, questions lifting. The whole script is generated as ONE take, never line by line, and lines are cut out of it by silence. Fast-and-flat, intimate-whisper and line-by-line generation are rejected. Full text below the table. | `DECISIONS.md`, `skills/17-voice-and-narration.md` |
+| 13 Dec 2026, 23:58 | The narration voice is Sadachbia, always, for every RoidNet video, in an energetic reel read: high energy, punchy, driving rhythm, hard stress on the key words, an audible smile, rising into the questions, zero monotone, quick between beats. The script stays his Levantine Arabic, never translated into MSA. The whole script is one take, never line by line. Full text below the table. | `DECISIONS.md`, `SKILL.md` |
 
 ## Detail: the incoming decisions, kept in full
 
-## D1 · The narration voice is Charon, always
+## D1 · The narration voice is Sadachbia
 
-**Settled:** 13 December 2026, in his words: «Charon — احفظ هذا بسكريبت تبعنا كمان». Corrected the same
-evening at 20:44, after the doorway piece was rejected on the read.
+**Settled:** 13 December 2026, after he rejected the Charon narration twice in one night, then picked
+the Sadachbia read by number, then said «سجلها بالسكيلز الدائمي».
 
-The rule has three parts. All three are required: each one missing is a mistake that broke the last
-piece.
+**1. Voice: Sadachbia.** Not a per-video choice, not a template variable, not something to test again.
+A script, a mux note or a render brief that names any other voice is wrong before it starts.
 
-**1. Voice: Charon, always.** Not a per-video choice, not a template variable, not something to test
-again. A script, a mux note or a render brief that names any other voice is wrong before it starts.
+**2. The read.** Energetic reel delivery, verbatim:
 
-**2. Delivery direction.** Young creator energy for a short video: punchy and driving, quick but every
-word clear, strong stress on the key words, an audible smile, momentum that pulls the viewer forward,
-questions lifting at the end. This is his pick, 13 Dec 20:44.
+> Hype reel narration in Levantine Arabic: high energy, punchy, driving rhythm, hard stress on the key
+> words, an audible smile, rising into the questions, zero monotone, quick between beats.
 
-**3. One clip for the whole script.** Every line is generated as a single take, never line by line.
-Splitting the script into separate calls strips the prosody, and the result sounds like a narrator who
-does not understand the text. Individual lines are only ever cut out of one take by silence; they are
-never generated separately.
+**3. The script stays his Levantine Arabic**, as he writes it. It is not translated into Modern
+Standard Arabic. Short colloquial clauses (عم، بي، هلأ، هون، هاد), no word a Levantine speaker would
+not say out loud.
 
-**Not to be used, rejected by him on 13 Dec 2026:**
+**4. One clip for the whole script.** Every line is generated as a single take, never line by line.
+Lines are only ever cut out of that take by silence.
 
-- **Fast and flat.** Speed with no stress and no shape. Rejected 20:44.
-- **Intimate whisper.** Close, quiet, ASMR-adjacent. Rejected 20:44.
-- **Line-by-line generation.** Any pipeline that calls the voice once per line. Rejected 20:41, and it
-  is the one that produced a narrator who does not understand the text.
+**Gate:** no film ships with a different voice, or with a flat read.
 
-**Why:** the doorway piece was rejected on the voice alone, twice in one evening: first the read
-(«الصوت سيء جدا، استخدم الأصوات اللي كنا نستخدمها»), then the delivery after the read was corrected.
-Reversing it costs a full re-record and a re-mux of the whole piece.
-
-**What this changes in practice:**
-
-- The script is written for that read: short Levantine clauses, colloquial forms (عم، بي، هلأ، هون،
-  هاد), no words a Levantine speaker would not say out loud.
-- The mux note names Charon and carries the delivery line above. It is copied, not retyped.
-- One generation call per piece, the whole script in order. The cut takes the lines out of that take.
-- Line lengths are written to the read: about 1.2s per phrase, and the on-screen type is a shortened
-  version of the spoken line, never a transcript of it.
-- A voice test is not run again. Charon is not a candidate; it is the voice.
+**Why, and what was wrong before.** The read he was asking for all along was energetic reel delivery.
+Charon was rejected twice tonight as not the RoidNet voice («هذا غير صوتنا يا اخي», «غير صوت رويدنت»),
+and a calm MSA read of the same voice was then rejected as not energetic («طريقة الإلقاء مو حماسية»).
+The earlier answer kept the voice and changed only the delivery, and it kept the register in MSA,
+which is the second half of what was wrong. Reversing it costs a full re-record and a re-mux.
 
 | 13 Dec 2026 | Every Arabic caption line inside a panel is set `dir="rtl"` with `unicodeBidi: 'plaintext'` and written in logical order, so the number falls to the left edge by itself. Without it the Latin and digit runs sit in LTR order and the sentence reads backwards, even when the header line above looks right. Units next to a figure are set at roughly a third to a half of the numeral's cap height, baseline-aligned, same weight family. | `components/MetricPanel.tsx`, `components/RingStat.tsx` |
 | 13 Dec 2026 | The ring stat sizes its label by measurement, not by hand: the string is fitted to 74% of the ring's inner diameter (outer radius minus half the stroke), with the model width and `fitText` both bounding the size, and the size computed from the final value so the type never resizes mid-draw. `100.0%` and `9.9%` both sit inside with clearance, and any next number does too. | `components/RingStat.tsx` |

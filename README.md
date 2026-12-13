@@ -32,7 +32,7 @@ assets/clips/           three silent 780x1688 screen recordings of roidnet.com, 
 rec2.mjs                records roidnet.com through Chrome DevTools Protocol with a real cursor
 stills.mjs              pulls any number of stills out of the rendered mp4
 rp.mjs                  renders a frame range to a segment, for joining in parts
-DECISIONS.md            settled series decisions, each one a rule (D1: the voice is Charon)
+DECISIONS.md            settled series decisions, each one a rule (D1: the voice is Sadachbia)
 assets/patterns/        background patterns as our own CSS and SVG, offline
 assets/audio/           the audio masters for the cut: t03.wav the voice, outro.wav the close, sfx.wav the bed
 ```
@@ -49,7 +49,7 @@ npm run render:reel -- 1 video 40 0 599    # frames 0-599 of the reel
 
 Each runner writes an mp4 next to the project. Frames are rendered at 720x1280 and scaled 1.5x on output, so the master is 1080x1920.
 
-The audio masters are in `assets/audio/`: `t03.wav` is the voice for the cut it belongs to, `outro.wav` the spoken close, and `sfx.wav` the generated bed, which `npm run sound` can rebuild. They are stored because the voice cannot be regenerated from anything else here. Supply them at mux time; nothing renders audio into the composition by itself. Sound design is generated:
+The audio masters are in `assets/audio/`. They are the pre-decision takes: Charon in Modern Standard Arabic, kept as the record of the cuts they belong to, not as the voice. The voice is Sadachbia in an energetic Levantine read, per `SKILL.md` and D1. `sfx.wav` is the generated bed, which `npm run sound` can rebuild. They are stored because the voice cannot be regenerated from anything else here. Supply them at mux time; nothing renders audio into the composition by itself. Sound design is generated:
 
 ```bash
 npm run sound            # writes sfx.wav (heartbeat bed, whooshes, thuds, pops)
