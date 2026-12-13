@@ -1,6 +1,6 @@
 # Reference study, 13 Dec 2026
 
-The TikTok the owner set as the standard, measured frame by frame. This is the evidence behind `00-graphic-standard.md` and `13-hook-and-loop.md`; the numbers are the target, not an opinion.
+The TikTok the owner set as the standard, measured frame by frame. This is the evidence behind the frame rules and the measured gates in `SKILL.md`; the numbers are the target, not an opinion.
 
 ## The measurements
 

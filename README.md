@@ -69,28 +69,12 @@ Then run the loudness pass from the sound section of `SKILL.md`: two-pass loudno
 5. Render, extract frames, look at them, fix, re-render. Then mux the voice, then loudnorm.
 6. Deliver a master plus a frame sheet. Nothing is published from this repo.
 
-## Where each style is used
-
-The six styles are vocabulary, not templates. A piece uses two to four of them, and the transition carries the change of treatment.
-
-| Style | Used for | In the current reel |
-|---|---|---|
-| 01 Kinetic Typography | hooks, the key claim, any beat where one word is the whole point | 0.0-6.2 and the dark beat at 17.0-20.6 |
-| 02 Bento Grid UI | measured figures, comparisons, product states | 9.8-17.0, the 0.23s / 1.15s / 2.64s cards |
-| 03 Paper Collage and Cutout | the ask, a turn in the argument, anything that wants material weight | 31.6-35.4 |
-| 04 Documentary Map and Data | place and quantity, only with real sourced data | not used in the current reel: no geography in that topic |
-| 05 Flat Isometric Depth | structure, layers, "how this is put together" | 6.2-9.8, the waiting visitor |
-| 06 Doodle and UI Sketch | thinking out loud, what is missing, what is not on screen | 24.4-31.6 |
-| real capture (not a style) | proof, always in a light frame labelled real, enlargement cropped from the same frame | 20.6-24.4 |
-
 ## Fonts
 
-Two families, two variables in `theme.ts`:
-
-- `DISPLAY_FONT` = Almarai ExtraBold, the video face, used very large.
-- `HERO_FONT` = Alexandria Black, for the big words only.
-
-Switching either is one line in `theme.ts` and a re-render. Captions stay on Almarai, which is the readable one at size. Licence files sit beside the binaries in `fonts/`; both are SIL OFL 1.1 from Google Fonts.
+One face, one variable in `theme.ts`: `DISPLAY_FONT` = Alexandria Black, used at every size. `HERO_FONT`
+is the same face. There is no second family and no fallback chain: `components/FontGate.tsx` fails the
+render when the face the composition actually uses does not measure as Alexandria. The licence file
+sits beside the binary in `fonts/`, SIL OFL 1.1 from Google Fonts.
 
 ## Colours
 

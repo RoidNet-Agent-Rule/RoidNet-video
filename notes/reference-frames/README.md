@@ -1,6 +1,6 @@
 # Reference frames
 
-Nine stills from the reference TikTok the owner set as the standard, in the order he sent them. They are the evidence behind `../reference-study-2026-12-13.md` and `../../skills/00-graphic-standard.md`.
+Nine stills from the reference TikTok the owner set as the standard, in the order he sent them. They are the evidence behind `../reference-study-2026-12-13.md` and the frame rules in `../../SKILL.md`.
 
 | File | Beat, as labelled by the sender | Size | Bytes | sha256 (first 16) |
 |---|---|---|---|---|
@@ -23,5 +23,5 @@ Nine stills from the reference TikTok the owner set as the standard, in the orde
 ## What to look at, in order
 
 1. `01-hook.png` and `09-loop-end.png` together: that pair is the loop rule, and it is checkable by eye.
-2. `04` and `08`: the panel treatment. A rounded panel, a real edge, a soft shadow under it, and real content inside. This is what `00-graphic-standard.md` means by a dimensional panel.
+2. `04` and `08`: the panel treatment. A rounded panel, a real edge, a soft shadow under it, and real content inside. This is what `SKILL.md` means by a dimensional panel.
 3. `07`: type at a size the frame cannot contain, which is the register the style files used to forbid.

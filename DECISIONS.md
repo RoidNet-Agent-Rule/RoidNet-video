@@ -2,6 +2,10 @@
 
 One line per decision, newest last, with the date it was settled and where it lives. This file exists so a new agent can read what is settled without reading the history. When a decision changes, add a new line; do not edit the old one.
 
+**The numbered skill set is deleted.** Rows below that name a `skills/...` path are history: that
+set went in commit `33d0022` and `SKILL.md` is the only rulebook. Read those paths as "the rule that
+was superseded", never as a file to open.
+
 | Date | Decision | Lives in |
 |---|---|---|
 | 13 Dec 2026, 16:41 | Palette locked: paper `#EFECE6`, ink `#0B1020`, violet `#6C3BFF`, cyan `#19D3FF` as the accent, lemon `#FFD84D` demoted to highlight bar or underline, coral `#FF5C39` for shock beats only. Website blue `#0099FF` is not a video colour: ink reads 10.7:1 on cyan against 6.3:1 on it. | `colours.ts`, `skills/07-accent-library.md` |

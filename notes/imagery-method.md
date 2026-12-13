@@ -1,6 +1,6 @@
 # Imagery method: vector UI and real captures
 
-How the reference gets its professional look, and how we build the same way in our stack. This is a note, not a rule file; the rules it produces live in `skills/00-graphic-standard.md` and `skills/11-ui-capture-motion.md`.
+How the reference gets its professional look, and how we build the same way in our stack. This is a note, not a rule file; the rules it produces live in `SKILL.md`.
 
 ## The finding
 
@@ -32,4 +32,4 @@ Vector UI is not a licence to draw a fake product. A panel that shows numbers we
 ## Sources
 
 - The finding comes from the owner's frame-by-frame pass of the reference, recorded in `reference-study-2026-12-13.md`.
-- The capture method comes from `rec.mjs` and `rec2.mjs`, and from `skills/00-motion-rules.md` "Tools we build with".
+- The capture method comes from `rec.mjs` and `rec2.mjs`, and from `SKILL.md`.

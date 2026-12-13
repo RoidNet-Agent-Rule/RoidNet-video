@@ -1,6 +1,6 @@
 # RoidNet motion vocabulary, measured from the references
 
-Built for the rebuild of the rejected piece. Technique only. Our identity stays paper and ink with cyan and violet; nothing here comes from the reference palette.
+Built for the rebuild of the rejected piece. Technique only. Our identity stays navy and paper with cyan as the only accent; nothing here comes from the reference palette.
 
 Every number below is measured from the files listed in section 1 with a frame-differencing rig (30 fps analysis, frame-accurate shot boundaries, per-shot entrance settling, motion energy, audio onset at each cut). Where a number is an estimate or a detector limit, it says so.
 
