@@ -30,7 +30,7 @@ The first two seconds decide whether anyone watches. Checkable, not a mood:
 - **The treatments must differ inside the video**, and differ from the video before it. Never the same treatment twice in a row across a run.
 - **Vary the motion too**, from `08-motion-vocabulary.md`. A video that varies accents but repeats one move is still one note.
 - **No move twice in a row inside a video**, and do not open two consecutive videos with the same move.
-- Identity does not change with the variation: one palette, Almarai and Alexandria, flat fields, hard edges.
+- Identity does not change with the variation: one palette, Almarai and Alexandria, dimensional panels, one light direction.
 
 ## Rules we actually apply
 

@@ -1,14 +1,14 @@
 # 11 · Capture motion
 
-Our real-capture beats put a genuine screenshot inside a hard frame. The capture never drifts, tilts or blurs: `00` forbids Ken Burns on stills, because a drifting capture implies a camera we did not have. What moves is what a person does with the phone: scroll, tap, point.
+Our real-capture beats put a genuine capture inside a dimensional panel. The capture is **fixed inside its panel**: it never drifts, tilts or scales relative to the frame it sits in, because a capture that swims inside its own frame implies a camera we did not have. What moves is the stage: the whole composition pushes, pulls or drifts, and the panel travels with it. Inside the panel, what moves is what a person does with the phone: scroll, tap, point.
 
-## The frame comes first
-- A light frame, 4px ink border, 12px hard offset shadow, no blur.
-- The frame is static for the whole beat. Only the content inside it moves.
-- Never scale the frame to fake depth. If it should be smaller, it is smaller.
+## The panel and the stage
+- A dimensional panel: hairline edge, layered soft shadow, rim light (`00-graphic-standard.md`). The old hard-offset frame is retired.
+- The capture is locked to the panel. The stage moves and the panel moves with it; the capture never moves relative to the panel.
+- Never scale the panel to fake depth. If it should be smaller, it is smaller, and the camera push is what gives the stage its depth.
 
 ## C1 scroll reveal
-- The image is taller than its window. Translate the image inside an `overflow:hidden` window from 0 to -N px over the beat, ease-in-out, clamped.
+- The image is taller than its window. Translate the image inside an `overflow:hidden` window from 0 to -N px over the beat, ease-in-out, clamped. This is the site's own scroll being reproduced, not a drift: it reads as a page moving under a finger, and it is the one movement allowed inside the panel.
 - 90 to 140px of travel per beat. More reads as a different page, not a scroll.
 
 ## C2 cursor or finger

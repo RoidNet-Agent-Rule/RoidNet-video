@@ -19,7 +19,7 @@ export const COLOURS = {
   ink: {
     hex: '#0B1020',
     name: 'Ink',
-    rule: 'All type on a light field, the dark beat field, every hard offset and hard edge, and the phone number.',
+    rule: 'All type on a light field, the dark beat field, the shadow under every panel, the hairline edge of a panel, and the phone number.',
   },
   violet: {
     hex: '#6C3BFF',
@@ -57,8 +57,10 @@ export const INK_CONTRAST = { cyan: 10.7, lemon: 13.7, websiteBlue: 6.3 } as con
 
 /** Flat discipline, also from 16:41. Nothing in the video may break these. */
 export const SURFACE_RULES = [
-  'Solid fields only, one colour per surface.',
-  'Hard edges. No gradients, no glow, no streaks, no soft shadows.',
-  'Depth comes from hard ink offsets, never from blur.',
-  'Motion comes from type and cuts, not from moving colour.',
+  'One colour per surface. A surface is a field or a panel, never a gradient.',
+  'Every graphic is a dimensional panel: a hairline edge, a layered soft shadow in ink, and a rim light where the light catches the edge. No gradients, no glow, no streaks.',
+  'Depth comes from the panel, its shadow and its edge. A hard ink offset stays legal for type and for the chip, never as the only depth on a graphic.',
+  'The camera never parks: a slow push, pull or drift on every beat. The capture stays fixed inside its panel while the stage moves.',
+  'Motion comes from type, panels and the camera, not from moving colour.',
+  'One light direction for the whole piece. Every shadow falls the same way.',
 ] as const;

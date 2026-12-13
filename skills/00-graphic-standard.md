@@ -37,5 +37,5 @@ A beat that fails one of these is not shipped, whatever else it gets right.
 ## Collisions this file creates, still to be settled by the owner
 
 - `00-motion-rules.md` "Not applied" bans colour grade, grain, vignette and glow; the reference study uses a graded, textured surface. Grading is not the same as the banned five-layer stack, but the wording needs to change.
-- `01-Kinetic-Typography.md` and the other style files say "solid fields, hard edges, no soft shadows". That is the rejected look and contradicts this file.
-- `01` says "real captures only, never a fabricated interface"; the reference study has generated UI mockups next to real screenshots. One of the two has to move.
+- `01`, `02`, `04` and `05` were rewritten to this file on 13 Dec 2026: the surface rule now requires a dimensional panel, the footage rule allows mockups of the real interface, and the camera rule replaced "camera locked". `03` and `06` were retired instead, because collage and hand-drawn scribble are the look that was rejected.
+- `colours.ts` `SURFACE_RULES` carried the old flat wording and is read by a build, so it was brought in line on 13 Dec 2026. It is the copy that wins in practice, which is why it is now the same text as this file rather than a summary of it.

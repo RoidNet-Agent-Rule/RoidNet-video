@@ -7,7 +7,7 @@ Background patterns as our own files. The vocabulary comes from the Toolsti gene
 - **Palette only.** Paper `#EFECE6` field, ink, violet or cyan lines. No new colours, no gradient blends. A pattern is a tint of a palette colour, nothing more.
 - **Opacity ceiling.** Lines and dots stay at or under 0.22 alpha. Above that the pattern starts competing with the type, which is the one thing that cannot lose.
 - **Type wins the test.** Every pattern is shown with the same line over it before it is allowed into a beat. If the ink word is not instantly readable at 480px wide, the pattern is out.
-- **Flat.** These are CSS gradients and flat SVG strokes. No blur, no glow, no soft shadow. A pattern is a surface, not lighting.
+- **A surface, not lighting.** These are CSS gradients and flat SVG strokes with no shadow of their own. A panel placed on one still casts its own shadow; the pattern never does.
 
 ## Files
 
