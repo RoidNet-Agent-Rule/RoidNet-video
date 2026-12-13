@@ -26,6 +26,15 @@ The TikTok the owner set as the standard, measured frame by frame. This is the e
 - **Real screenshots plus generated mockups, no photographs.** Evidence beats stock imagery; where a real capture does not exist, a generated mockup of the real interface is allowed, and a photograph never is.
 - **Exact loop.** The last frame is the first frame. A rewatch is a seam, not a restart.
 
+## Why it looks professional: the imagery method
+
+The thing that separates that piece from ours is not the palette or the easing, it is the imagery. It uses **no photographs and no generated pictures at all**. Its imagery is exactly two kinds:
+
+1. **UI drawn in code, as vector.** Panels, windows, rows, chips, bars, the counter, the cursor.
+2. **Real screenshots and real recordings of real pages.**
+
+All motion is laid over those two. Nothing is a flat drawn shape pretending to be an object, and nothing is a compressed photograph pretending to be evidence. That is the method, and `imagery-method.md` says how we build the same way in our stack.
+
 ## The frames
 
 The nine stills are in `reference-frames/`, in the order the owner sent them, with a manifest that carries their sha256 and what to look at in each. They are labelled by beat and **carry no timecodes**: the numbers above describe the piece as a whole. If timecodes arrive, they are added to the manifest and this file is corrected in place.
