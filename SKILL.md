@@ -80,6 +80,27 @@ Every beat contains: one headline (2-5 words), one supporting visual element, on
 - Use Modern Standard Arabic for all copy. Keep sentences short, no tashkeel unless required.
 - No English fallback face. If a Latin line is needed it is set in Alexandria too.
 
+## Type in motion (hard gate)
+
+Every word that appears has to visibly change while it is on screen: grow, shrink, change colour, flip,
+get underlined, get framed. A word that lands and then sits is a fail, not a style choice.
+
+Run these three checks on your own render before it leaves:
+
+| Check | Pass | Fail |
+|---|---|---|
+| A word held still | every word changes at least once while it is on screen | any word lands and holds unchanged |
+| Change-event rate, counted on the rendered frames | above **1.6 per second** (the reference cut measures 1.84) | 1.6 or below |
+| Longest static hold anywhere in the piece | under 0.4s | 0.4s or more |
+
+- The floor is 1.6 change events per second. Count them on the rendered frames, not on the shot list:
+  each entrance, scale, colour change, flip, underline, frame, cut, camera move and panel change counts
+  once.
+- **Nothing is allowed to sit still on screen at any point in the piece.** Not the background, not a
+  panel, not the logo.
+- Speed is the point. The doorway piece was rejected for slowing down: too slow, and he asked for much
+  faster. When in doubt, take the faster read. That film is closed and is not a reference for pacing.
+
 ## 6. Motion language
 
 Use the pattern library in `references/motion-patterns.md`. Summary of rules:
@@ -156,7 +177,9 @@ Then: color tokens used, font and sizes, music direction with BPM, SFX list, and
 - Text stays inside safe margins.
 - Ends with one clear CTA and the RoidNet mark.
 - No grey placeholder bars; every small line is real Arabic.
-- Above 1.6 change events per second.
+- Above 1.6 change events per second, counted on the rendered frames.
+- No word lands and holds: every word visibly changes while it is on screen.
+- No static hold anywhere in the piece reaches 0.4s.
 - Nothing cropped; the frame was frozen and looked at.
 
 ## Measured gates
