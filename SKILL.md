@@ -101,6 +101,32 @@ Run these three checks on your own render before it leaves:
 - Speed is the point. The doorway piece was rejected for slowing down: too slow, and he asked for much
   faster. When in doubt, take the faster read. That film is closed and is not a reference for pacing.
 
+## Data in motion (required ingredient)
+
+A video is not words only. Every video carries data motion: numbers that appear and animate, charts
+and graphs that rise and fall, lines and arrows that draw and keep moving. Word play alone is not
+enough. His words: "ليس فقط اللعب بالكلمات بشكل دائم، بل اللعب ايضا بالمخططات والرسوم البيانية والارقام
+والتنازلية والتصاعدية. كل الفيديوهات يجب ان تحتوي على هذه".
+
+**Pass/fail:** a piece with no animated data element fails. Every piece has at least one of these, and it
+moves:
+
+| Element | What it does on screen | Reach for |
+|---|---|---|
+| Counter | counts up or down to the figure, ticks while it runs | Recharts label, `@remotion/layout-utils` `fitText` so it never overflows, gsap easing |
+| Chart or graph | a series rises or falls, bars grow, a line draws across | Recharts |
+| Line or arrow | draws along its own length and keeps drifting, points at the thing | `@remotion/paths` |
+| Marked figure | a hand-drawn circle, underline or box lands on the number | `@remotion/rough-notation` |
+| Shape | badge, blob, ring or bracket builds and pulses | `@remotion/shapes` |
+| Looping mark | a small animated icon that loops while the beat holds | `@remotion/lottie` |
+| Panel | the data sits in a real dimensional panel, not on bare ground | `@mantine/core`, `components/` |
+
+- Use the libraries already installed. Do not hand-roll a chart, a path draw or a counter when a library
+  in this repo does it, and do not add a dependency to avoid one that is already here.
+- The data element obeys the same pace gate as the type: it moves on the change-event floor, and it never
+  sits still.
+- Numbers are real or clearly framed as a simulation. Never invent a statistic and present it as fact.
+
 ## 6. Motion language
 
 Use the pattern library in `references/motion-patterns.md`. Summary of rules:
@@ -180,6 +206,7 @@ Then: color tokens used, font and sizes, music direction with BPM, SFX list, and
 - Above 1.6 change events per second, counted on the rendered frames.
 - No word lands and holds: every word visibly changes while it is on screen.
 - No static hold anywhere in the piece reaches 0.4s.
+- At least one animated data element: a counter, a chart, a drawn line or arrow, a marked figure.
 - Nothing cropped; the frame was frozen and looked at.
 
 ## Measured gates
