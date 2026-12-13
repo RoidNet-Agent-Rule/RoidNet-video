@@ -62,7 +62,7 @@ export const MetricPanel: React.FC<{
 
         <div style={{ height: 220, clipPath: `inset(0 ${Math.max(0, 100 - eased * 100)}% 0 0)` }}>
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} margin={{ top: 8, right: 14, bottom: 0, left: 14 }}>
+            <AreaChart data={data} margin={{ top: 8, right: 44, bottom: 0, left: 44 }}>
               <defs>
                 <linearGradient id="metricFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor={PALETTE.cyan} stopOpacity={0.45} />

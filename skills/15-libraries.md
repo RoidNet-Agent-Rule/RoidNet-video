@@ -46,15 +46,48 @@ What we surveyed, judged on three things only: does it render as plain HTML/CSS 
 
 `components/MetricPanel.tsx`: a measurement panel with a Mantine card, a Mantine progress bar and a Recharts area chart, the draw-on driven by `useCurrentFrame`. That is the pattern for every data beat.
 
-## Tailwind: attempted, blocked, reverted (13 Dec 2026)
+## Tailwind: installed and proven (13 Dec 2026)
 
-Adding Tailwind was tried deliberately, so the Tailwind-first galleries could come in.
+The Tailwind-first galleries above are unblocked. The earlier attempt failed for one reason, and it
+was not Tailwind: Remotion does not read `postcss.config.js`. The PostCSS path has to be injected
+through the bundler's webpack override, which is what `@remotion/tailwind-v4` does.
 
-- Installed tailwindcss 3.4.19 with postcss and autoprefixer, `corePlugins.preflight: false` so nothing is reset globally, and `content` limited to `components/`, so it could only ever apply to the components that ask for it.
-- With the PostCSS pipeline in place the Remotion bundle produced no output at all: three runs at 60s, 85s and 100s+ with `postcss.config` in both ESM and CJS form. The same entry point bundles in about 86s without it, so this is the PostCSS/Tailwind path, not a slow machine.
-- Reverted: dependency, configs and the scratch CSS are gone, and the repo builds again. Two components written in that idiom (a bento grid and a ring stat) were **not committed**, because an unverified component is worse than none.
+**How it is wired.** `tailwindcss 4.3.5` with `@remotion/tailwind-v4 4.0.549`, both devDependencies.
+In the bundle call:
 
-Next step for whoever picks this up: prove the bundler runs Tailwind at all on a two-class component before wiring anything from a gallery, then install the galleries on top of that. Until then the Tailwind-first list above stays blocked on a build question, not on a licence.
+    import { enableTailwind } from '@remotion/tailwind-v4';
+    await bundle({ entryPoint: './reel.jsx', publicDir: '.', webpackOverride: enableTailwind });
+
+`enableTailwind` is a webpack config transformer, not a factory: it is passed by reference and never
+called. Calling it throws `Cannot read properties of undefined (reading 'watchOptions')`, because it
+expects the current configuration as its argument.
+
+**Preflight off, without a config file.** v4 configures through CSS, so there is no
+`tailwind.config.js`. `components/tailwind.css` imports the theme and the utilities only:
+
+    @layer theme, base, components, utilities;
+    @import 'tailwindcss/theme.css' layer(theme);
+    @import 'tailwindcss/utilities.css' layer(utilities);
+
+Never `@import 'tailwindcss'`: that is the line that pulls preflight in. The palette and the panel
+radius and shadow are declared once in `@theme`, so a component writes `bg-paper`, `text-ink/70`,
+`rounded-panel`, `shadow-panel` and no hex value.
+
+**Scoped to components.** That CSS file is imported by the components that use utilities and by
+nothing else, so no utility and no reset reaches the rest of the composition.
+
+**Proven, in this order:** a two-class probe (`bg-ink text-paper` renders as an ink field with paper
+type), then the two components below, each rendered at 1080x1920 and looked at. Bundle time with
+Tailwind is about 95s against 86s without it.
+
+**Installed on the back of it:** `components/BentoGrid.tsx` (Magic UI's bento idiom) and
+`components/RingStat.tsx` (Kokonut's metric-card idiom). Both frame-driven, no portals, no client
+state.
+
+**Panel fix in the same commit.** `MetricPanel`'s axis takes a 44px margin on both sides, so the
+first and last x-axis labels sit inside the card instead of being cut by its edge. The draw-on
+completes by frame 20, so frame 45 and the last frame render identically; the last frame is the one
+that used to clip.
 
 ## Sources
 
