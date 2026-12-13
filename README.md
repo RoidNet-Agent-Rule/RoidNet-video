@@ -19,7 +19,8 @@ fonts/                  Almarai and Alexandria, with their OFL licence files
 assets/logo/            the wordmark + where it appears
 assets/images/          the real capture and its magnified crop used by the reel
 assets/patterns/        background patterns as our own CSS and SVG, offline
-skills/                 the six style files and the shared motion rules
+components/             GridBackdrop and SplitWords, ready to drop into a beat
+skills/                 the style files, the shared motion rules, the craft references
 ```
 
 ## How to run it
