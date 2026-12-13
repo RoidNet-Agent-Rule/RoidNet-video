@@ -23,6 +23,20 @@ const SH2 = '0 20px 44px rgba(11,16,32,.20), 0 6px 14px rgba(11,16,32,.11)';
 const HAIR = '1px solid rgba(11,16,32,.09)';
 const PHONE = '+90 551 018 54 88';
 
+/* ---------------- backgrounds: never the same two beats in a row ---------------- */
+const BGK = ['grid', 'wash', 'stripes', 'ghost'];
+function Bg({ kind, cam }) {
+  if (kind === 'ink') return <div style={A({ inset: 0, background: N })}>
+    <div style={A({ inset: -60, backgroundImage: 'radial-gradient(rgba(255,255,255,.10) 1.8px, transparent 1.8px)', backgroundSize: '44px 44px', transform: cam })} />
+    <div style={A({ inset: 0, background: 'radial-gradient(90% 60% at 50% 0%, rgba(25,211,255,.16) 0%, rgba(11,16,32,0) 70%)' })} />
+  </div>;
+  if (kind === 'wash') return <div style={A({ inset: 0, background: 'radial-gradient(90% 60% at 78% 6%, #FFFFFF 0%, #F4F0E9 38%, #E2DCD0 100%)' })}>
+    <div style={A({ inset: -120, background: 'radial-gradient(45% 35% at 18% 88%, rgba(108,59,255,.16) 0%, rgba(108,59,255,0) 70%)', transform: cam })} />
+  </div>;
+  if (kind === 'stripes') return <div style={A({ inset: -80, backgroundImage: 'repeating-linear-gradient(115deg, rgba(11,16,32,.10) 0 3px, transparent 3px 36px)', transform: cam })} />;
+  if (kind === 'ghost') return <div style={A({ inset: -60, backgroundImage: 'radial-gradient(rgba(108,59,255,.26) 2.6px, transparent 2.6px)', backgroundSize: '54px 54px', transform: `scale(1.08) ${cam}` })} />;
+  return <div style={A({ inset: 0, backgroundImage: 'radial-gradient(rgba(11,16,32,.17) 1.7px, transparent 1.7px)', backgroundSize: '40px 40px', transform: cam })} />;
+}
 /* ---------------- panels ---------------- */
 function Panel({ w, h, style, children, dark }) {
   return <div style={{ width: w, height: h, borderRadius: 32, background: dark ? N : '#fff', boxShadow: SH, border: dark ? '1px solid rgba(255,255,255,.09)' : HAIR, overflow: 'hidden', position: 'relative', ...style }}>{children}</div>;
@@ -122,6 +136,77 @@ function DelayPanel({ lt, w = 560, on, chip }) {
     </div>
   </Panel>;
 }
+/* ---------------- vector: three dials (circles, not another row of rectangles) ---------------- */
+function Dials({ lt }) {
+  const rows = [['0.23', C, 'بدون تأخير', 92], ['1.15', K, 'ثانية مصطنعة', 118], ['2.64', V, 'شبكة بطيئة', 146]];
+  return <div style={{ display: 'flex', gap: 22, alignItems: 'flex-end', justifyContent: 'center' }}>
+    {rows.map((r, i) => {
+      const p = ease('back', (lt - 0.08 - i * 0.09) / 0.45);
+      const d = r[3];
+      const c = Math.PI * (d - 22);
+      return <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, transform: `scale(${p})`, opacity: cl(p * 2) }}>
+        <div style={{ position: 'relative', width: d, height: d, borderRadius: 99, background: '#fff', boxShadow: SH, border: HAIR }}>
+          <svg width={d} height={d} style={{ position: 'absolute', inset: 0 }}>
+            <circle cx={d / 2} cy={d / 2} r={(d - 22) / 2} fill="none" stroke="#EDEAE3" strokeWidth="11" />
+            <circle cx={d / 2} cy={d / 2} r={(d - 22) / 2} fill="none" stroke={r[1]} strokeWidth="11" strokeLinecap="round"
+              strokeDasharray={c} strokeDashoffset={c * (1 - ease('out', (lt - 0.18 - i * 0.09) / 0.6) * 0.92)} transform={`rotate(-90 ${d / 2} ${d / 2})`} />
+          </svg>
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div dir="ltr" style={{ ...hero(d > 130 ? 40 : 33), color: N, lineHeight: 1 }}>{r[0]}<span style={{ fontSize: 0.5 * (d > 130 ? 40 : 33), color: 'rgba(11,16,32,.55)' }}>s</span></div>
+          </div>
+        </div>
+        <div style={{ ...display(18), fontSize: 18, color: 'rgba(11,16,32,.58)' }}>{r[2]}</div>
+      </div>; })}
+  </div>;
+}
+/* ---------------- vector: ruler strip ---------------- */
+function Ruler({ lt, w = 580 }) {
+  const p = ease('out', lt / 0.42);
+  const mx = 3;
+  return <Panel w={w} h={196}>
+    <Chrome label="الزمن على الشاشة" />
+    <div style={{ padding: '30px 30px 0', direction: 'rtl' }}>
+      <div style={{ position: 'relative', height: 4, background: '#EDEAE3', borderRadius: 99 }}>
+        <div style={{ position: 'absolute', inset: 0, width: `${p * 100}%`, background: 'rgba(11,16,32,.22)', borderRadius: 99 }} />
+        {[[0.23, C], [1.15, K], [2.64, V]].map((m, i) => {
+          const q = ease('out', (lt - 0.14 - i * 0.1) / 0.34);
+          return <div key={i} style={{ position: 'absolute', left: `${(m[0] / mx) * 100}%`, top: -7, transform: `translateX(-50%) scale(${q})`, opacity: cl(q * 1.6), display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+            <div style={{ width: 18, height: 18, borderRadius: 99, background: m[1], border: '3px solid #fff', boxShadow: SH2 }} />
+            <div dir="ltr" style={{ ...hero(22), fontSize: 22, color: N }}>{m[0]}</div>
+          </div>; })}
+      </div>
+    </div>
+  </Panel>;
+}
+/* ---------------- vector: speed score ring ---------------- */
+function Score({ lt, w = 560 }) {
+  const p = ease('out', lt / 0.55);
+  const v = (2.64 * p).toFixed(2);
+  const r = 78, Cc = 2 * Math.PI * r;
+  return <Panel w={w} h={252}>
+    <Chrome label="قياس على الشاشة" />
+    <div style={{ display: 'flex', alignItems: 'center', gap: 30, padding: '20px 30px', direction: 'rtl' }}>
+      <div style={{ position: 'relative', width: 176, height: 176 }}>
+        <svg width="176" height="176" viewBox="0 0 176 176">
+          <circle cx="88" cy="88" r={r} fill="none" stroke="#EDEAE3" strokeWidth="16" />
+          <circle cx="88" cy="88" r={r} fill="none" stroke={V} strokeWidth="16" strokeLinecap="round"
+            strokeDasharray={Cc} strokeDashoffset={Cc * (1 - 0.88 * p)} transform="rotate(-90 88 88)" />
+        </svg>
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div dir="ltr" style={{ ...hero(46), color: N }}>{v}<span style={{ fontSize: 26, color: 'rgba(11,16,32,.55)' }}>s</span></div>
+        </div>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {[['شبكة بطيئة', V], ['نفس الصفحة', C]].map((row, i) => {
+          const q = ease('out', (lt - 0.16 - i * 0.12) / 0.4);
+          return <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, opacity: q, transform: `translateX(${(1 - q) * 26}px)` }}>
+            <div style={{ width: 10, height: 10, borderRadius: 99, background: row[1] }} />
+            <div style={{ ...display(21), fontSize: 21, color: 'rgba(11,16,32,.62)' }}>{row[0]}</div>
+          </div>; })}
+      </div>
+    </div>
+  </Panel>;
+}
 /* ---------------- close ---------------- */
 function End({ lt }) {
   const p = ease('out', lt / 0.55);
@@ -182,15 +267,18 @@ const BEATS = [
   { d: 1.10, cam: 'in', in: 'rise', size: 88, hero: 0, lines: [['ربع ثانية']], acc: 0, accLine: 0, underline: 1, panel: 'count023' },
   { d: 1.25, cam: 'driftL', in: 'side', size: 72, lines: [['وهون بعد'], ['أكتر من ثانية']], acc: 1, panel: 'cap115' },
   { d: 1.35, cam: 'in', in: 'drop', size: 76, lines: [['هاد فرق'], ['على الشاشة']], acc: 0, panel: 'bars' },
-  { d: 1.30, cam: 'out', in: 'flip', size: 68, lines: [['مو عدد الزباين'], ['اللي راحوا']], acc: 1, panel: 'barsNote' },
-  { d: 1.40, cam: 'driftR', in: 'side', size: 64, lines: [['نفس الصفحة'], ['نفس الجهاز']], acc: 0, panel: 'split2' },
-  { d: 1.40, cam: 'push', in: 'pop', size: 64, lines: [['شوف الفرق'], ['على الشاشة']], acc: 1, panel: 'slowload' },
-  { d: 1.60, cam: 'in', in: 'drop', size: 60, lines: [['ثلاث قياسات'], ['على نفس الصفحة']], acc: 0, panel: 'bento' },
-  { d: 1.60, cam: 'driftL', in: 'rise', size: 62, lines: [['الشبكة البطيئة'], ['بتخليه يستنى']], acc: 1, panel: 'cap264' },
-  { d: 1.60, cam: 'out', in: 'side', size: 62, lines: [['الفرق'], ['بالثواني']], acc: 0, panel: 'bars2' },
-  { d: 1.20, cam: 'driftR', in: 'slam', size: 68, lines: [['جرّب'], ['موقعك']], acc: 0, panel: 'services' },
-  { d: 4.60, cam: 'in', in: 'rise', size: 58, lines: [], panel: 'end' }
+  { d: 1.30, cam: 'out', in: 'flip', size: 68, lines: [['مو عدد الزباين'], ['اللي راحوا']], acc: 1, panel: 'score' },
+  { d: 3.14, cam: 'driftR', in: 'side', size: 64, lines: [['نفس الصفحة'], ['نفس الجهاز']], acc: 0, panel: 'split2' },
+  { d: 1.78, cam: 'push', in: 'pop', size: 64, lines: [['شوف الفرق'], ['على الشاشة']], acc: 1, panel: 'slowload' },
+  { d: 1.96, cam: 'in', in: 'drop', size: 60, lines: [['ثلاث قياسات'], ['على نفس الصفحة']], acc: 0, panel: 'bento' },
+  { d: 2.78, cam: 'driftL', in: 'rise', size: 62, lines: [['الشبكة البطيئة'], ['بتخليه يستنى']], acc: 1, panel: 'cap264' },
+  { d: 0.80, cam: 'out', in: 'side', size: 60, lines: [['الفرق'], ['بالثواني']], acc: 0, panel: 'ruler' },
+  { d: 1.78, cam: 'driftR', in: 'slam', size: 68, lines: [['جرّب'], ['موقعك']], acc: 0, panel: 'services' },
+  { d: 4.56, cam: 'in', in: 'rise', size: 58, lines: [], panel: 'end' }
 ];
+const BGS = ['grid', 'wash', 'stripes', 'ghost'];
+BEATS.forEach((b, i) => { b.bg = BGS[(i * 3 + (i > 9 ? 1 : 0)) % 4]; if (i > 0 && b.bg === BEATS[i - 1].bg) b.bg = BGS[(BGS.indexOf(b.bg) + 1) % 4]; });
+BEATS[14].bg = 'ink'; BEATS[14].acc = 0;   // the slow-network beat goes dark: one hard visual change mid-piece
 let acc = 0; const ST = BEATS.map(b => { const s = acc; acc += b.d; return s; });
 const TOTAL = ST[ST.length - 1] + BEATS[BEATS.length - 1].d;
 
@@ -219,12 +307,14 @@ function PanelFor({ kind, lt, d }) {
   if (kind === 'cap264') return <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
     <Window src="assets/clips/slow.mp4" from={0.15} lt={lt} d={d} w={540} h={340} zoom={0.86} x={0} y={20} drift={14} />
     <Counter lt={lt} target={2.64} dur={0.9} scale={0.9} /></div>;
-  if (kind === 'slowload') return <Window src="assets/clips/slow.mp4" from={0.1} lt={lt} d={d} w={580} h={470} zoom={0.74} x={0} y={30} drift={18} />;
+  if (kind === 'slowload') return <Window src="assets/clips/wiki.mp4" from={0.4} lt={lt} d={d} w={580} h={470} zoom={0.74} x={0} y={90} drift={18} label="ar.wikipedia.org" />;
   if (kind === 'services') return <Window src="assets/clips/scroll.mp4" from={0.3} lt={lt} d={d} w={580} h={470} zoom={0.74} x={0} y={0} drift={20} />;
   if (kind === 'bars') return <Bars lt={lt} />;
   if (kind === 'bars2') return <Bars lt={lt + 0.15} />;
+  if (kind === 'score') return <Score lt={lt} />;
   if (kind === 'barsNote') return <Bars lt={lt} w={560} note />;
-  if (kind === 'bento') return <Bento lt={lt} active={2} />;
+  if (kind === 'bento') return <Dials lt={lt} />;
+  if (kind === 'ruler') return <Ruler lt={lt} />;
   if (kind === 'end') return <End lt={lt} />;
   return null;
 }
@@ -234,8 +324,9 @@ function Beat({ i, lt }) {
   const cam = camT(b.cam, lt, b.d);
   const size = b.size || 70;
   const panelIn = ease('out', (lt - 0.1) / 0.34);
-  return <div style={A({ inset: 0, background: PAPER, color: N, overflow: 'hidden' })}>
-    <div style={A({ inset: 0, opacity: 0.45, backgroundImage: 'radial-gradient(rgba(11,16,32,.14) 1.6px, transparent 1.6px)', backgroundSize: '40px 40px', transform: cam })} />
+  const dark = b.bg === 'ink';
+  return <div style={A({ inset: 0, background: dark ? N : PAPER, color: dark ? PAPER : N, overflow: 'hidden' })}>
+    <div style={A({ inset: 0, opacity: b.bg === 'ghost' ? 0.9 : 0.55, overflow: 'hidden' })}><Bg kind={b.bg} cam={cam} /></div>
     <div style={A({ inset: 0, transform: cam, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: b.panel === 'end' ? 0 : 56, paddingBottom: 80, gap: 30 })}>
       {b.lines.length > 0 && <div style={{ ...display(size), fontSize: size, lineHeight: 1.2, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', maxWidth: 640 }}>
         {b.lines.map((ln, k) => <Line key={k} words={ln} lt={lt} kind={b.in} acc={b.acc} useHero={b.hero === k} underline={b.underline && k === b.accLine}
@@ -251,13 +342,17 @@ function Beat({ i, lt }) {
 
 function Film() {
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
+  const cur = Math.max(0, BEATS.findIndex((b, i) => t >= ST[i] && t < ST[i] + b.d));
+  const darkNow = cur >= 0 && BEATS[cur].bg === 'ink';
+  const fur = darkNow ? 'rgba(239,236,230,.62)' : 'rgba(11,16,32,.32)';
+  const fur2 = darkNow ? 'rgba(239,236,230,.78)' : 'rgba(11,16,32,.48)';
   const live = BEATS.map((b, i) => i).filter(i => t >= ST[i] - 0.01 && t < ST[i] + BEATS[i].d + 0.3);
   return <AbsoluteFill style={{ overflow: 'hidden', background: PAPER }}>
     <style>{fontFaceCss()}</style>
     {live.map(i => <Beat key={i} i={i} lt={t - ST[i]} />)}
     <div style={A({ top: 0, right: 0, height: 8, width: `${(t / TOTAL) * 100}%`, background: V, zIndex: 9, opacity: 0.8 })} />
-    <div style={A({ top: 44, left: 46, ...display(29), fontSize: 29, direction: 'ltr', color: 'rgba(11,16,32,.32)', zIndex: 9 })}>RoidNet</div>
-    <div dir="ltr" style={A({ top: 46, right: 46, ...display(20), fontSize: 20, color: 'rgba(11,16,32,.48)', unicodeBidi: 'isolate', zIndex: 9 })}>{PHONE}</div>
+    <div style={A({ top: 44, left: 46, ...display(29), fontSize: 29, direction: 'ltr', color: fur, zIndex: 9 })}>RoidNet</div>
+    <div dir="ltr" style={A({ top: 46, right: 46, ...display(20), fontSize: 20, color: fur2, unicodeBidi: 'isolate', zIndex: 9 })}>{PHONE}</div>
   </AbsoluteFill>;
 }
 registerRoot(() => <Composition id="Reel" component={Film} width={720} height={1280} fps={30} durationInFrames={Math.round(TOTAL * 30)} />);

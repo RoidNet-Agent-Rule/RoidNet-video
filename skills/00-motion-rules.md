@@ -79,3 +79,38 @@ The rule itself is `00-graphic-standard.md`. What follows is the concrete specif
 - **The five-layer stack stays banned:** background mesh, grade overlay, film grain, vignette and glow all at once, on every beat. What the graphic standard allows instead, settled 13 Dec 2026: one restrained grade for the whole piece, one real texture layer, neither of them over type, no glow on the hero element. That is a surface, not a stack.
 - Any palette other than the locked five, and any face other than Almarai and Alexandria.
 - Ken Burns on stills: our stills are real captures inside panels, and a drifting capture implies a camera we did not have. The camera push happens on the panel, not as a drift across the capture inside it.
+
+## Acceptance gate: run this on every cut before it leaves the machine
+
+The owner's list, in his words: speed, strong hooks, action movement, variety in the background, in
+the entrance, in the exit, in the shapes, and beautiful. Walk it beat by beat and fix, do not ship
+and explain.
+
+1. **Speed** - no beat longer than it earns, nothing sitting still. Print the beat table with
+   durations and check the mean; a beat over 3s needs a spoken line to justify it.
+2. **Hook** - the strongest frame and the strongest line land inside the first two seconds.
+3. **Action** - something is physically moving in every beat, not just fading in.
+4. **Background** - it changes across the piece and no two consecutive beats share one. At least
+   four treatments, one of which may be a full ink beat; a single dot grid for 30 seconds fails.
+5. **Entrance** - no two consecutive beats use the same entrance.
+6. **Exit** - every exit is faster than its entrance. A hard cut is the fastest exit there is.
+7. **Shapes** - the graphic vocabulary varies: windows, bars, a ring, dials, a ruler strip, a
+   control panel, an end card. The same rounded rectangle six times fails.
+8. **Beautiful** - pause any frame and it looks like something a studio shipped. If it would not go
+   in a portfolio, it is not ready.
+
+Two checks that catch what the eye misses: build a voice-only track and run `silencedetect` on it
+(no gap longer than a breath, and the voice must reach the loop point), and open full-size frames at
+the hook, the middle and the close to look for clipping and blank beats.
+
+## Numbers we use
+
+- Frames, not seconds, and derived from `fps` from `useVideoConfig()`.
+- Word stagger inside a line: 110ms. Beat entrance: 260ms. Transition: 300ms, hard in-out curve.
+- Idle breathing period: 2 to 4 seconds, amplitude 0.5 to 1.5%.
+
+## Not applied
+
+- Background mesh, colour grade overlay, film grain, vignette, glow on the hero element.
+- Any palette other than the locked five, and any face other than Almarai and Alexandria.
+- Ken Burns on stills: our stills are real captures inside hard frames, and a drifting capture implies a camera we did not have.
