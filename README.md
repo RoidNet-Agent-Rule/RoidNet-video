@@ -18,6 +18,7 @@ scripts/sfx.py          synthesizes the whole sound bed to WAV, no assets needed
 fonts/                  Almarai and Alexandria, with their OFL licence files
 assets/logo/            the wordmark + where it appears
 assets/images/          the real capture and its magnified crop used by the reel
+assets/patterns/        background patterns as our own CSS and SVG, offline
 skills/                 the six style files and the shared motion rules
 ```
 
@@ -79,6 +80,10 @@ Switching either is one line in `theme.ts` and a re-render. Captions stay on Alm
 ## Colours
 
 `colours.ts` holds the six values with the rule that governs each one, and the theme reads from it. No composition writes a hex value.
+
+## Patterns
+
+`assets/patterns/` holds background patterns as our own files: line grid, dot grid, polka, waves, geometric, doodle, noise. The vocabulary comes from the Toolsti generators, the code lives here, and nothing loads from any site at render time, so the project renders offline. Rules are in that folder's README: palette only, alpha at or under 0.22, and every pattern is shown with the same line over it before it is allowed into a beat. If the ink word is not instantly readable at 480px wide, the pattern is out.
 
 ## Logo
 

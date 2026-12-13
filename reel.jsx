@@ -38,7 +38,7 @@ function ent(kind,p){const e=eo(p);
  if(kind==='side')return{opacity:cl(p*2.5),transform:`translateX(${(1-e)*-130}%)`};
  if(kind==='pop')return{transform:`scale(${over(p)})`};
  return{opacity:cl(p*3),transform:`perspective(800px) rotateX(${(1-e)*90}deg)`}}
-const ACC=[Y,V,K];
+const ACC=[C,V,K];   // cyan is the accent chip; lemon is demoted to highlight bars
 function Chip({c,children}){return <span style={{display:'inline-block',background:ACC[c],color:c===0?N:'#fff',borderRadius:'0.14em',padding:'0 .14em'}}>{children}</span>}
 function Line({words,lt,kind,acc,accentWord}){return <div style={{display:'flex',flexDirection:'row-reverse',justifyContent:'center',flexWrap:'wrap',gap:'0 .2em'}}>
  {words.map((w,j)=>{const dl=0.26+j*0.11+(kind==='mir'?0.45:0);const st=ent(kind,cl((lt-dl)/0.32));const isAcc=j===accentWord;

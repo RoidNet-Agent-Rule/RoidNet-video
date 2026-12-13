@@ -28,13 +28,13 @@ export const COLOURS = {
   },
   cyan: {
     hex: '#19D3FF',
-    name: 'Cyan (accent blue)',
-    rule: 'The fast or normal measurement, the magnify-inset frame, and one callout line. Never a field.',
+    name: 'Cyan (the accent)',
+    rule: 'THE accent. The key-word chip and the key word itself, the fast or normal measurement, the magnify-inset frame, one callout line. Never a field.',
   },
   lemon: {
     hex: '#FFD84D',
-    name: 'Lemon',
-    rule: 'The key word only. One chip per beat, never a field, never more than one word.',
+    name: 'Lemon (demoted)',
+    rule: 'Demoted on 13 Dec 2026: a highlight bar or a single underline only. It is no longer the key-word chip, and never a field.',
   },
   coral: {
     hex: '#FF5C39',
@@ -44,10 +44,16 @@ export const COLOURS = {
 } as const satisfies Record<string, Colour>;
 
 /**
- * Not in the palette. The live WordPress theme uses #0099FF as its accent;
- * that is the website's colour and is deliberately excluded from video work.
+ * NOT a video colour. #0099FF is the live website's accent. It stays the
+ * website's colour only: it is not used in video, not on a chip, not on a word.
+ * It was considered for the chip on 13 Dec 2026 and rejected, because ink reads
+ * at 6.3:1 on it against 10.7:1 on cyan, and because it sits close to the
+ * dark-blue wave this look exists to avoid.
  */
 export const WEBSITE_ONLY_BLUE = '#0099FF';
+
+/** Measured contrast of ink on each candidate chip colour (WCAG ratio). */
+export const INK_CONTRAST = { cyan: 10.7, lemon: 13.7, websiteBlue: 6.3 } as const;
 
 /** Flat discipline, also from 16:41. Nothing in the video may break these. */
 export const SURFACE_RULES = [

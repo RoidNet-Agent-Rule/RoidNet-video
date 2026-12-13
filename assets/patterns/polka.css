@@ -1,0 +1,10 @@
+/* Polka dot: two dot layers offset by half a tile, so the field reads as a diagonal scatter
+   rather than a square lattice. Keep it large and quiet; it competes with type fast. */
+.rn-polka {
+  background-color: #EFECE6;
+  background-image:
+    radial-gradient(rgba(108, 59, 255, 0.16) 12px, transparent 13px),
+    radial-gradient(rgba(25, 211, 255, 0.14) 12px, transparent 13px);
+  background-size: 96px 96px;
+  background-position: 0 0, 48px 48px;
+}

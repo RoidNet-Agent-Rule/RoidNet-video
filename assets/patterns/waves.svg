@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+  <rect width="720" height="1280" fill="#EFECE6"/>
+  <g fill="none" stroke="#6C3BFF" stroke-opacity="0.16" stroke-width="3">
+    <path d="M-40 240 Q 140 140 320 240 T 760 240"/>
+    <path d="M-40 400 Q 140 300 320 400 T 760 400"/>
+    <path d="M-40 560 Q 140 460 320 560 T 760 560"/>
+    <path d="M-40 720 Q 140 620 320 720 T 760 720"/>
+    <path d="M-40 880 Q 140 780 320 880 T 760 880"/>
+    <path d="M-40 1040 Q 140 940 320 1040 T 760 1040"/>
+  </g>
+</svg>

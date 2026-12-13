@@ -42,6 +42,12 @@ export const PALETTE = {
   coral: COLOURS.coral.hex,
 } as const;
 
+/** The accent: the key-word chip and the key word. Cyan, chosen 13 Dec 2026. */
+export const ACCENT = COLOURS.cyan.hex;
+
+/** Highlight bar or single underline only. Not the chip any more. */
+export const HIGHLIGHT = COLOURS.lemon.hex;
+
 /** Inject once per composition, inside <AbsoluteFill>. */
 export const fontFaceCss = () => `
 @font-face{font-family:'${DISPLAY_FONT.family}';src:url(${staticFile(DISPLAY_FONT.file)});font-weight:100 900;font-display:block}
