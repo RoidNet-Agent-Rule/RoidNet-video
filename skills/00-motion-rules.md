@@ -68,10 +68,26 @@ The rule itself is `00-graphic-standard.md`. What follows is the concrete specif
 - Real software inside, not a diagram of software: a real capture, or a mockup of the real interface.
 - No collage, no sticky notes, no scribble, no hand-drawn frame, and never a flat rectangle as the main graphic.
 
+## Speed budget (measured from the cut he accepted as the speed reference, 13 Dec)
+
+Slow is the failure he keeps naming. These are the numbers the reference cut uses; start here, do
+not drift back.
+
+- **Entrance 0.18-0.20s.** Not 0.30. A panel slides in and is done in a fifth of a second.
+- **Word stagger 50ms**, first word at 30ms. A full line is on screen inside 0.35s.
+- **Camera lands in the first third of the beat.** Dolly, drift, push: all resolve by ~0.34 of the
+  beat and then hold the framing. Never a move that runs the whole beat.
+- **Eases: expo.out and back.out.** No sine drifts, no power1. Snap and settle.
+- **Counters land fast**: a 0.23s value lands in 0.30s, 1.15 in 0.38, 2.64 in 0.55.
+- **No holds.** If a beat has nothing left to do once it has landed, the beat is too long for its
+  content: add content or cut the beat. A 0.55s flash of an unreadable panel is a defect, not speed.
+- **Exits are hard cuts.** Zero frames, always faster than any entrance.
+- **Nothing under 0.8s and nothing over 3s** unless a spoken line fills it.
+
 ## Numbers we use
 
 - Frames, not seconds, and derived from `fps` from `useVideoConfig()`.
-- Word stagger inside a line: 110ms. Beat entrance: 260ms. Transition: 300ms, hard in-out curve.
+- Word stagger inside a line: 50ms, first word at 30ms. Beat entrance: 180-200ms. Camera resolved by about 0.34 of the beat, exits are hard cuts. These come from the speed budget above; where the two ever disagree, the budget wins.
 - Idle breathing period: 2 to 4 seconds, amplitude 0.5 to 1.5%.
 
 ## Not applied
@@ -102,15 +118,3 @@ and explain.
 Two checks that catch what the eye misses: build a voice-only track and run `silencedetect` on it
 (no gap longer than a breath, and the voice must reach the loop point), and open full-size frames at
 the hook, the middle and the close to look for clipping and blank beats.
-
-## Numbers we use
-
-- Frames, not seconds, and derived from `fps` from `useVideoConfig()`.
-- Word stagger inside a line: 110ms. Beat entrance: 260ms. Transition: 300ms, hard in-out curve.
-- Idle breathing period: 2 to 4 seconds, amplitude 0.5 to 1.5%.
-
-## Not applied
-
-- Background mesh, colour grade overlay, film grain, vignette, glow on the hero element.
-- Any palette other than the locked five, and any face other than Almarai and Alexandria.
-- Ken Burns on stills: our stills are real captures inside hard frames, and a drifting capture implies a camera we did not have.

@@ -51,7 +51,7 @@ function Chrome({ label, dark }) {
 const F = 2; // footage is 780x1688 for a 390x844 viewport
 function Window({ src, from = 0, w = 580, h = 470, zoom = 0.74, x = 0, y = 0, drift = 24, lt = 0, d = 1.4, label = 'roidnet.com', dark }) {
   const cw = 780 * zoom, ch = 1688 * zoom;
-  const p = ease('soft', lt / Math.max(0.6, d));
+  const p = ease('out', lt / Math.max(0.24, d * 0.3));
   const cx = Math.max(0, (cw - w) / 2);
   const tx = -(x * F * zoom) - cx, ty = -(y * F * zoom) + lerp(drift, -drift, p);
   return <Panel w={w} h={h} dark={dark}>
@@ -62,7 +62,7 @@ function Window({ src, from = 0, w = 580, h = 470, zoom = 0.74, x = 0, y = 0, dr
   </Panel>;
 }
 /* ---------------- device: racing counter ---------------- */
-function Counter({ lt, target, dur = 0.8, scale = 1 }) {
+function Counter({ lt, target, dur = 0.5, scale = 1 }) {
   const p = ease('out', lt / dur);
   const v = (target * p).toFixed(2);
   return <div style={{ display: 'inline-flex', alignItems: 'center', gap: 14 * scale, background: N, borderRadius: 99, padding: `${14 * scale}px ${26 * scale}px`, boxShadow: SH2, border: '1px solid rgba(255,255,255,.12)' }}>
@@ -72,7 +72,7 @@ function Counter({ lt, target, dur = 0.8, scale = 1 }) {
 }
 /* ---------------- device: accent underline ---------------- */
 function Underline({ lt, delay = 0.2, w = 200 }) {
-  return <div style={{ height: 12, width: w, background: HIGHLIGHT, borderRadius: 3, margin: '10px auto 0', transformOrigin: 'right center', transform: `scaleX(${ease('out', (lt - delay) / 0.24)})` }} />;
+  return <div style={{ height: 12, width: w, background: HIGHLIGHT, borderRadius: 3, margin: '10px auto 0', transformOrigin: 'right center', transform: `scaleX(${ease('out', (lt - delay) / 0.15)})` }} />;
 }
 /* ---------------- comparison bars ---------------- */
 function Bars({ lt, w = 580, note }) {
@@ -81,7 +81,7 @@ function Bars({ lt, w = 580, note }) {
   return <Panel w={w} h={note ? 330 : 296}>
     <Chrome label="قياس أول محتوى" />
     <div style={{ padding: '26px 26px 22px', display: 'flex', flexDirection: 'column', gap: 20 }}>
-      {rows.map((r, i) => { const p = ease('out', (lt - 0.12 - i * 0.1) / 0.55); return <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, direction: 'rtl' }}>
+      {rows.map((r, i) => { const p = ease('out', (lt - 0.06 - i * 0.06) / 0.32); return <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, direction: 'rtl' }}>
         <div style={{ ...display(21), fontSize: 21, width: 118, color: 'rgba(11,16,32,.60)', textAlign: 'right' }}>{r[0]}</div>
         <div style={{ flex: 1, height: 32, borderRadius: 99, background: '#F1EEE8', overflow: 'hidden' }}>
           <div style={{ height: '100%', width: `${(r[1] / mx) * 100 * p}%`, background: r[2], borderRadius: 99 }} />
@@ -108,8 +108,8 @@ function Bento({ lt, w = 560, active = 2 }) {
 }
 /* ---------------- delay control: software-styled settings panel ---------------- */
 function DelayPanel({ lt, w = 560, on, chip }) {
-  const drop = ease('back', (lt - 0.18) / 0.42);
-  const sw = on ? ease('out', (lt - 0.3) / 0.3) : 0;
+  const drop = ease('back', (lt - 0.08) / 0.24);
+  const sw = on ? ease('out', (lt - 0.16) / 0.18) : 0;
   return <Panel w={w} h={330}>
     <Chrome label="أدوات التجربة" />
     <div style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -141,7 +141,7 @@ function Dials({ lt }) {
   const rows = [['0.23', C, 'بدون تأخير', 92], ['1.15', K, 'ثانية مصطنعة', 118], ['2.64', V, 'شبكة بطيئة', 146]];
   return <div style={{ display: 'flex', gap: 22, alignItems: 'flex-end', justifyContent: 'center' }}>
     {rows.map((r, i) => {
-      const p = ease('back', (lt - 0.08 - i * 0.09) / 0.45);
+      const p = ease('back', (lt - 0.04 - i * 0.05) / 0.26);
       const d = r[3];
       const c = Math.PI * (d - 22);
       return <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, transform: `scale(${p})`, opacity: cl(p * 2) }}>
@@ -149,7 +149,7 @@ function Dials({ lt }) {
           <svg width={d} height={d} style={{ position: 'absolute', inset: 0 }}>
             <circle cx={d / 2} cy={d / 2} r={(d - 22) / 2} fill="none" stroke="#EDEAE3" strokeWidth="11" />
             <circle cx={d / 2} cy={d / 2} r={(d - 22) / 2} fill="none" stroke={r[1]} strokeWidth="11" strokeLinecap="round"
-              strokeDasharray={c} strokeDashoffset={c * (1 - ease('out', (lt - 0.18 - i * 0.09) / 0.6) * 0.92)} transform={`rotate(-90 ${d / 2} ${d / 2})`} />
+              strokeDasharray={c} strokeDashoffset={c * (1 - ease('out', (lt - 0.10 - i * 0.05) / 0.34) * 0.92)} transform={`rotate(-90 ${d / 2} ${d / 2})`} />
           </svg>
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div dir="ltr" style={{ ...hero(d > 130 ? 40 : 33), color: N, lineHeight: 1 }}>{r[0]}<span style={{ fontSize: 0.5 * (d > 130 ? 40 : 33), color: 'rgba(11,16,32,.55)' }}>s</span></div>
@@ -180,7 +180,7 @@ function Ruler({ lt, w = 580 }) {
 }
 /* ---------------- vector: speed score ring ---------------- */
 function Score({ lt, w = 560 }) {
-  const p = ease('out', lt / 0.55);
+  const p = ease('out', lt / 0.34);
   const v = (2.64 * p).toFixed(2);
   const r = 78, Cc = 2 * Math.PI * r;
   return <Panel w={w} h={252}>
@@ -198,7 +198,7 @@ function Score({ lt, w = 560 }) {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         {[['شبكة بطيئة', V], ['نفس الصفحة', C]].map((row, i) => {
-          const q = ease('out', (lt - 0.16 - i * 0.12) / 0.4);
+          const q = ease('out', (lt - 0.08 - i * 0.06) / 0.22);
           return <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, opacity: q, transform: `translateX(${(1 - q) * 26}px)` }}>
             <div style={{ width: 10, height: 10, borderRadius: 99, background: row[1] }} />
             <div style={{ ...display(21), fontSize: 21, color: 'rgba(11,16,32,.62)' }}>{row[0]}</div>
@@ -209,7 +209,7 @@ function Score({ lt, w = 560 }) {
 }
 /* ---------------- close ---------------- */
 function End({ lt }) {
-  const p = ease('out', lt / 0.55);
+  const p = ease('back', lt / 0.34);
   return <Panel w={580} h={340} style={{ background: V, border: '1px solid rgba(255,255,255,.18)', transform: `scale(${0.94 + 0.06 * p})`, borderRadius: 40 }}>
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26 }}>
       <div style={{ background: PAPER, borderRadius: 22, padding: '26px 34px', boxShadow: '0 18px 36px rgba(0,0,0,.30)' }}>
@@ -238,17 +238,17 @@ function Line({ words, lt, kind, acc, accentWord, useHero, underline, chipOn }) 
   const ws = (Array.isArray(words) ? words : [words]).flatMap(w => String(w).split(/\s+/)).filter(Boolean);
   return <div style={{ display: 'flex', flexDirection: 'row-reverse', justifyContent: 'center', flexWrap: 'wrap', gap: '0 .22em', marginTop: 10, alignItems: 'flex-end' }}>
     {ws.map((w, j) => {
-      const dl = 0.07 + j * 0.085; const st = ent(kind, (lt - dl) / 0.3); const isAcc = j === accentWord;
+      const dl = 0.03 + j * 0.05; const st = ent(kind, (lt - dl) / 0.18); const isAcc = j === accentWord;
       return <span key={j} style={{ display: 'inline-block', overflow: kind === 'rise' ? 'hidden' : 'visible', verticalAlign: 'bottom' }}>
         <span style={{ display: 'inline-block', ...st, ...(useHero ? { fontFamily: hero(1).fontFamily, fontWeight: hero(1).weight } : {}), ...(isAcc && !chipOn ? { color: acc === 0 ? V : ACC[acc] } : {}) }}>{isAcc && chipOn ? <Chip c={acc}>{w}</Chip> : w}</span>
-        {isAcc && underline && <Underline lt={lt} delay={dl + 0.14} w={'84%'} />}
+        {isAcc && underline && <Underline lt={lt} delay={dl + 0.07} w={'84%'} />}
       </span>;
     })}
   </div>;
 }
 /* ---------------- camera: never a parked frame ---------------- */
 function camT(kind, lt, d) {
-  const p = ease('soft', lt / Math.max(0.6, d * 0.95));
+  const p = ease('out', lt / Math.max(0.22, d * 0.34));
   if (kind === 'in') return `scale(${1.02 + 0.09 * p}) translateY(${-8 * p}px)`;
   if (kind === 'out') return `scale(${1.12 - 0.09 * p}) translateY(${10 * p}px)`;
   if (kind === 'driftL') return `translateX(${lerp(26, -26, p)}px) scale(1.06)`;
@@ -268,12 +268,11 @@ const BEATS = [
   { d: 1.25, cam: 'driftL', in: 'side', size: 72, lines: [['وهون بعد'], ['أكتر من ثانية']], acc: 1, panel: 'cap115' },
   { d: 1.35, cam: 'in', in: 'drop', size: 76, lines: [['هاد فرق'], ['على الشاشة']], acc: 0, panel: 'bars' },
   { d: 1.30, cam: 'out', in: 'flip', size: 68, lines: [['مو عدد الزباين'], ['اللي راحوا']], acc: 1, panel: 'score' },
-  { d: 3.14, cam: 'driftR', in: 'side', size: 64, lines: [['نفس الصفحة'], ['نفس الجهاز']], acc: 0, panel: 'split2' },
+  { d: 2.56, cam: 'driftR', in: 'side', size: 64, lines: [['نفس الصفحة'], ['نفس الجهاز']], acc: 0, panel: 'split2' },
   { d: 1.78, cam: 'push', in: 'pop', size: 64, lines: [['شوف الفرق'], ['على الشاشة']], acc: 1, panel: 'slowload' },
-  { d: 1.96, cam: 'in', in: 'drop', size: 60, lines: [['ثلاث قياسات'], ['على نفس الصفحة']], acc: 0, panel: 'bento' },
-  { d: 2.78, cam: 'driftL', in: 'rise', size: 62, lines: [['الشبكة البطيئة'], ['بتخليه يستنى']], acc: 1, panel: 'cap264' },
-  { d: 0.80, cam: 'out', in: 'side', size: 60, lines: [['الفرق'], ['بالثواني']], acc: 0, panel: 'ruler' },
-  { d: 1.78, cam: 'driftR', in: 'slam', size: 68, lines: [['جرّب'], ['موقعك']], acc: 0, panel: 'services' },
+  { d: 1.80, cam: 'in', in: 'drop', size: 60, lines: [['ثلاث قياسات'], ['على نفس الصفحة']], acc: 0, panel: 'bento' },
+  { d: 2.55, cam: 'driftL', in: 'rise', size: 62, lines: [['الشبكة البطيئة'], ['بتخليه يستنى']], acc: 1, panel: 'cap264' },
+  { d: 2.12, cam: 'driftR', in: 'slam', size: 68, lines: [['جرّب'], ['موقعك']], acc: 0, panel: 'services' },
   { d: 4.56, cam: 'in', in: 'rise', size: 58, lines: [], panel: 'end' }
 ];
 const BGS = ['grid', 'wash', 'stripes', 'ghost'];
@@ -299,14 +298,14 @@ function PanelFor({ kind, lt, d }) {
     <Window src="assets/clips/normal.mp4" from={0.3} lt={lt} d={d} w={540} h={400} zoom={0.86} x={0} y={0} drift={14} />
     <Counter lt={lt} target={0.23} scale={0.9} /></div>;
   if (kind === 'count023') return <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-    <Counter lt={lt} target={0.23} dur={0.45} scale={1.15} />
+    <Counter lt={lt} target={0.23} dur={0.30} scale={1.15} />
     <Window src="assets/clips/normal.mp4" from={2.2} lt={lt} d={d} w={540} h={300} zoom={0.86} x={0} y={300} drift={12} /></div>;
   if (kind === 'cap115') return <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
     <Window src="assets/clips/slow.mp4" from={0.5} lt={lt} d={d} w={540} h={340} zoom={0.86} x={0} y={20} drift={14} />
-    <Counter lt={lt} target={1.15} dur={0.6} scale={0.9} /></div>;
+    <Counter lt={lt} target={1.15} dur={0.38} scale={0.9} /></div>;
   if (kind === 'cap264') return <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
     <Window src="assets/clips/slow.mp4" from={0.15} lt={lt} d={d} w={540} h={340} zoom={0.86} x={0} y={20} drift={14} />
-    <Counter lt={lt} target={2.64} dur={0.9} scale={0.9} /></div>;
+    <Counter lt={lt} target={2.64} dur={0.55} scale={0.9} /></div>;
   if (kind === 'slowload') return <Window src="assets/clips/wiki.mp4" from={0.4} lt={lt} d={d} w={580} h={470} zoom={0.74} x={0} y={90} drift={18} label="ar.wikipedia.org" />;
   if (kind === 'services') return <Window src="assets/clips/scroll.mp4" from={0.3} lt={lt} d={d} w={580} h={470} zoom={0.74} x={0} y={0} drift={20} />;
   if (kind === 'bars') return <Bars lt={lt} />;
@@ -323,7 +322,7 @@ function Beat({ i, lt }) {
   const b = BEATS[i];
   const cam = camT(b.cam, lt, b.d);
   const size = b.size || 70;
-  const panelIn = ease('out', (lt - 0.1) / 0.34);
+  const panelIn = ease('out', (lt - 0.04) / 0.20);
   const dark = b.bg === 'ink';
   return <div style={A({ inset: 0, background: dark ? N : PAPER, color: dark ? PAPER : N, overflow: 'hidden' })}>
     <div style={A({ inset: 0, opacity: b.bg === 'ghost' ? 0.9 : 0.55, overflow: 'hidden' })}><Bg kind={b.bg} cam={cam} /></div>
@@ -333,7 +332,7 @@ function Beat({ i, lt }) {
           chipOn={size <= 56}
           accentWord={(b.accLine !== undefined ? k === b.accLine : k === b.lines.length - 1) ? wc(ln) - 1 : -1} />)}
       </div>}
-      <div style={{ transform: `translateY(${(1 - panelIn) * 64}px)`, opacity: cl((lt - 0.06) * 6) }}>
+      <div style={{ transform: `translateY(${(1 - panelIn) * 64}px)`, opacity: cl((lt - 0.02) * 9) }}>
         <PanelFor kind={b.panel} lt={lt} d={b.d} />
       </div>
     </div>
