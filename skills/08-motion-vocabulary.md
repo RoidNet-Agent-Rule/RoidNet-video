@@ -36,19 +36,55 @@ The five-channel study notes are not in this repository, so this table is ground
 
 ## The vocabulary: T1 to T14
 
-The fourteen named treatments are the vocabulary. Each one carries its own frame duration, curve,
-colour rule, sound cue and ban, and a cut draws from them by name rather than inventing a move.
+Transcribed from the frame-by-frame study of the references, 13 Dec 2026, section 5. The study is in
+this repository at `../notes/motion-vocabulary-2026-12-13.md`, so the numbers can be checked rather
+than trusted. Frame numbers are at 30 fps on a 1080x1920 canvas, and "settled" means the element stops
+moving.
 
-- **The fast register exists.** Two to three frame treatments sit alongside the standard six to eight
-  frame band, and they are for punctuation: the moment a word lands, a cut, a snap back. A piece with
-  no fast register has no punctuation.
-- **The old punch is retired.** 22% scale plus a straight bar, always on word one, is gone. It is the
-  reason the last piece read as one repeated move: the same entrance, the same size direction, the
-  same accent position, every time.
-- **Differentiation.** Entrance treatment, size direction, accent position and camera move may not
-  repeat within three shots (gate G6 in `00-motion-rules.md`).
+Durations sit on measured bands, not on taste: **fast 2 to 3 frames** (67-100 ms, the p25 of the
+corpus), **standard 6 to 8 frames** (200-267 ms, the median), **slow build 17 to 23 frames**
+(567-767 ms, the p75 and the one long build in reference B).
 
-The fourteen rows are transcribed from the frame-by-frame study (`MOTION-VOCABULARY-fc68d891.md`,
-section 5). They are not transcribed yet: that file is not in this repository and was not on the build
-machine, so the table below is the next thing to land. Until it does, a cut may not claim to use the
-vocabulary.
+| # | Name | Trigger | Duration | Curve | Colour rule | Sound cue |
+|---|---|---|---|---|---|---|
+| T1 | **GROW** | the word carries the idea of increase, gain, or the answer | 6 f to settle, 1 f overshoot to 112%, 2 f back to 100 | scale 0.72 to 1.12 (f4) to 1.00, ease-out cubic on the first leg | ink word stays ink; only the accent word may take cyan | short upward pitch tick, 40 ms |
+| T2 | **SNAP-SHRINK** | a word that closes an argument, or a wrong idea being dismissed | 3 f | scale 1.18 to 1.00, ease-out | accent word drops to ink on landing | single dry click |
+| T3 | **TAKE-COLOUR** | one word per frame, maximum, on the word that names the subject | 4 f wipe (mask left to right in RTL, right to left in LTR), or 2 f snap | flat fill, no curve needed | ink to cyan, or ink to violet, never both in one frame | soft chime, 60 ms, starts on frame 1 |
+| T4 | **FLIP-90** | a word replaced by its opposite, or a state turning | 6 f | rotateY 0 to 90, ease-in out, ease-out in, second word enters on f4 | both faces ink; the incoming face may be violet | paper flap, 50 ms |
+| T5 | **FLIP-180** | the strongest reversal in the script, once per piece at most | 12 f | rotateY 0 to 180 continuous, ease-in-out, midpoint at f6 with the word at 40% scale | ink to cyan across the turn | whoosh 180 ms with the peak at the midpoint |
+| T6 | **ELASTIC-BEND** | a word under load: too many steps, too much weight, a stretch | 10 f | scaleX 1 to 1.18 and scaleY 1 to 0.86 at f4, damped spring back over 6 f, skew 6 degrees at peak | ink only; the bend is the emphasis | rubber stretch, 90 ms, pitched down |
+| T7 | **RISE** | the default entrance for a new line, entry from below | 6 f, 2 f stagger per word | y from +38 px to 0, opacity 0 to 1 over the first 3 f, ease-out | ink | low thud, 30 ms |
+| T8 | **DROP** | the line lands as a conclusion, entry from above | 5 f | y from -52 px to 0, ease-in then a 1 f stop, 1 f settle bounce of 4 px | ink; the landed word may take violet | wood tap, 40 ms |
+| T9 | **UNDERLINE-DRAW** | the word the whole frame is about | 6 f | a 3 px rule grows 0 to 100% width, ease-out, offset 10 px below baseline | rule is cyan; word stays ink | pencil scratch, 60 ms |
+| T10 | **FALL** | an idea being discarded, an exit | 8 f | y 0 to +120 px, rotation 0 to 14 degrees, ease-in quadratic, opacity to 0 over the last 3 f | ink, fading | paper slide-off, 70 ms |
+| T11 | **WRITTEN** | any line that is being spoken as it appears | 3 f per word, 2 f stagger, so a 4-word line lands in 11 f | width mask 0 to 100% per word, left to right for LTR, right to left for RTL, no scale | ink | one tick per word, 20 ms |
+| T12 | **HANDOVER** | every shot boundary, without exception | 5 f, starting 5 f before the cut | the outgoing word takes the next treatment's mirror: falls if the next rises, shrinks if the next grows | ink out, cyan in | whoosh that peaks exactly on the cut |
+| T13 | **BREATHE** | any word that has been settled for more than 20 f | 20 f, loopable | scale 1.00 to 1.03 to 1.00, y drift 2 px, ease-in-out | unchanged | none, it is visual only |
+| T14 | **TRACK** | a word that travels to make room, or arrives from off-frame | 4 f | x from +160 px to 0 with 6 px of blur on frames 1 and 2, ease-out | ink | short swish, 40 ms |
+
+### Bans that keep the old failure out
+
+- No treatment may repeat in two consecutive frame-states. Not the name, not the direction.
+- T7 and T8 may not both be "up" in a row: if the previous frame rose, this one drops, tracks, or is
+  written.
+- No frame may be built from a single entrance. Every typed frame needs one entrance, one mid-shot
+  transformation (T3, T4, T6, T9, T13, or a word being written) and one exit (T10 or T12).
+- **The old punch is retired.** 22% larger plus a bar, once per shot, always on word 1, is gone.
+  Emphasis is T3 or T9 on the word that carries the meaning, and its position must vary.
+
+### Four of these are extrapolations, not measurements
+
+He named four moves that the reference does not show cleanly. Each is built from the closest measured
+behaviour, and a future session must not read them as measured:
+
+- **T5 FLIP-180.** No clean 180-degree word turn appears in the 44 measured clips or in either primary
+  reference. The 12 frames are built by doubling the measured 6-frame half-turn (reference B shots 11
+  and 12, 133 ms and 267 ms, both ease-out with motion blur).
+- **T6 ELASTIC-BEND.** No elastic deformation on a word is measurable in the corpus. The nearest
+  evidence is the overshoot-and-settle on arriving elements (2 of 19 shots, 2 to 4 frames). The 10-frame
+  spring is scaled up from that, and it is **the least-evidenced item in the list**.
+- **T10 FALL.** Falls appear as exits, and none was isolated cleanly at 30 fps. The measured exit
+  behaviour (leaving on a cut with blur) plus an ease-in curve is an extrapolation.
+- **T9 UNDERLINE-DRAW.** The reference does draw rules and connectors, measured at 4 to 6 frames for a
+  full-frame line at constant stroke speed; T9 applies that measured stroke behaviour to a rule under a
+  word.
