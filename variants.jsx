@@ -1,5 +1,5 @@
 import React from 'react';
-import { display, hero, fontFaceCss, PALETTE } from './theme';import{AbsoluteFill,Composition,Img,useCurrentFrame,useCideoConfig,registerRoot,staticFile}from'remotion';
+import { display, hero, fontFaceCss, PALETTE } from './theme';import{AbsoluteFill,Composition,Img,useCurrentFrame,useVideoConfig,registerRoot,staticFile}from'remotion';
 const { ink: N, cyan: C, coral: K, lemon: Y, paper: PAPER } = PALETTE;
 const A=s=>({position:'absolute',...s});
 const cl=x=>Math.max(0,Math.min(1,x));
@@ -36,7 +36,7 @@ function BG({v,t}){
  if(v===20)return <AbsoluteFill style={{background:PAPER,backgroundImage:'repeating-radial-gradient(circle at 50% 46%, transparent 0 78px, rgba(11,16,32,0.10) 78px 81px)'}}/>;
  return <AbsoluteFill style={{background:PAPER}}/>}
 function Tok({w,t,at,dir,color,chip,chipColor}){const e=eo(cl((t-at)/0.3));return <span style={{display:'inline-flex',flex:'0 0 auto',padding:'0 .08em',visibility:t<at?'hidden':'visible'}}><span style={{display:'inline-block',opacity:cl((t-at)*5),transform:`translate(${(dir===1?1:dir===2?-1:0)*40*(1-e)}px,${(dir===0?50:0)*(1-e)}px) scale(${1.5-0.5*e})`,color,whiteSpace:'nowrap'}}>{chip?<span style={{background:chipColor||Y,color:N,borderRadius:'0.12em',padding:'0 .12em'}}>{w}</span>:w}</span></span>}
-function Film({v}){const f=useCurrentFrame(),{fps}=useCideoConfig(),t=f/fps;
+function Film({v}){const f=useCurrentFrame(),{fps}=useVideoConfig(),t=f/fps;
  const chipColor = v===21 ? '#0099FF' : C;   // cyan is the accent; v=21 keeps the rejected blue for the record
  return <AbsoluteFill style={{overflow:'hidden',background:PAPER}}>
  <style>{fontFaceCss()}</style>
@@ -53,4 +53,4 @@ function Film({v}){const f=useCurrentFrame(),{fps}=useCideoConfig(),t=f/fps;
  <div style={A({top:42,left:42,...display(30),direction:'ltr',color:'rgba(11,16,32,.35)'})}>RoidNet</div>
  <div dir="ltr" style={A({top:44,right:42,fontFamily:display(20).fontFamily,fontWeight:700,fontSize:20,color:'rgba(11,16,32,.55)',unicodeBidi:'isolate'})}>{PHONE}</div>
  </AbsoluteFill>};
-registerRoot(()=> <Composition id="Car" component={Film} width={720} height={1280} fps={30} durationInFrames={240}/>);
+registerRoot(()=> <Composition id="Var" component={Film} width={720} height={1280} fps={30} durationInFrames={240}/>);
