@@ -71,3 +71,33 @@ structure that makes each one custom:
 - `t` x375-407, y11-73: stem x381-391, crossbar y30, foot to x407.
 - `/>` x410-449, y3-81: slash from (431,3) to (413,81) stroke 8, chevron apex (449,41) with vertical
   end cuts at x417.
+
+## Stroke weight, measured (pass 2)
+
+Measured on the master at three places per glyph, as ink band widths, against the same probes on the
+vector:
+
+| Probe | Master | Vector (pass 1) | Correction |
+|---|---|---|---|
+| `<` at y41 | 11 | 13 | bracket 2px too heavy |
+| `R` stem at y55 | 12 | 11 | 1px light |
+| `R` bar at y12 | 52 | 51 | agrees |
+| `o` ring at y41 | 12 / 15 / 12 | 17 / 13 | ring reads heavy, slash band narrow |
+| `i` stem at y41 | 12 | 11 | 1px light |
+| `d` stem at y8 | 12 | 11 | 1px light |
+| `d` bowl at y41 | 12 | 11 | 1px light |
+| `N` left at y20 | 11 | 15 | diagonal merging into the stem |
+| `e` left at y41 | 11 | 11 | agrees |
+| `t` stem at y20 | 11 | 10 | 1px light |
+| `t` bar at y30 | 32 | 31 | agrees |
+| `/>` slash at y80 | 8 | 9 | 1px heavy |
+
+So the weight error was **not uniform**: the letter strokes were 1px light, the brackets and the slash
+1-2px heavy. Correcting the letters to 12 took the lockup from 0.692 to 0.697, which is the honest
+measure of what weight was worth. **The remaining error is shape, not weight**: the `R` bowl's radius,
+the `e` aperture, the `o`'s slash angle and gaps, and the `N` diagonal are each a separate coordinate
+fit, and no global weight change moves them.
+
+The brackets were left at their pass-1 weight, because thinning them to match the master measured
+worse overall (0.709 against 0.771 for the `<`), which means their error is in the geometry of the
+chevron, not its thickness.

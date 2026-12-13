@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 82" width="450" height="82">
 <g fill="none" stroke-linecap="butt" stroke-linejoin="miter">
 <path d="M30,12 L30,26 L11,41 L30,56 L30,70 L-2,41 Z" fill="#4A9BE8" stroke="none"/>
-<path d="M47.5,12 L88,12 Q93.5,12 93.5,23.5 Q93.5,35.5 88,35.5 L47.5,35.5" stroke="#4A9BE8" stroke-width="11"/>
-<path d="M47.5,35.5 L47.5,74" stroke="#4A9BE8" stroke-width="11"/>
-<path d="M76,40 L90,74" stroke="#4A9BE8" stroke-width="11"/>
+<path d="M47.5,12 L88,12 Q93.5,12 93.5,23.5 Q93.5,35.5 88,35.5 L47.5,35.5" stroke="#4A9BE8" stroke-width="12"/>
+<path d="M47.5,35.5 L47.5,74" stroke="#4A9BE8" stroke-width="12"/>
+<path d="M76,40 L90,74" stroke="#4A9BE8" stroke-width="12"/>
 <path d="M153.20,33.65 A21.5,21.5 0 0 1 114.38,51.75" stroke="#4A9BE8" stroke-width="12"/>
 <path d="M112.80,33.65 A21.5,21.5 0 0 1 143.75,22.38" stroke="#4A9BE8" stroke-width="12"/>
 <circle cx="133" cy="45" r="7" fill="#4A9BE8" stroke="none"/>
 <path d="M133,45 L160,17" stroke="#4A9BE8" stroke-width="8"/>
-<path d="M173.5,74 L173.5,25" stroke="#4A9BE8" stroke-width="11"/>
+<path d="M173.5,74 L173.5,25" stroke="#4A9BE8" stroke-width="12"/>
 <circle cx="173.5" cy="10" r="7.5" fill="none" stroke="#4A9BE8" stroke-width="5"/>
-<path d="M233.5,5 L233.5,74" stroke="#4A9BE8" stroke-width="11"/>
-<path d="M233.5,63 L233.5,41 Q233.5,30.5 222,30.5 L203,30.5 Q191.5,30.5 191.5,41 L191.5,58 Q191.5,68.5 203,68.5 L233.5,68.5" stroke="#4A9BE8" stroke-width="11"/>
-<path d="M253.5,5 L253.5,75" stroke="#FFFFFF" stroke-width="11"/>
-<path d="M253.5,5 L308.5,75" stroke="#FFFFFF" stroke-width="11"/>
-<path d="M308.5,5 L308.5,75" stroke="#FFFFFF" stroke-width="11"/>
+<path d="M233.5,5 L233.5,74" stroke="#4A9BE8" stroke-width="12"/>
+<path d="M233.5,63 L233.5,41 Q233.5,30.5 222,30.5 L203,30.5 Q191.5,30.5 191.5,41 L191.5,58 Q191.5,68.5 203,68.5 L233.5,68.5" stroke="#4A9BE8" stroke-width="12"/>
+<path d="M253.5,5 L253.5,75" stroke="#FFFFFF" stroke-width="12"/>
+<path d="M253.5,5 L308.5,75" stroke="#FFFFFF" stroke-width="12"/>
+<path d="M308.5,5 L308.5,75" stroke="#FFFFFF" stroke-width="12"/>
 <path d="M366,47 A20,20 0 1 0 327,49 A20,20 0 0 0 361,66" stroke="#FFFFFF" stroke-width="10"/>
 <path d="M322,47 L366,47" stroke="#FFFFFF" stroke-width="10"/>
 <path d="M386,11 L386,60 Q386,68 394,68 L407,68" stroke="#FFFFFF" stroke-width="10"/>
