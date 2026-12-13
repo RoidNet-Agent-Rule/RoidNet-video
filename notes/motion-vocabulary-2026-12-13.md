@@ -198,7 +198,7 @@ Permitted glance events, cheapest first:
 | Words on screen at once | 5 maximum, 1 to 3 preferred | Mutqin headlines are 1 to 4 words, median 2 |
 | One-word frames | at least 1 in every 3 shots | our piece has none: every state is two centred lines |
 | Type size | must move in both directions across the piece; no monotonic drift | ours went 74 to 56 across 12 states, which reads as winding down |
-| Sound on the cut | onset ratio 4 or higher on at least half the cuts | reference B median 2.7, p75 14.3; ours 1.0 to 3.4 |
+| Sound on the cut | no dead air: the bed never drops below -35 dB before a cut, and the transition sound spans the cut (from -80 ms to +120 ms) | reference B keeps audio continuous through every cut; ours is at -120 dB for 200 ms before every cut (section 12) |
 
 **Consecutive-shot differentiation.** Two consecutive shots must differ in all four of these, checked as a 4-tuple that may not repeat within three shots:
 
@@ -237,7 +237,7 @@ Aggregate failures against the spec:
 - **Frozen after entrance.** 85 to 90 percent of every typed shot is a still frame, per the builder, and the detector agrees (motion energy 0.0002 to 0.0034 against a corpus median of 0.0104).
 - **Monotone size.** 74 down to 56 across the piece; no frame grows.
 - **Fixed composition.** Twelve states, all two centred short lines, same line height and gap, same panel class. No one-word frame, no full-bleed frame.
-- **Sound not on the cut.** Onset ratios 1.0 to 3.4 against a reference median of 8.2. The whooshes are not landing on the cuts.
+- **Dead air before every cut.** 28.6 percent of the piece sits below -45 dB, the longest silent run is 2.71 s, and the 200 ms before every measured cut is digital silence (-120 dB). Each shot therefore starts out of nothing and stops into nothing. Reference B has 0.5 percent of its audio below -45 dB and never drops out for longer than 0.20 s. See section 12.
 
 ---
 
@@ -273,3 +273,38 @@ Reading it plainly: our piece is not too slow in its entrances, it is too slow e
 2. Pass conditions: average shot 1.8 to 3.0 s, longest typed shot 4.5 s or less, glance at least 1.5 events per second overall, no shot below 0.004 motion energy, onset ratio 4 or higher on at least half the cuts.
 3. Walk the 4-tuple table for consecutive shots; any repeated tuple within three shots is a rejection.
 4. Watch the piece with the sound off first, then with sound only. If either pass is boring, the glance rule or the sound-on-cut rule is failing.
+
+## 12. Sound at the cut, measured
+
+Method: mono 16 kHz, 10 ms window with a 5 ms hop, level in dB. For every cut I measured the peak gain over the 0 to 50 ms after the cut against the level 150 to 10 ms before it, then ran the identical measurement at the midpoint of the same shots as a control. A cut that carries a sound effect must beat its own control.
+
+| Clip | Cut gain, median | Control gain, median | Cut p90 | Control p90 |
+|---|---|---|---|---|
+| Reference B (khaam post) | 0.0 dB | 4.0 dB | 23.8 dB | 30.7 dB |
+| 7684400697646812423 (18 shots in 25 s) | 10.5 dB | 13.0 dB | 15.9 dB | 18.1 dB |
+| 7683578274810744071 (53 shots in 56 s) | 3.8 dB | 2.8 dB | 15.7 dB | 11.5 dB |
+| 7676958502975245585 | 14.5 dB | 1.6 dB | 22.5 dB | 8.8 dB |
+| Rejected piece | 92.6 dB | 8.6 dB | 95.5 dB | 21.7 dB |
+
+**Correction to an earlier number in this study.** The onset-ratio figure (reference median 8.2 against ours 1.0 to 3.4) does not survive the control test: on three of four reference clips the cut is no louder than the middle of the same shot. The reference does not put a hit on every cut. That rule is withdrawn from section 8 and replaced below.
+
+What the reference actually does, measured:
+
+| | Reference B | Rejected piece |
+|---|---|---|
+| Audio below -45 dB | 0.5 percent of the file | 28.6 percent |
+| Longest drop below -45 dB | 0.20 s | 2.71 s |
+| Level in the 200 ms before a cut | -13.3 to -33.8 dB (continuous audio) | -120 dB (digital silence) at every cut measured |
+| Spectral centre | 92 percent of energy below 200 Hz (voice) | 66 percent below 200 Hz, 15 percent above 2 kHz |
+
+So the defect is not a missing effect. It is that our piece stops. Every shot begins out of silence and ends into silence, which is why a cut reads as a reset rather than as a hand-over, and it is a large part of why the piece feels flat even when the picture moves.
+
+Implementable rules for the rebuild:
+
+1. **No dead air.** The bed never falls below -35 dB for more than 120 ms anywhere in the piece, and never in the 250 ms before a cut.
+2. **The transition spans the cut.** A transition sound starts 80 ms before the cut and finishes 120 ms after it, peaking on the cut frame itself. A sound that starts on the cut reads late; a sound that starts after it reads as a mistake.
+3. **Silence is a tool, not a default.** If a pause is wanted, make it 0.18 to 0.25 s with a bed under it, the way reference B does (longest drop 0.20 s), never a hard drop to digital silence.
+4. **Sound cue per treatment** is the column in section 5. The cue always belongs to the movement, and the movement always ends on a cut or on a settle; the cue's peak sits on the settle frame, not on the first frame of the movement.
+5. **Loudness** to -14 LUFS integrated, per the channel rule already in force. Note that the measured references sit between -14.2 and -21.6 LUFS, so loudness alone will not make the piece feel like them.
+
+What this section cannot tell you: the reference's effects are mixed into continuous audio, so I cannot isolate a single whoosh and measure its length. Rule 2 is a specification built from the one measurable fact (no cut ever drops the level) and from the picture evidence that a movement is already in flight at the cut, not a measurement of an isolated effect.

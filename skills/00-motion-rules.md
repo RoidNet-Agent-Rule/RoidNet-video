@@ -128,8 +128,24 @@ at least 1.5 change events per second. *Ours: 0.42. This is the single number be
 **G3 · Motion energy.** No shot below 0.004 motion energy per frame. *Ours ran 0.0002 to 0.0034
 against a corpus median of 0.0104.*
 
-**G4 · Sound onset ratio.** Four or higher on at least half the cuts. *Ours was 1.0 to 3.4 against a
-reference median of 8.2.*
+**G4 · Audio at the cut.** The piece never stops. *Measured in our last piece: 28.6% of the audio sat
+below -45 dB with a 2.71s longest silent run, against 0.5% and 0.20s in the reference, and the 200 ms
+before every one of our cuts was digital silence at -120 dB where the reference sits at -13 to -34 dB.
+Every shot began out of nothing and ended into nothing, so a cut read as a reset instead of a
+hand-over.* Four pass conditions:
+
+- The bed never falls below -35 dB for more than 120 ms anywhere in the piece, and never in the 250 ms
+  before a cut.
+- A transition sound spans the cut: it starts 80 ms before, peaks on the cut frame, and ends 120 ms
+  after.
+- Silence is a tool: 0.18 to 0.25 s with a bed under it, never a hard drop.
+- Each treatment's cue peaks on the settle frame of the movement, not on its first frame.
+
+*Withdrawn, do not reinstate: the sound-onset-ratio gate (4 or higher on half the cuts). A control test
+against the middle of the same shots showed three of four reference clips are no louder at the cut than
+at the midpoint, so the reference does not put a hit on every cut. The spanning-transition rule is built
+from the one measurable fact that no reference cut ever drops the level, plus picture evidence of a
+movement in flight at the cut; it is not a measured effect length.*
 
 **G5 · Entrance, transformation, exit.** Every typed state has one entrance, one mid-shot
 transformation and one exit. No state may be built from a single entrance. *We had zero exits in

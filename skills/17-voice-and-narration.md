@@ -55,5 +55,5 @@ Check: voice-only track through silencedetect, no gap longer than a breath, voic
 
 - **G1, shot length.** The voice sets the shot: a phrase is about 1.2s, so a shot is one to three
   phrases, and nothing runs to 12 seconds. Average shot 1.8 to 3.0s.
-- **G4, sound onset ratio.** The voice landing on a cut is what makes the cut feel early. Four or
-  higher on at least half the cuts, from the single take described above.
+- **G4, audio at the cut.** The voice sits on a bed that never drops out, and a cut is a hand-over, not
+  a reset: the 200 ms before a cut is never digital silence.
