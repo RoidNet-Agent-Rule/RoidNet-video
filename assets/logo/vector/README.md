@@ -17,15 +17,24 @@ coordinate sits on a stroke centreline measured from the master's ink bands; the
 rebuilt from primitives (rings, arcs, straight strokes, rounded bowls). It carries paths only, no font
 dependency and no embedded raster, and the viewBox is tight to the artwork: `0 0 450 82`.
 
-## The five variants
+## The variants, and the job each one does
 
-| File | What it is for |
-|---|---|
-| `roidnet-logo-colour-transparent.svg` | the default: blue "Roid" + white "Net" on nothing, for navy or dark fields |
-| `roidnet-logo-colour-navy.svg` | the official lockup look: the same art on the navy field, `#052C4A` |
-| `roidnet-logo-currentcolor.svg` | one colour from `currentColor`, so any tint can be applied at render time |
-| `roidnet-logo-mono-black.svg` | single colour black, for a light field |
-| `roidnet-logo-mono-white.svg` | single colour white, for a dark field |
+Four colourways. Pick by the field the mark lands on, not by taste.
+
+| File | Field | Job |
+|---|---|---|
+| `roidnet-logo-colour-navy.svg` | dark | The official lockup: blue "Roid" + white "Net" on the navy field. The tile, the end card, the avatar. |
+| `roidnet-logo-colour-transparent.svg` | dark | The same blue + white with no field of its own, for anywhere the dark ground is already there. Not for paper: white on cream is 1.18:1 and the "Net" disappears. |
+| `roidnet-logo-colour-paper.svg` | light | Blue "Roid" + ink "Net" on nothing. **The film's asset.** Chosen under his instruction of 13 Dec to rebuild the mark so it works in whatever colour the situation needs; blue + ink keeps the two-tone reading that makes the mark and every letter is legible on paper (2.49:1 and 16.06:1). |
+| `roidnet-logo-mono-black.svg` | any | One colour, black. Print, single-colour surfaces, stamps, faxes, anything that cannot hold two inks. |
+| `roidnet-logo-mono-white.svg` | dark | One colour, white. Single-colour on a dark ground. |
+| `roidnet-logo-currentcolor.svg` | any | Inherits `currentColor`, so a render or a page can tint it at the point of use. For anything not covered by the four colourways. |
+
+Rules that go with them:
+
+- **On paper, never the blue + white file.** That is the mistake the old wordmark made and it is why the paper colourway exists.
+- **The two-tone reading is the mark.** Do not collapse "Roid" and "Net" to one colour unless the surface forces it; if it does, mono black, not a tint of blue.
+- **No recolouring by tint.** The colourways above are the allowed states. `currentColor` is for a surface we do not own, not a licence to invent a fifth.
 
 `roidnet-icon-512.webp` is the master the vector was fitted against, kept beside it as the reference.
 
@@ -154,7 +163,7 @@ stroke either. The next thing to try is drawing the chevron and the slash as a s
 Final state of the fit: lockup **0.882**, `<` 0.874, `/>` 0.778, `R` 0.92, `N` 0.92, `t` 0.97, `i` 0.95,
 `d` 0.90, `o` 0.85, `e` 0.82.
 
-## The light-field colourway (added 13 Dec 2026, pending the owner's nod)
+## Why the paper colourway exists (added 13 Dec 2026)
 
 Checked on the field the film actually uses, warm paper `#EFECE6`, at 900px:
 
@@ -168,6 +177,7 @@ So the transparent full-colour variant is the **dark-field** asset, not the film
 film should use `roidnet-logo-colour-paper.svg`, which is the same geometry with the white group
 replaced by ink `#0B1020`.
 
-This is a colourway, not a redraw: no coordinate changed. It needs his nod because it adds a fourth
-colour state to the brand, and if he would rather the mark only ever appear as blue-and-white on navy,
-then on paper the right answer is `roidnet-logo-mono-black.svg` or the tile, not this file.
+This is a colourway, not a redraw: no coordinate changed. It is **decided, not open**: his instruction
+of 13 Dec was to rebuild the mark so it can be used in whatever colour the situation needs, with a
+background and without one, which delegates the colourway. On paper the film uses this file; blue +
+white stays the dark-field asset.
