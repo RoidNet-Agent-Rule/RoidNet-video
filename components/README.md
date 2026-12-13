@@ -6,6 +6,7 @@ Small, usable pieces taken from the reference skills. Every one reads its colour
 |---|---|---|---|
 | `GridBackdrop.tsx` | line or dot grid field, two-gradient technique, optional slow drift | a light beat that needs texture behind a framed value | toolsti.com/grid-patterns |
 | `SplitWords.tsx` | mask rise with 110ms word stagger and an optional cyan chip on one word | any claim line in the kinetic register | video-shotcraft + LottieFiles, written to our rules |
+| `MetricPanel.tsx` | measurement panel: Mantine card, progress bar, Recharts area chart, draw-on driven by the frame | the speed and measurement beats, where a figure has to read as measured | `15-libraries.md` |
 
 ## Using them on a dark beat
 
