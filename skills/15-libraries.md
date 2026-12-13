@@ -46,6 +46,16 @@ What we surveyed, judged on three things only: does it render as plain HTML/CSS 
 
 `components/MetricPanel.tsx`: a measurement panel with a Mantine card, a Mantine progress bar and a Recharts area chart, the draw-on driven by `useCurrentFrame`. That is the pattern for every data beat.
 
+## Tailwind: attempted, blocked, reverted (13 Dec 2026)
+
+Adding Tailwind was tried deliberately, so the Tailwind-first galleries could come in.
+
+- Installed tailwindcss 3.4.19 with postcss and autoprefixer, `corePlugins.preflight: false` so nothing is reset globally, and `content` limited to `components/`, so it could only ever apply to the components that ask for it.
+- With the PostCSS pipeline in place the Remotion bundle produced no output at all: three runs at 60s, 85s and 100s+ with `postcss.config` in both ESM and CJS form. The same entry point bundles in about 86s without it, so this is the PostCSS/Tailwind path, not a slow machine.
+- Reverted: dependency, configs and the scratch CSS are gone, and the repo builds again. Two components written in that idiom (a bento grid and a ring stat) were **not committed**, because an unverified component is worse than none.
+
+Next step for whoever picks this up: prove the bundler runs Tailwind at all on a two-class component before wiring anything from a gallery, then install the galleries on top of that. Until then the Tailwind-first list above stays blocked on a build question, not on a licence.
+
 ## Sources
 
 Licences read from the npm registry on 13 Dec 2026; Aceternity, Magic UI, Kokonut, Motion Primitives and 21st.dev read from their own sites the same day.

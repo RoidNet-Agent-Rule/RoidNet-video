@@ -17,6 +17,11 @@ import { display, PALETTE } from '../theme';
  */
 export type MetricPoint = { label: string; value: number };
 
+// Arabic and Latin in one string reorder under the bidi algorithm: "قياس على شبكة 3G"
+// loses the 3 out of place. Wrapping every Latin or digit run in a left-to-right
+// isolate (U+2066 ... U+2069) pins it where it belongs, whatever the paragraph direction.
+const isolate = (s: string) => s.replace(/[A-Za-z0-9][A-Za-z0-9.%+\-]*/g, (m) => `\u2066${m}\u2069`);
+
 export const MetricPanel: React.FC<{
   title: string;
   figure: string;
@@ -46,7 +51,7 @@ export const MetricPanel: React.FC<{
     >
       <Stack gap="sm">
         <Group justify="space-between" align="flex-start">
-          <Text style={{ ...display(34), color: PALETTE.ink, letterSpacing: '-0.01em' }}>{title}</Text>
+          <Text style={{ ...display(34), color: PALETTE.ink, letterSpacing: '-0.01em' }}>{isolate(title)}</Text>
           <Badge radius="sm" style={{ background: PALETTE.cyan, color: PALETTE.ink }}>live</Badge>
         </Group>
 
@@ -55,16 +60,16 @@ export const MetricPanel: React.FC<{
           {unit ? <Text style={{ ...display(34), color: PALETTE.ink, opacity: 0.6 }}>{unit}</Text> : null}
         </Group>
 
-        <div style={{ height: 220, clipPath: `inset(0 ${100 - eased * 100}% 0 0)` }}>
+        <div style={{ height: 220, clipPath: `inset(0 ${Math.max(0, 100 - eased * 100)}% 0 0)` }}>
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+            <AreaChart data={data} margin={{ top: 8, right: 14, bottom: 0, left: 14 }}>
               <defs>
                 <linearGradient id="metricFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor={PALETTE.cyan} stopOpacity={0.45} />
                   <stop offset="100%" stopColor={PALETTE.cyan} stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <XAxis dataKey="label" tick={{ fill: PALETTE.ink, fontSize: 18, opacity: 0.55 }} axisLine={false} tickLine={false} />
+              <XAxis dataKey="label" tick={{ fill: PALETTE.ink, fontSize: 18, opacity: 0.55 }} axisLine={false} tickLine={false} interval={0} tickMargin={10} padding={{ left: 10, right: 10 }} />
               <YAxis hide domain={['dataMin', 'dataMax']} />
               <Area
                 type="monotone"
@@ -89,7 +94,7 @@ export const MetricPanel: React.FC<{
           />
         ) : null}
 
-        {note ? <Text style={{ ...display(20), color: PALETTE.ink, opacity: 0.6 }}>{note}</Text> : null}
+        {note ? <Text style={{ ...display(20), color: PALETTE.ink, opacity: 0.6 }}>{isolate(note)}</Text> : null}
       </Stack>
     </Card>
   );
