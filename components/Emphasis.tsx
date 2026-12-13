@@ -22,12 +22,12 @@ import { PALETTE } from '../theme';
  * clips them at 96px.
  */
 
-export type EmphasisColour = 'ink' | 'violet' | 'cyan';
+export type EmphasisColour = 'ink' | 'yellow' | 'cyan';
 export type EmphasisVariant = 'underline' | 'circle' | 'box';
 
 const COLOURS: Record<EmphasisColour, string> = {
   ink: PALETTE.ink,
-  violet: PALETTE.violet,
+  yellow: PALETTE.lemon,
   cyan: PALETTE.cyan,
 };
 
