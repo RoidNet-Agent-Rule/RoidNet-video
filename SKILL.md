@@ -1,6 +1,6 @@
 ---
 name: roidnet-motion
-description: Use this skill whenever the user asks for a short-form motion video, animated promo, reel, TikTok, Shorts, kinetic typography, or creative motion graphic for RoidNet or any RoidNet product, especially with Arabic text. Produces a full shot-by-shot motion plan (hook, beats, transitions, typography, sound) and the implementation (Remotion, HTML/GSAP, or After Effects spec) in the RoidNet light-background look. Trigger even if the user only says "make a reel", "motion", "promo video", or "فيديو موشن".
+description: Use this skill whenever the user asks for a short-form motion video, animated promo, reel, TikTok, Shorts, kinetic typography, or creative motion graphic for RoidNet or any RoidNet product, especially with Arabic text. Produces a full shot-by-shot motion plan (hook, beats, transitions, typography, sound) and the implementation (Remotion, HTML/GSAP, or After Effects spec) in the RoidNet navy-and-paper look. Trigger even if the user only says "make a reel", "motion", "promo video", or "فيديو موشن".
 ---
 
 # RoidNet Motion

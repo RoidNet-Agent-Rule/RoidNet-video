@@ -14,6 +14,8 @@ Everything here is deterministic: the same source renders the same frames. Nothi
 ## What is in it
 
 ```
+SKILL.md                THE doctrine for motion work. Read this first; where it and a numbered file disagree, this wins
+references/motion-patterns.md   the transition library, easings and Arabic type rules SKILL.md reads before any shot list
 colours.ts              the locked palette, single source of truth
 theme.ts                the two font variables + the palette the compositions read
 variants.jsx            the ten background variants, one composition, prop v = 1..10
@@ -37,7 +39,7 @@ skills/18-sound-design.md            generated cues, levels, the cue vocabulary
 DECISIONS.md            settled series decisions, each one a rule (D1: the voice is Charon)
 assets/patterns/        background patterns as our own CSS and SVG, offline
 assets/audio/           the audio masters for the cut: t03.wav the voice, outro.wav the close, sfx.wav the bed
-skills/                 the six style files and the shared motion rules
+skills/                 the numbered craft notes, 01-18. Detail library under SKILL.md, not a second set of rules
 ```
 
 ## How to run it

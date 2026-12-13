@@ -51,7 +51,7 @@ Remotion: use `spring({ fps, frame, config: { damping: 12, stiffness: 180, mass:
 - Floating shapes: 3-6 brand shapes drifting at different speeds and depths (parallax 0.3x / 0.6x / 1x).
 - Underline draw: stroke-dashoffset animation on the highlighted word, 0.3s.
 - Icon loop: 2-frame wiggle or rotate +/-3deg every 0.5s.
-- Highlight sweep: gradient bar behind the highlighted word grows from right to left (RTL), 0.25s.
+- Highlight bar: a flat cyan bar behind the highlighted word grows from right to left (RTL), 0.25s. Flat fill, no gradient.
 - Number ticking, progress bars filling, cursor clicking, chat bubbles popping.
 - Light sweep: **banned.** A sheen across a card reads as a template. Use the underline draw or a number tick instead.
 
