@@ -8,7 +8,7 @@ Every animation gets a row before it is used. No row, no use.
 
 | File | What it is | Source URL | Licence | Attribution required |
 |---|---|---|---|---|
-| _(none yet)_ | | | | |
+| `gatin--smoke.json` | A cat that sits and blinks, 800x800, 25fps, 3.2s, 3 colours. The asset that proves the Lottie route end to end. | https://raw.githubusercontent.com/airbnb/lottie-web/master/demo/gatin/data.json | MIT (airbnb/lottie-web repository) | No |
 
 ## The rule
 
