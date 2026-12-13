@@ -111,6 +111,40 @@ and the word-emphasis device (the punch, one word per line, chosen by the voice)
 - Any palette other than the locked five, and any face other than Almarai and Alexandria.
 - Ken Burns on stills: our stills are real captures inside panels, and a drifting capture implies a camera we did not have. The camera push happens on the panel, not as a drift across the capture inside it.
 
+## Measured gates: pass conditions, not advice (adopted 13 Dec 2026)
+
+Every RoidNet video passes all of these before it leaves the machine. They are not style notes; a cut
+that misses one is not ready. The numbers come from a frame-by-frame study of the references he
+pointed at (`MOTION-VOCABULARY-fc68d891.md`, 13 Dec 2026); the "ours" figure in each one is what our
+last piece measured, which is why the gate exists.
+
+**G1 · Shot length.** Average shot 1.8 to 3.0 seconds. The longest typed shot is 4.5 seconds and only
+if it carries at least nine visible change events. *Ours: 4.09 average, with a 12.27 second shot.*
+
+**G2 · The glance rule.** Something visibly new at least every 0.5 seconds, never more than 0.6 apart:
+at least 1.5 change events per second. *Ours: 0.42. This is the single number behind his
+"repeated repeated repeated".*
+
+**G3 · Motion energy.** No shot below 0.004 motion energy per frame. *Ours ran 0.0002 to 0.0034
+against a corpus median of 0.0104.*
+
+**G4 · Sound onset ratio.** Four or higher on at least half the cuts. *Ours was 1.0 to 3.4 against a
+reference median of 8.2.*
+
+**G5 · Entrance, transformation, exit.** Every typed state has one entrance, one mid-shot
+transformation and one exit. No state may be built from a single entrance. *We had zero exits in
+eleven shots.*
+
+**G6 · The differentiation tuple.** Entrance treatment, size direction, accent position and camera
+move. The tuple may not repeat within three shots.
+
+**G7 · The fast register exists.** Two to three frame treatments for punctuation, alongside the
+standard six to eight frame band. *Ours had no fast register at all.*
+
+**G8 · The vocabulary is T1 to T14.** `08-motion-vocabulary.md` carries the fourteen named treatments,
+each with its frame duration, curve, colour rule, sound cue and ban. The old punch, 22% scale plus a
+straight bar always on word one, is **retired** and must not appear in a new cut.
+
 ## Acceptance gate: run this on every cut before it leaves the machine
 
 The owner's list, in his words: speed, strong hooks, action movement, variety in the background, in

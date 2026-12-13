@@ -33,3 +33,22 @@ Every move below was observed in the owner's own reference (Reel 2) or in a cut 
 ## Gap, stated plainly
 
 The five-channel study notes are not in this repository, so this table is grounded in Reel 2 (studied frame by frame) and in the cuts we shipped, not in those channels. When the channel study is available, extend the table with what those videos actually do, beat by beat, rather than renaming what is already here.
+
+## The vocabulary: T1 to T14
+
+The fourteen named treatments are the vocabulary. Each one carries its own frame duration, curve,
+colour rule, sound cue and ban, and a cut draws from them by name rather than inventing a move.
+
+- **The fast register exists.** Two to three frame treatments sit alongside the standard six to eight
+  frame band, and they are for punctuation: the moment a word lands, a cut, a snap back. A piece with
+  no fast register has no punctuation.
+- **The old punch is retired.** 22% scale plus a straight bar, always on word one, is gone. It is the
+  reason the last piece read as one repeated move: the same entrance, the same size direction, the
+  same accent position, every time.
+- **Differentiation.** Entrance treatment, size direction, accent position and camera move may not
+  repeat within three shots (gate G6 in `00-motion-rules.md`).
+
+The fourteen rows are transcribed from the frame-by-frame study (`MOTION-VOCABULARY-fc68d891.md`,
+section 5). They are not transcribed yet: that file is not in this repository and was not on the build
+machine, so the table below is the next thing to land. Until it does, a cut may not claim to use the
+vocabulary.

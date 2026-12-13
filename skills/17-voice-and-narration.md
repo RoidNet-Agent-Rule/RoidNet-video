@@ -50,3 +50,10 @@ Check: voice-only track through silencedetect, no gap longer than a breath, voic
 - Voice-only track, `silencedetect` at -40dB, nothing longer than 1.0s.
 - Voice runs from the first frame to the loop point.
 - The line the type shows is shorter than the line the voice says, never a word-for-word repeat.
+
+## The measured gates that concern the voice
+
+- **G1, shot length.** The voice sets the shot: a phrase is about 1.2s, so a shot is one to three
+  phrases, and nothing runs to 12 seconds. Average shot 1.8 to 3.0s.
+- **G4, sound onset ratio.** The voice landing on a cut is what makes the cut feel early. Four or
+  higher on at least half the cuts, from the single take described above.

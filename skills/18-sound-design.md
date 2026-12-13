@@ -35,3 +35,9 @@ The owner asked for fitting sound effects as part of the build, not a later pass
 - Voice-only track through `silencedetect`: no gap longer than a breath.
 - No cue peak inside 80ms of a stressed syllable.
 - Loudness -15.5 LUFS integrated, true peak under -1.0 dBTP.
+
+## The measured gate that concerns sound
+
+**G4 in `00-motion-rules.md`:** sound onset ratio four or higher on at least half the cuts, measured
+against the reference median of 8.2. Our last piece sat at 1.0 to 3.4, which is why it read flat even
+where the picture moved. A cue that lands nowhere near a cut does not count towards the ratio.
