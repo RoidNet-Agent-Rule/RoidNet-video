@@ -1,6 +1,6 @@
 # RoidNet logotype, vector reconstruction
 
-**Status: work in progress, NOT approved, do not use in a cut yet.** The logo of record is still
+**Status: fitted to 0.876 against the 512 master, NOT yet approved by the owner. Do not use in a cut until he signs it off.** The logo of record is still
 `../roidnet-wordmark.webp` (180x33) and the 512 square master in this folder. The producer has been
 told to use the 512 tile at 200px; that stands until the owner approves a vector.
 
@@ -101,3 +101,28 @@ fit, and no global weight change moves them.
 The brackets were left at their pass-1 weight, because thinning them to match the master measured
 worse overall (0.709 against 0.771 for the `<`), which means their error is in the geometry of the
 chevron, not its thickness.
+
+## Pass 3: the four coordinate fits, and where the lockup now sits
+
+Each glyph was fitted separately by coordinate descent against the master's ink mask, at the logotype's
+native 450x82, and the whole lockup was re-measured after each one.
+
+| Glyph | Pass 2 | Pass 3 | What moved |
+|---|---|---|---|
+| `R` | 0.64 | **0.92** | bowl radius and the height it closes at, shoulder x, leg start and end |
+| `N` | 0.80 | **0.92** | diagonal start moved right off the stem, end pulled in, stems re-seated |
+| `t` | 0.82 | **0.97** | stem x, crossbar height, foot |
+| `i` | 0.85 | **0.95** | stem x, dot centre and radius |
+| `d` | 0.82 | **0.90** | bowl left, top and bottom, stem |
+| `o` | 0.85 | **0.85** | ring centre and radius, dot, slash start and end, both gap angles |
+| `e` | 0.80 | **0.82** | centre, radius, bar height |
+| `<` | 0.77 | **0.77** | chevron thickness only; the geometry is still a plain polygon |
+| `/>` | 0.77 | **0.77** | chevron and slash, same limit |
+| **lockup** | 0.70 | **0.876** | |
+
+The two brackets are now the weakest elements at 0.77 each. Their error is not weight and not position:
+it is the chevron's inner geometry, which is drawn as a simple polygon where the master's arms have a
+slightly different inner cut. That is the next thing to fit.
+
+Measured at 900px with both images resampled the same way, whole-lockup agreement is 0.848, which is
+the number the side-by-side image reflects.
