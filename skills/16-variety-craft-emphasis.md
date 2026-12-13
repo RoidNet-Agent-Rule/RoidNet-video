@@ -83,3 +83,19 @@ for the single shock moment in the piece.
 Add to the acceptance gate: at least six backgrounds, at least eight entrance kinds, at least six
 shape containers, one punched word per line maximum, and no two consecutive beats sharing a
 background, an entrance kind or a container.
+
+## 4. Libraries, not hand-drawn shapes
+
+The owner's rule: graphics are built with the libraries installed in the repo, not with hand-drawn
+SVG. Inside the Remotion compositions:
+
+- **Recharts** for anything chart-like: bars, a draining bar, a comparison. Animations off; the
+  chart is driven by the frame, not by its own timers.
+- **Mantine** for panels, stat blocks, switches, chips, badges, textareas and buttons. The theme is
+  overridden at the provider with our palette, zero radius and no default shadow, so nothing arrives
+  with Mantine's own look.
+- **Lottie** for looping motion only, played frame-deterministically. Never on its own clock.
+- **Tailwind** for layout, compiled to static CSS at build time. Layout only, never colour.
+
+The palette and surface rules do not bend because a library has defaults. If a library cannot be
+made to sit in our surface, it is the wrong library for that beat.
