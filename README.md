@@ -31,6 +31,9 @@ rec2.mjs                records roidnet.com through Chrome DevTools Protocol wit
 stills.mjs              pulls any number of stills out of the rendered mp4
 rp.mjs                  renders a frame range to a segment, for joining in parts
 skills/09-pace-and-devices.md   pace targets, the counter and underline devices, the stills rule
+skills/16-variety-craft-emphasis.md  the variety budget, motion craft, the word-emphasis device
+skills/17-voice-and-narration.md     the voice: Charon, always, and how the script is written for it
+DECISIONS.md            settled series decisions, each one a rule (D1: the voice is Charon)
 assets/patterns/        background patterns as our own CSS and SVG, offline
 assets/audio/           the audio masters for the cut: t03.wav the voice, outro.wav the close, sfx.wav the bed
 skills/                 the six style files and the shared motion rules

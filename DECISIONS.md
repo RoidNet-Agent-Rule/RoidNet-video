@@ -29,3 +29,31 @@ One line per decision, newest last, with the date it was settled and where it li
 | 13 Dec 2026 | The 17-beat 28.57s cut is the reel of record. `reel.jsx` from the content agent's evening bundle replaces the 18-beat version, and its speed budget (180-200ms entrances, 50ms word stagger, camera resolved by about 0.34 of the beat, hard-cut exits, nothing under 0.8s or over 3s) is now a section of `skills/00-motion-rules.md`. Those numbers override the older 110ms stagger and 260ms entrance. | `reel.jsx`, `skills/00-motion-rules.md` |
 | 13 Dec 2026 | Tailwind is in, deliberately: tailwindcss 4.3.5 through `@remotion/tailwind-v4`'s webpack override, preflight never imported, and the only CSS file is `components/tailwind.css`, imported by the components that use utilities. The Tailwind-first galleries are unblocked. | `skills/15-libraries.md`, `components/tailwind.css` |
 | 13 Dec 2026 | `MetricPanel`'s chart takes a 44px margin on both sides so the first and last x-axis labels sit inside the card. The draw-on is complete by frame 20, so the last frame is the one that used to clip. | `components/MetricPanel.tsx` |
+| 13 Dec 2026 | The narration voice is Charon, always, for every RoidNet video, with a natural Syrian Levantine delivery, fast and without pauses. It is not chosen per video and not a template variable. Merged from the content agent as D1; the full text and his words are kept below the table. | `DECISIONS.md`, `skills/17-voice-and-narration.md` |
+
+## Detail: the incoming decisions, kept in full
+
+## D1 · The narration voice is Charon, always
+
+**Settled:** 13 December 2026, in his words: «Charon — احفظ هذا بسكريبت تبعنا كمان».
+
+Every RoidNet video on this series is narrated in **Charon**. It is not chosen per video and it is
+not a template variable. A script, a mux note or a render brief that names any other voice is wrong
+before it starts.
+
+**Delivery direction that goes with it:** natural Syrian Levantine colloquial, fast and energetic,
+almost no pauses between phrases, no newsreader formality, no classical MSA cadence. The read is a
+person telling you something he noticed, not an announcer.
+
+**What this changes in practice:**
+
+- The script is written for that read: short Levantine clauses, colloquial forms (عم، بي، هلأ، هون،
+  هاد), no words a Levantine speaker would not say out loud.
+- The mux note names Charon and carries the delivery line above. It is copied, not retyped.
+- Line lengths are written to the fast read: about 1.2s per phrase, and the on-screen type is a
+  shortened version of the spoken line, never a transcript of it.
+- A voice test is not run again. Charon is not a candidate; it is the voice.
+
+**Why:** a different voice was used by mistake on 13 Dec and he rejected the cut on the voice alone,
+before discussing anything else: «الصوت سيء جدا، استخدم الأصوات اللي كنا نستخدمها». Every earlier
+RoidNet video was Charon. Reversing this costs a full re-record and a re-mux of the whole piece.

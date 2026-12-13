@@ -90,6 +90,19 @@ not drift back.
 - Word stagger inside a line: 50ms, first word at 30ms. Beat entrance: 180-200ms. Camera resolved by about 0.34 of the beat, exits are hard cuts. These come from the speed budget above; where the two ever disagree, the budget wins.
 - Idle breathing period: 2 to 4 seconds, amplitude 0.5 to 1.5%.
 
+## The voice
+
+Charon, always, for every RoidNet video. Read `17-voice-and-narration.md` and `../DECISIONS.md` D1
+before writing a script or a mux note. Delivery: natural Syrian Levantine, fast, almost no pauses.
+
+## Variety, craft and emphasis
+
+Read `16-variety-craft-emphasis.md` before building any cut. It carries the variety budget (six
+backgrounds, eight entrance kinds, six shape containers, none repeating in adjacent beats), the
+motion-craft rules that make fast movement read beautiful (overlap, anticipation, overshoot and
+settle, follow-through, weight, arcs, camera answering content, exit momentum, shadow with scale),
+and the word-emphasis device (the punch, one word per line, chosen by the voice).
+
 ## Not applied
 
 - **The five-layer stack stays banned:** background mesh, grade overlay, film grain, vignette and glow all at once, on every beat. What the graphic standard allows instead, settled 13 Dec 2026: one restrained grade for the whole piece, one real texture layer, neither of them over type, no glow on the hero element. That is a surface, not a stack.
@@ -114,6 +127,11 @@ and explain.
    control panel, an end card. The same rounded rectangle six times fails.
 8. **Beautiful** - pause any frame and it looks like something a studio shipped. If it would not go
    in a portfolio, it is not ready.
+
+9. **Variety count** - at least six backgrounds, eight entrance kinds and six shape containers, and
+   no two consecutive beats sharing a background, an entrance kind or a container.
+10. **Emphasis** - one punched word per line at most, chosen by where the voice stresses, never the
+    same word position twice in a row.
 
 Two checks that catch what the eye misses: build a voice-only track and run `silencedetect` on it
 (no gap longer than a breath, and the voice must reach the loop point), and open full-size frames at
