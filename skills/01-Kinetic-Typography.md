@@ -1,55 +1,47 @@
-# Kinetic Typography
+# 01 · Kinetic Typography
 
-**الإيقاع بالكلمة**
+**the word is the shot**
 
-> ملف برومبت مستقل لـ Claude • سلسلة «استايلات الموشن جرافيك» • متقن | Mutqin  
-> لصاحب المشروع: ارفع هذا الملف وحده مع السكريبت أو الفويس، واكتب «نفّذ الفصل بالاستايل المرفق». ولتجربة المثال اكتب «نفّذ مشهد العرض».
+> Self-contained rule set for a RoidNet video. This file alone is enough: art direction, motion, palette, sound, gate.
+> Motion craft lives in `00-motion-rules.md`; this file covers only what this style looks like and how its beats are built.
 
-## مهمة Claude عند استلام الملف
+## Ship rules (these win over anything below)
 
-تصرف كمخرج موشن ومصمم حركة ينفّذ المشهد. إذا وصل سكريبت أو فويس فطبّق قواعد الاستايل على معناه، واستبدل نص العرض وموضوعه بمحتوى المستخدم. عند طلب «مشهد العرض» أو تنفيذ الملف وحده، استخدم المشهد الجاهز أدناه. وإذا طلب المستخدم مخططًا أو برومبت فقط، سلّمه بالشكل الذي طلبه.
+- **Duration is a variable.** It comes from the script and the voice. Default 40 to 60s at 1080x1920 when the owner has not said otherwise. One beat per spoken clause; the beat count follows the voice, never the reverse.
+- **Type:** Almarai ExtraBold for display and captions, used very large. Alexandria Black only for the hero word. No third face.
+- **Palette (locked, permanent):** paper `#EFECE6`, ink `#0B1020`, violet `#6C3BFF`, cyan `#19D3FF`, lemon `#FFD84D` for the key word only, coral `#FF5C39` for shock beats only. Website blue `#0099FF` is not a video colour.
+- **Surface:** solid fields, hard edges, one colour per surface. No gradients, no glow, no soft shadows, no streaks. Depth is a hard ink offset. Motion comes from type and cuts.
+- **Footage:** real captures only, never a fabricated interface. A capture sits in a light frame labelled real; any enlargement is cropped from that same frame.
+- **Fast.** Short holds, quick entrances, exits faster still. If a beat feels comfortable, it is too slow.
+- **Ending:** the approved spoken close with the wordmark, short, on its own beat. Phone number small in the top corner throughout.
 
-الافتراضي حلقة يوتيوب أفقية 1920×1080 بمعدل 30 إطارًا/ثانية. مشهد العرض مدته 18 ثانية. لو فيه فويس، مدته ووقفاته تحكم المونتاج. علّم بدايات الجمل وكلمات الحركة بعد سماعه. إذا تعذرت قراءة الصوت، اعمل من النص المتاح بتوقيت تقديري واذكر ذلك، أو اطلب التفريغ لو مفيش نص. اترك هامش قراءة 6% للنص، واحفظ اتجاه العربية وتشكيل الحروف. اعزل الاسم الإنجليزي والأرقام عند مزجهما بالعربي. مثال الـ18 ثانية يوضح الأسلوب، وتوزيع الوقت يتغير مع الكلام الحقيقي.
+## Build
 
-## الإخراج الفني
+Empty field, one line of type, one property of one word changes. Hero word 240-330px on a 1080-wide frame, supporting line 110-140px. Single baseline, right aligned, the rest of the frame quiet. Paper field, ink type, one lemon chip on the key word.
 
-عامل الكلمة كبطل للّقطة. تبدأ الفكرة بفراغ وصوت، وتصل ذروتها بتغيير واحد في حجم كلمة أو مكانها. هوية العرض نبيتي حبر #381525، كتابة عاجية #FFF1D9، وكلمة التأكيد برتقالي #FF9351. استخدم خطًا عربيًا واضحًا بأوزان متعددة مثل Alexandria أو خط عربي متاح محليًا. ابنِ التكوين على خط أساس واحد من اليمين. على عرض 1920 اجعل العنوان البطل قرابة 160–220 بكسل، والعبارة المساعدة 68–88. قِس العرض الفعلي بعد تحميل الخط وصغّر المقاس عند الحاجة. احتفظ بالحواف الكاملة للحروف والنقط.
+## Motion
 
-## قاموس الحركة
+Line rises from a mask in 8-10 frames, settling on the baseline; measure dots and hamza before placing the mask. Pulse: key word scales to 108% around a fixed anchor in 3 frames, back in 5, once per sentence, then a real pause. Whole shaped words only, never split a join. The baseline can extend into the next beat's edge. Camera locked.
 
-- **دخول العبارة.** حرّك سطرًا عربيًا كاملًا من أسفل قناع أفقي مسافة تقارب ارتفاع السطر خلال 8 إطارات. سرّع البداية واهدأ عند خط الأساس. في المحاذاة الرأسية احسب امتداد النقاط والهمزات فوق الحرف وتحته.
-- **النبضة.** عند المقطع المنبور من كلمة التأكيد، ارفع حجم الكلمة حول مرساة ثابتة إلى 108% في 3 إطارات ثم أعده إلى 100% خلال 5. استخدم النبضة مرة واحدة في الجملة، واترك للقارئ وقفة بعدها.
-- **الحروف العربية.** اكشف الكلمة بقناع على النص المشكّل كاملًا إذا احتجت أثر الكتابة. استخدم حدود الكلمات للتقطيع، واترك المسافات الأصلية في النسخة النهائية.
-- **الانتقال والصوت.** حوّل خط أساس الكلمة إلى خط تقف عليه الجملة التالية. نقرة جافة على الظهور الأول وضربة مكتومة على كلمة الذروة تكفيان. اقفل الكاميرا حتى تنسب العين الحركة للحروف.
+## Beats
 
-## مشهد العرض • 18 ثانية
+One beat per spoken clause; a heavy word gets build then landing. Long voice: split clauses, never speed the type. Short voice: hold the last word and let the pause be the beat.
 
-**الفويس المصري المقترح:** «بص على كلمة صوت. وهي صغيرة في الركن، كأن حد بيهمس لك. دلوقتي نفس الكلمة كبرت، وعينك راحت لها. اسمع الوقفة دي… الكلمة اللي بعدها أخدت وزنها من السكوت.»
+## Sound
 
-| الزمن | اللي يظهر ويتحرك |
-|---|---|
-| 0–3 ث | افتح على «صوت» في الركن اليمين بحجم 76 بكسل. خَلّي ثلاثة أرباع الكادر فراغًا. أول ثانية تقدم الفكرة قبل ظهور اسم الاستايل. |
-| 3–7 ث | على «بيهمس لك» تقترب عبارة صغيرة من «صوت» واستقرت على نفس الخط. اتركها تقرأ. |
-| 7–11 ث | على «كبرت» تنتقل «صوت» وحدها إلى قلب الكادر وتملأ نحو ثلثي عرضه. اكشف تحتها «نفس الكلمة» في وزن أخف ليظهر الدرس بصريًا. |
-| 11–14 ث | عند «الوقفة دي» أخفِ السطر المساعد. ثبّت الكلمة الباقية واترك سكتة فعلية قدرها نصف ثانية تقريبًا وفق التسجيل. |
-| 14–18 ث | كلمة «السكوت» تهبط على خط الأساس وتستقر. اكشف اسم Kinetic Typography صغيرًا أسفل التكوين أثناء الثبات الأخير. |
+Dry click on first appearance, muted thud on the peak word. Bed underneath, whoosh on the cut in and out.
 
-## لو الشرح أطول من المثال
+## Limit
 
-وزّع الفصل على ثلاثة مقاطع: حجم الكلمة، موضعها، وتوقيتها. اعرض جملة واحدة بصيغتين كل مرة، وبدّل عاملًا واحدًا. لو فيه تسجيل شاشة لـClaude، اعرض سطر البرومبت الحقيقي بحجم مقروء ثم قص مباشرة على الكلمة التي تغيّرت. خلّي نص الشاشة ينتقي الكلمات الدالة، خصوصًا عند وجود ترجمة كاملة أسفل الفيديو.
+Past roughly 20 seconds in one register the eye has learned the trick. The fix is a register change, not a shorter video.
 
-**تطبيق على موضوع تاني.** للإعلان عن أداة، اجعل اسمها كلمة الذروة، واعمل من الجملة التي تشرح فائدتها سطرًا مساندًا. لقصة هادئة، مدّد السكتات وقلّل فرق الأحجام مع بقاء النبرة مرئية.
+## Gate
 
-**وصلة اختيارية لفيديو متقن.** في النسخة المجمعة، مدّ خط الأساس أسفل «السكوت» ثم اثنه إلى ضلع بطاقة مستطيلة. اقطع على نفس الضلع في افتتاح شبكة الـBento.
+Muted, the stressed word is still obvious. At 480px wide the hero word reads and no dot or final letter clips. One lemon chip in frame.
 
-## تجربة تعديل على الهوا
+## What we learned
 
-اجمع القيم تحت أسماء واضحة: **HeroScale** لحجم كلمة التأكيد، **RevealFrames** لدخول السطر، **PauseFrames** لزمن السكتة. استخدم لقطة التعديل وحدها حين يكون ملف الفويس الأصلي ثابتًا.
-
-> أمر التجربة: «وريني نسختين من لقطة كلمة صوت. خلي عرضها في الأولى 35% من الكادر وفي التانية 70%. ثبّت مكان مرساة الكلمة واللون وتوقيت ظهورها.»
-
-**معيار القبول:** حين يُكتم الصوت، تعرف العين أي كلمة أخذت التشديد. على معاينة بعرض 480 بكسل تُقرأ الكلمة كاملة، وتظل نقطة الحرف وآخر السطر ظاهرتين في لحظة الاستقرار.
-
-## التسليم
-
-اشتغل داخل مشروع المستخدم إن وُجد واستعمل أدواته. نفّذ مشهدًا قابلًا للتشغيل والتعديل. ضع النصوص والألوان والتوقيتات ومفاتيح التحكم المذكورة أعلاه في موضع واضح واحد. لو البيئة تدعم الرندر، افتح المعاينة وافحص البداية ونقطة التحول وآخر فريم، وصدّر MP4 إذا كان مطلوبًا ومتاحًا. في بيئة Artifacts أو عند غياب أدوات الرندر، سلّم معاينة متحركة ذاتية التشغيل يمكن إعادتها من البداية، أو مصدرًا كاملًا قابلًا للتشغيل مع أمر التشغيل إذا تعذرت المعاينة. اربط كل توقيت بزمن المشهد حتى تتكرر النتيجة نفسها. إذا توفر ملف صوت ادمجه بالمشهد، واجعل مؤثرات الصوت قابلة للكتم. اذكر في التسليم ما نُفّذ فعلًا ومكان تعديل المتغيرات.
+- A crack or any effect may break the frame, never the words. It cost us a rejected hook.
+- An accent chip holds one or two words, never a clause; a bar across a phrase stops reading as a highlight.
+- The hook is chosen from scored candidates, not drafted in one take. The one-take slam scored lowest of five.
+- Three styles stitched in sequence read as a mess; one register per beat with real contrast is what he approved.

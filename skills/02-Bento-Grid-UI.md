@@ -1,55 +1,47 @@
-# Bento Grid UI
+# 02 · Bento Grid UI
 
-**شبكة تتبع الفكرة**
+**the grid carries the argument**
 
-> ملف برومبت مستقل لـ Claude • سلسلة «استايلات الموشن جرافيك» • متقن | Mutqin  
-> لصاحب المشروع: ارفع هذا الملف وحده مع السكريبت أو الفويس، واكتب «نفّذ الفصل بالاستايل المرفق». ولتجربة المثال اكتب «نفّذ مشهد العرض».
+> Self-contained rule set for a RoidNet video. This file alone is enough: art direction, motion, palette, sound, gate.
+> Motion craft lives in `00-motion-rules.md`; this file covers only what this style looks like and how its beats are built.
 
-## مهمة Claude عند استلام الملف
+## Ship rules (these win over anything below)
 
-تصرف كمخرج موشن ومصمم حركة ينفّذ المشهد. إذا وصل سكريبت أو فويس فطبّق قواعد الاستايل على معناه، واستبدل نص العرض وموضوعه بمحتوى المستخدم. عند طلب «مشهد العرض» أو تنفيذ الملف وحده، استخدم المشهد الجاهز أدناه. وإذا طلب المستخدم مخططًا أو برومبت فقط، سلّمه بالشكل الذي طلبه.
+- **Duration is a variable.** It comes from the script and the voice. Default 40 to 60s at 1080x1920 when the owner has not said otherwise. One beat per spoken clause; the beat count follows the voice, never the reverse.
+- **Type:** Almarai ExtraBold for display and captions, used very large. Alexandria Black only for the hero word. No third face.
+- **Palette (locked, permanent):** paper `#EFECE6`, ink `#0B1020`, violet `#6C3BFF`, cyan `#19D3FF`, lemon `#FFD84D` for the key word only, coral `#FF5C39` for shock beats only. Website blue `#0099FF` is not a video colour.
+- **Surface:** solid fields, hard edges, one colour per surface. No gradients, no glow, no soft shadows, no streaks. Depth is a hard ink offset. Motion comes from type and cuts.
+- **Footage:** real captures only, never a fabricated interface. A capture sits in a light frame labelled real; any enlargement is cropped from that same frame.
+- **Fast.** Short holds, quick entrances, exits faster still. If a beat feels comfortable, it is too slow.
+- **Ending:** the approved spoken close with the wordmark, short, on its own beat. Phone number small in the top corner throughout.
 
-الافتراضي حلقة يوتيوب أفقية 1920×1080 بمعدل 30 إطارًا/ثانية. مشهد العرض مدته 18 ثانية. لو فيه فويس، مدته ووقفاته تحكم المونتاج. علّم بدايات الجمل وكلمات الحركة بعد سماعه. إذا تعذرت قراءة الصوت، اعمل من النص المتاح بتوقيت تقديري واذكر ذلك، أو اطلب التفريغ لو مفيش نص. اترك هامش قراءة 6% للنص، واحفظ اتجاه العربية وتشكيل الحروف. اعزل الاسم الإنجليزي والأرقام عند مزجهما بالعربي. مثال الـ18 ثانية يوضح الأسلوب، وتوزيع الوقت يتغير مع الكلام الحقيقي.
+## Build
 
-## الإخراج الفني
+A product board where one card is active and the rest are evidence. 12 columns inside the margins, 36px gutters at 1080 wide, card titles 70-90px, figures 150-200px, labels 34px and up. Violet field, paper cards, active card ink with paper type and one hard lemon or ink offset. Never draw the grid just to show there is a grid.
 
-صمّم لوحة منتج عربية تشرح رحلة ملف من «سكريبت» إلى «فويس» إلى «فيديو». المشاهد يعرف في كل لحظة أين يبدأ وأين ينظر بعدها. ابنِ شبكة من 12 عمودًا و6 صفوف داخل الهوامش، بفاصل 24 بكسل وحافة داخلية 32 بكسل. البداية فيها بطاقة رئيسية يمينًا بعرض 7 أعمدة وارتفاع 6 صفوف، وعلى الشمال بطاقتان متساويتان تتقاسمان الأعمدة الخمسة. خلفية رمادية مخضرة #E8EFEB، أسطح فاتحة #FAFCF9، حبر #132D2B، وأخضر داكن #006B57 للحالة النشطة. استخدم إطارًا رفيعًا وزوايا 28 بكسل وخطًا عربيًا واضحًا مثل IBM Plex Sans Arabic.
+## Motion
 
-## قاموس الحركة
+Reflow, not re-entry: capture card bounds before and after, interpolate 12-16 frames on a soft ease, keep the label and identity through the move. The cursor arrives at least 4 frames before any state change. One card changes at a time, others dim. Figures land with a small overshoot then hold still. Exit: the active card grows to fill the frame and becomes the next surface.
 
-- **الوزن البصري.** البطل هو البطاقة التي يفصّلها الفويس حاليًا. البطاقة المساندة تعرض اسمًا واحدًا ودليلًا بصريًا واحدًا، مثل شكل موجة أو صورة معاينة. عناوين البطاقات 52–68 بكسل؛ أزرار الواجهة وتفاصيلها تبدأ من 38 بكسل بمقاس العرض الأساسي.
-- **تبديل أماكن البطاقات.** التقط حدود كل بطاقة قبل التغيير وبعده وحرّك بينها خلال 12–16 إطارًا بمنحنى تباطؤ ناعم. ثبّت هوية البطاقة وعنوانها عبر الحالتين. حرّك الخلفية والحاوية، ثم أعد ترتيب النص داخلها عند نقاط محددة حتى يحتفظ الحرف بنسبته.
-- **تسلسل التفاعل.** المؤشر يسبق تغير الحالة. عند الضغط ينكمش الزر إلى 97% ثم يعود، وبعدها تظهر الاستجابة. بطاقة واحدة تغيّر حالتها في اللحظة الرئيسية. خفّف بروز الباقي قليلًا مع الحفاظ على القراءة.
-- **الصوت.** نقرة خفيفة للضغطة، ونغمة قصيرة عند اكتمال المعاينة. لو فيه وقت انتظار حقيقي استخدم مؤشر تقدم مناسبًا، وفي نموذج الشرح عبّر عن الحالة بكلمات «جاهز» و«جاري التحضير» و«اكتمل».
+## Beats
 
-## مشهد العرض • 18 ثانية
+One beat per card the voice is on. A spoken figure gets its own beat and its own state. A comparison swaps two cards once. No cycling for motion's sake: every move marks something just said.
 
-**الفويس المصري المقترح:** «بص على التلات كروت دول. دلوقتي السكريبت واخد أكبر مساحة عشان نقراه. أول ما أختار الفويس، الكروت بتوسع له مكان. ولما الفيديو يجهز، المعاينة نفسها بتبقى هي الشاشة.»
+## Sound
 
-| الزمن | اللي يظهر ويتحرك |
-|---|---|
-| 0–3 ث | افتح على الشبكة مجمعة وجاهزة. اسم كل بطاقة ظاهر: «السكريبت» و«الفويس» و«المعاينة». مؤشر الكتابة يومض مرة في البطاقة الرئيسية. |
-| 3–7 ث | يظهر جوه بطاقة السكريبت سطر حقيقي مقروء: «من فكرة لفيديو». يقترب المؤشر من بطاقة الفويس فوق على الشمال. |
-| 7–11 ث | مع ضغطة الفويس تتسع بطاقته ويصغر السكريبت. انتقل من 5 إلى 7 أعمدة للجانب الشمال ومن 7 إلى 5 لليمين. الموجة تظهر داخل البطاقة المتسعة ويظل عنوانها ثابت النسب. |
-| 11–15 ث | تنتقل العين لبطاقة المعاينة في الأسفل. تظهر صورة الفيديو وعليها نفس الجملة المكتوبة أول المشهد. في نفس اللحظة يستقر شكل الموجة. |
-| 15–18 ث | اضغط المعاينة، ووسّع حدودها إلى كامل مساحة المحتوى. تختفي البطاقات الباقية خلف حافتها، وتستقر لقطة الفيديو مع اسم الاستايل. |
+Soft click on activation, short tone when a figure lands. Whoosh on the transition.
 
-## لو الشرح أطول من المثال
+## Limit
 
-وزّع الشرح على وظائف البطاقات. ضع سطر البرومبت في البطاقة الرئيسية، واعرض محاكاة الشبكة في بطاقة ثانية. عند شرح إعادة الترتيب، ارسم حدود الشبكة مرة واحدة ثم أخفها لتُرى النتيجة الطبيعية. إذا كان هناك تسجيل لواجهة Claude فعلية، ضعه في مساحة كبيرة موقتًا؛ وعند استعمال اللوحة التي صممتها قدمها بصفتها واجهة توضيحية.
+No length limit. Cap it at two card moves per number, because the risk here is repetition, not duration.
 
-**تطبيق على موضوع تاني.** لو الموضوع رحلة طلب أو خطوات استخدام تطبيق، حوّل كل مرحلة إلى بطاقة باسم قصير، وامنح المساحة للخطوة التي يتحدث عنها الفويس. على المقاس الرأسي رتّب البطاقات فوق بعضها واجعل النشطة تتوسع رأسيًا.
+## Gate
 
-**وصلة اختيارية لفيديو متقن.** في النسخة المجمعة، يبدأ الفصل من ضلع البطاقة الرئيسية. عند الخروج كبّر بطاقة المعاينة حتى تملأ الإطار، ثم ارفع ركنها لتبدأ لقطة الكولاج بنفس الموضع.
+Frozen before and after a move, the card is traceable by name and position, gutters equal, Arabic joins intact in the narrowest card.
 
-## تجربة تعديل على الهوا
+## What we learned
 
-مفاتيح التعديل: **ActiveSpan** لعدد أعمدة الجانب النشط، **Gutter** للفاصل، **ReflowFrames** لوقت إعادة الترتيب. خلي مجموع أعمدة الجانبين 12 في كل حالة.
-
-> أمر التجربة: «اعرض لحظة اختيار الفويس مرتين. أول مرة خلي مساحة الجانب النشط 6 أعمدة، وتاني مرة 8. استخدم نفس الصوت والنص وسرعة الانتقال.»
-
-**معيار القبول:** جمّد الفيديو قبل الضغطة وبعدها. يمكن تتبّع بطاقة الفويس بالاسم والموقع، والفواصل متساوية، والنص العربي يحتفظ بشكله حتى في أضيق بطاقة.
-
-## التسليم
-
-اشتغل داخل مشروع المستخدم إن وُجد واستعمل أدواته. نفّذ مشهدًا قابلًا للتشغيل والتعديل. ضع النصوص والألوان والتوقيتات ومفاتيح التحكم المذكورة أعلاه في موضع واضح واحد. لو البيئة تدعم الرندر، افتح المعاينة وافحص البداية ونقطة التحول وآخر فريم، وصدّر MP4 إذا كان مطلوبًا ومتاحًا. في بيئة Artifacts أو عند غياب أدوات الرندر، سلّم معاينة متحركة ذاتية التشغيل يمكن إعادتها من البداية، أو مصدرًا كاملًا قابلًا للتشغيل مع أمر التشغيل إذا تعذرت المعاينة. اربط كل توقيت بزمن المشهد حتى تتكرر النتيجة نفسها. إذا توفر ملف صوت ادمجه بالمشهد، واجعل مؤثرات الصوت قابلة للكتم. اذكر في التسليم ما نُفّذ فعلًا ومكان تعديل المتغيرات.
+- A card swap must mark something the voice just said. Swapping for nine seconds on its own was called a repeat.
+- An accent chip holds one or two words, never a clause.
+- A second accent colour is not an upgrade. The palette is fixed; coral means shock, not emphasis.
+- Fast: figures land, are read, and the beat moves on.

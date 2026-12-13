@@ -1,66 +1,47 @@
-# Documentary Map & Data
+# 04 · Documentary Map and Data
 
-**الخريطة دليل بصري**
+**place, then amount, then conclusion**
 
-> ملف برومبت مستقل لـ Claude • سلسلة «استايلات الموشن جرافيك» • متقن | Mutqin  
-> لصاحب المشروع: ارفع هذا الملف وحده مع السكريبت أو الفويس، واكتب «نفّذ الفصل بالاستايل المرفق». ولتجربة المثال اكتب «نفّذ مشهد العرض».
+> Self-contained rule set for a RoidNet video. This file alone is enough: art direction, motion, palette, sound, gate.
+> Motion craft lives in `00-motion-rules.md`; this file covers only what this style looks like and how its beats are built.
 
-## مهمة Claude عند استلام الملف
+## Ship rules (these win over anything below)
 
-تصرف كمخرج موشن ومصمم حركة ينفّذ المشهد. إذا وصل سكريبت أو فويس فطبّق قواعد الاستايل على معناه، واستبدل نص العرض وموضوعه بمحتوى المستخدم. عند طلب «مشهد العرض» أو تنفيذ الملف وحده، استخدم المشهد الجاهز أدناه. وإذا طلب المستخدم مخططًا أو برومبت فقط، سلّمه بالشكل الذي طلبه.
+- **Duration is a variable.** It comes from the script and the voice. Default 40 to 60s at 1080x1920 when the owner has not said otherwise. One beat per spoken clause; the beat count follows the voice, never the reverse.
+- **Type:** Almarai ExtraBold for display and captions, used very large. Alexandria Black only for the hero word. No third face.
+- **Palette (locked, permanent):** paper `#EFECE6`, ink `#0B1020`, violet `#6C3BFF`, cyan `#19D3FF`, lemon `#FFD84D` for the key word only, coral `#FF5C39` for shock beats only. Website blue `#0099FF` is not a video colour.
+- **Surface:** solid fields, hard edges, one colour per surface. No gradients, no glow, no soft shadows, no streaks. Depth is a hard ink offset. Motion comes from type and cuts.
+- **Footage:** real captures only, never a fabricated interface. A capture sits in a light frame labelled real; any enlargement is cropped from that same frame.
+- **Fast.** Short holds, quick entrances, exits faster still. If a beat feels comfortable, it is too slow.
+- **Ending:** the approved spoken close with the wordmark, short, on its own beat. Phone number small in the top corner throughout.
 
-الافتراضي حلقة يوتيوب أفقية 1920×1080 بمعدل 30 إطارًا/ثانية. مشهد العرض مدته 18 ثانية. لو فيه فويس، مدته ووقفاته تحكم المونتاج. علّم بدايات الجمل وكلمات الحركة بعد سماعه. إذا تعذرت قراءة الصوت، اعمل من النص المتاح بتوقيت تقديري واذكر ذلك، أو اطلب التفريغ لو مفيش نص. اترك هامش قراءة 6% للنص، واحفظ اتجاه العربية وتشكيل الحروف. اعزل الاسم الإنجليزي والأرقام عند مزجهما بالعربي. مثال الـ18 ثانية يوضح الأسلوب، وتوزيع الوقت يتغير مع الكلام الحقيقي.
+## Build
 
-## الإخراج الفني
+Editorial atlas. Paper field, ink landmass and rules, violet or cyan for measured marks, coral only for the shock value. Title corner, source strip along the bottom. Labels horizontal whatever the camera does. Every figure carries unit, period and source, or it does not appear.
 
-اجعل الخريطة تجيب عن سؤال محدد: «فين اتجمّعت أكتر الطلبات؟». اعرض المكان أولًا، ثم المقدار، ثم الاستنتاج. اصنع أطلسًا تحريريًا فوق ورق دافئ #F2ECDD، حبر داكن #1B302E، يابسة #D5DBC9، ومؤشرات بلون طوبي #AD462F. احتفظ بركن علوي للعنوان، وشريط سفلي للمصدر والمفتاح. في لقطة الخريطة تُقرأ التسميات أفقيًا مهما تحركت الكاميرا.
+## Motion
 
-## خامة مشهد العرض
+Bubble area proportional to value, radius = k*sqrt(value), number written beside it on a readable ground. Wide look, then one mark gets a short halo. Map to bars keeps each place's name, colour and value, bars rise from a common zero on one scale. Transition: a thin paper lift and a light pulse, no fly-through.
 
-هذه **منطقة تخيّلية وبيانات تعليمية**. ارسم شكل يابسة مبسطًا، وأظهر عبارة «مثال توضيحي • مواقع وأرقام افتراضية» طول المثال. خزّن هذه السجلات في بنية واحدة تولّد منها الدوائر والأعمدة والتسميات.
+## Beats
 
-| الموقع | الموضع النسبي داخل مساحة الرسم، من اليسار والأعلى | عدد الطلبات |
-|---|---|---|
-| ألف | 24%، 65% | 20 |
-| باء | 54%، 34% | 80 |
-| جيم | 79%، 58% | 40 |
+One beat per claim: where, how much, what it means. A comparison holds while both numbers are read. Thin data means fewer beats, never invented figures.
 
-في مشروع حقيقي استخدم خريطة وبيانات قدّمها المستخدم أو ذات مصدر قابل للتحقق. اكتب الوحدة والفترة والمصدر، أو اطلب البيانات اللازمة لمقارنة حقيقية. في عرض المسارات بيّن إن كان الخط مسارًا موثقًا أو مجرد خط يربط نقطتين. حافظ على وصف «توضيحي» عند استخدام المثال.
+## Sound
 
-## قاموس الحركة والمعلومة
+Soft tick per mark, one low hit on the conclusion.
 
-- **ترميز الكمية.** مساحة الفقاعة تتناسب مع العدد. نصف القطر بالبكسل في هذا المثال يساوي 60 × الجذر التربيعي لـ(القيمة ÷ 80). أنصاف الأقطار لِـ20 و80 و40 تبلغ 30 و60 ونحو 42.4 بكسل. اكتب الأرقام بجوار الدوائر على أرضية مقروءة.
-- **تدرّج النظر.** اثبت على نظرة شاملة، ثم وجّه النظر إلى باء بلون التأكيد أو بهالة قصيرة. عند مقارنة أحجام الدوائر ثبّت تقريب الخريطة. اترك مسافة بين الأرقام والحدود، وحرّك التسميات بذيل رفيع عند تزاحمها.
-- **من خريطة إلى رسم.** احتفظ باسم كل موقع ولونه وقيمته عند الانتقال إلى الأعمدة. تبدأ الأعمدة من صفر وبمقياس خطي واحد. اجعل الفقاعات عناصر ثنائية الأبعاد مستقرة فوق الخريطة. نبضة ورق خفيفة عند تغيير العرض تكفي.
+## Limit
 
-## مشهد العرض • 18 ثانية
+No length limit. The constraint is data: real maps and sourced numbers, or the style is not available for that topic.
 
-**الفويس المصري المقترح:** «فين اتجمّعت أكتر الطلبات؟ ألف عندها عشرين، وباء عندها تمانين. يعني باء أربع أضعاف ألف. بص على الدايرة: مساحتها كبرت أربع مرات وقطرها اتضاعف. ونفس الفرق بيبان على الأعمدة.»
+## Gate
 
-| الزمن | اللي يظهر ويتحرك |
-|---|---|
-| 0–3 ث | افتح بالخريطة والسؤال. تظهر النقاط الثلاث أولًا بعلامات مكان متساوية، ثم تجهز الطبقة الكمية. |
-| 3–7 ث | استبدل علامات المكان بفقاعات متناسبة. أظهر «ألف 20» و«باء 80» و«جيم 40» ومفتاح «مساحة الدائرة = عدد الطلبات». |
-| 7–11 ث | قرّب بصريًا المقارنة داخل نافذة شرح مستقلة: انسخ دائرتي ألف وباء بنفس المقياس وضع سهم قطر داخل كل منهما. اكتب «القطر ×2» و«المساحة ×4». |
-| 11–15 ث | حوّل صف أسماء المواقع إلى محاذاة الأعمدة. ترتفع الأعمدة الثلاثة من خط الصفر نفسه إلى 20 و80 و40، بوحدة «طلب». |
-| 15–18 ث | اعرض استنتاجًا واحدًا: «باء سجّلت 4 أضعاف ألف». ثبّت المقياس والنتيجة وشريط البيان التوضيحي. |
+Every number traces to a named source. No invented locations. Labels horizontal and legible at 480px wide.
 
-## لو الشرح أطول من المثال
+## What we learned
 
-ابنِ وحدات متتابعة: خريطة عامة لفهم المكان، تقريب لتحديد الظاهرة، رسم للمقارنة، ولقطة مراجع. عند شرح البرومبت، ضع سطر قاعدة المساحة بجوار الدائرتين، وشغّل التعديل أمام المشاهد. استخدم نبضًا أو حدًا داكنًا بجانب اللون حتى تظل المجموعة المقصودة واضحة.
-
-**تطبيق على موضوع تاني.** لخط زمني وثائقي، اجعل كل محطة على الخريطة مرتبطة بتاريخ وحدث من المادة المقدمة. ولمقارنة توزيع كمي، استعمل وصف «عدد» أو «نسبة» مطابقًا للبيانات، واضبط المفتاح والوحدة قبل التحريك.
-
-**وصلة اختيارية لفيديو متقن.** في النسخة المجمعة، ادخل بالخريطة مطبوعة على الورقة الخارجة من فصل الكولاج. بعد قراءة الرسم، تحوّل عيّنة لون مربعة من المفتاح إلى سطح مُعين يطابق أعلى المجسّم في الفصل التالي.
-
-## تجربة تعديل على الهوا
-
-مفاتيح التعديل: **Values** لسجلات البيانات، **MaxRadius** لأكبر فقاعة، **ChartMax** لأعلى قيمة في المقياس. اربط النص والحساب والرسم بالمصدر نفسه، وأبقِ حدود الخريطة والمقياس ثابتين خلال المقارنة.
-
-> أمر التجربة: «غيّر عدد طلبات جيم من 40 إلى 60. حدّث تلقائيًا الفقاعة والعمود والتسمية من نفس السجل. ثبّت أقصى المقياس عند 80.»
-
-**معيار القبول:** في النسخة الأولى عمود باء أربعة أضعاف عمود ألف، بينما قطر فقاعتها ضعف قطر فقاعة ألف. تظهر القيم ومصدرها حتى عند إيقاف المشهد على النتيجة.
-
-## التسليم
-
-اشتغل داخل مشروع المستخدم إن وُجد واستعمل أدواته. نفّذ مشهدًا قابلًا للتشغيل والتعديل. ضع النصوص والألوان والتوقيتات ومفاتيح التحكم المذكورة أعلاه في موضع واضح واحد. لو البيئة تدعم الرندر، افتح المعاينة وافحص البداية ونقطة التحول وآخر فريم، وصدّر MP4 إذا كان مطلوبًا ومتاحًا. في بيئة Artifacts أو عند غياب أدوات الرندر، سلّم معاينة متحركة ذاتية التشغيل يمكن إعادتها من البداية، أو مصدرًا كاملًا قابلًا للتشغيل مع أمر التشغيل إذا تعذرت المعاينة. اربط كل توقيت بزمن المشهد حتى تتكرر النتيجة نفسها. إذا توفر ملف صوت ادمجه بالمشهد، واجعل مؤثرات الصوت قابلة للكتم. اذكر في التسليم ما نُفّذ فعلًا ومكان تعديل المتغيرات.
+- Every capture is real and every number is sourced. If the topic has no geography, this style is not available, however good it would look.
+- The palette is fixed; a second accent colour is not an upgrade, it is a different brand.
+- Silence reads dead, so the bed runs under the whole map beat.
+- Fast: the mark appears, is read, the conclusion lands, cut.

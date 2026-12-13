@@ -1,55 +1,47 @@
-# Paper Collage & Cutout
+# 03 · Paper Collage and Cutout
 
-**الكولاج التحريري والقصاصات**
+**material, but flat**
 
-> ملف برومبت مستقل لـ Claude • سلسلة «استايلات الموشن جرافيك» • متقن | Mutqin  
-> لصاحب المشروع: ارفع هذا الملف وحده مع السكريبت أو الفويس، واكتب «نفّذ الفصل بالاستايل المرفق». ولتجربة المثال اكتب «نفّذ مشهد العرض».
+> Self-contained rule set for a RoidNet video. This file alone is enough: art direction, motion, palette, sound, gate.
+> Motion craft lives in `00-motion-rules.md`; this file covers only what this style looks like and how its beats are built.
 
-## مهمة Claude عند استلام الملف
+## Ship rules (these win over anything below)
 
-تصرف كمخرج موشن ومصمم حركة ينفّذ المشهد. إذا وصل سكريبت أو فويس فطبّق قواعد الاستايل على معناه، واستبدل نص العرض وموضوعه بمحتوى المستخدم. عند طلب «مشهد العرض» أو تنفيذ الملف وحده، استخدم المشهد الجاهز أدناه. وإذا طلب المستخدم مخططًا أو برومبت فقط، سلّمه بالشكل الذي طلبه.
+- **Duration is a variable.** It comes from the script and the voice. Default 40 to 60s at 1080x1920 when the owner has not said otherwise. One beat per spoken clause; the beat count follows the voice, never the reverse.
+- **Type:** Almarai ExtraBold for display and captions, used very large. Alexandria Black only for the hero word. No third face.
+- **Palette (locked, permanent):** paper `#EFECE6`, ink `#0B1020`, violet `#6C3BFF`, cyan `#19D3FF`, lemon `#FFD84D` for the key word only, coral `#FF5C39` for shock beats only. Website blue `#0099FF` is not a video colour.
+- **Surface:** solid fields, hard edges, one colour per surface. No gradients, no glow, no soft shadows, no streaks. Depth is a hard ink offset. Motion comes from type and cuts.
+- **Footage:** real captures only, never a fabricated interface. A capture sits in a light frame labelled real; any enlargement is cropped from that same frame.
+- **Fast.** Short holds, quick entrances, exits faster still. If a beat feels comfortable, it is too slow.
+- **Ending:** the approved spoken close with the wordmark, short, on its own beat. Phone number small in the top corner throughout.
 
-الافتراضي حلقة يوتيوب أفقية 1920×1080 بمعدل 30 إطارًا/ثانية. مشهد العرض مدته 18 ثانية. لو فيه فويس، مدته ووقفاته تحكم المونتاج. علّم بدايات الجمل وكلمات الحركة بعد سماعه. إذا تعذرت قراءة الصوت، اعمل من النص المتاح بتوقيت تقديري واذكر ذلك، أو اطلب التفريغ لو مفيش نص. اترك هامش قراءة 6% للنص، واحفظ اتجاه العربية وتشكيل الحروف. اعزل الاسم الإنجليزي والأرقام عند مزجهما بالعربي. مثال الـ18 ثانية يوضح الأسلوب، وتوزيع الوقت يتغير مع الكلام الحقيقي.
+## Build
 
-## الإخراج الفني
+Top-down table, real paper layers, every shadow a hard ink offset with no blur. Four layers: table, hero cutout, title strip, front sheet that lifts. Paper table, ink outlines and offsets, violet and lemon pieces, coral only on a shock. Same edge shape for the same piece across the beat.
 
-اصنع افتتاحية كأن مخرجًا رصّ مواد حقيقية فوق طاولة تصوير علوية. ورق كريمي #EEDFC2 عليه حبر كحلي #172F42، قصاصة مرجانية #C34F41، ولمسة شريط لاصق نصف شفاف. جهّز أربع طبقات لها وظائف مختلفة: سطح الطاولة، قصاصة صورة البطل، شريط عنوان، وقطعة ورق أمامية تُرفع للكشف. بطل المثال ميكروفون مقصوص من صورة متاحة للاستخدام؛ وإذا غابت الصورة ارسم ميكروفونًا من ثلاث قصاصات واضحة. استعمل كتابة عربية مطبوعة للعنوان، وحصر خط اليد في سهم أو كلمة قصيرة.
+## Motion
 
-## قاموس الحركة
+Lift: piece rises about 6% of frame height, its hard offset grows with it, settles with a short rattle. Tear and peel: a sheet is pulled from a corner and tears across, revealing the title underneath by mask, not fade. Stop-motion rhythm: hold two or three frames during a manual move, then full stillness. Transition: pull, short tear showing a lighter fibre edge, piece falls and opens the next beat.
 
-- **مادية الورق.** الحافة الممزقة لها شكل ثابت يتبع القصاصة. استخدم قناعًا ثابت البذرة وتفاصيل مختلفة المقاس على الحواف. اجعل حبيبات الورق تمسك بالورقة أثناء حركتها، حتى تبدو مطبوعة عليها.
-- **لقطة من أعلى.** الضوء من أعلى اليسار. حين ترتفع زاوية القصاصة يبتعد ظلها إلى أسفل اليمين وينعم، وحين تهبط يقترب الظل ويزداد تركيزه. اجعل أطراف الأصابع اختيارية، فزاوية تنثني وظل يتحرك يكفيان لتوضيح السحب.
-- **إيقاع القص واللصق.** احتفظ بالمونتاج على 30 إطارًا في الثانية، وثبّت وضعية الورق كل إطارين أو ثلاثة أثناء التحريك اليدوي. اترك الكتابة ثابتة وقت القراءة. استخدم اهتزازًا قصيرًا عند ملامسة الطاولة ثم استقرارًا كاملًا.
-- **الانتقال والصوت.** لحظة شدّ، ثم شق قصير يكشف لون ألياف أفتح، ثم سقوط قطعة يفتح المشهد التالي. طابق خشخشة الرفع مع ارتفاع الظل وصوت التمزق مع تقدّم الحافة.
+## Beats
 
-## مشهد العرض • 18 ثانية
+One reveal per spoken clause. A long word gets a beat with no movement while it is read. Fast voice: drop pieces rather than speed the hands.
 
-**الفويس المصري المقترح:** «سامع صوت الورق؟ الصورة دي متجمعة من أربع طبقات. لما أرفع الميكروفون، بص على ظله. ولما أسحب الورقة الحمرا من طرفها، العنوان اللي تحتها بيبان كأنه كان موجود من الأول.»
+## Sound
 
-| الزمن | اللي يظهر ويتحرك |
-|---|---|
-| 0–3 ث | صوت احتكاك ثم ميكروفون ورقي يقع فوق طاولة كريمية. يثبت بشريط لاصق من أعلى. العنوان ما زال متغطيًا بورقة مرجانية. |
-| 3–7 ث | اسحب كل طبقة بضعة سنتيمترات في اتجاه مختلف ليرى المشاهد تركيب الطاولة. سهم مطبوع صغير يتبع الطبقة التي يشير إليها الفويس. أعدها فوق بعضها بالترتيب. |
-| 7–10 ث | ارفع الطرف السفلي للميكروفون حول نقطة تثبيت الشريط. يظهر ظل يفصل الطرف المرفوع عن السطح. ثبّت هذا الوضع لحظة على كلمة «ظله». |
-| 10–15 ث | تُسحب زاوية الورقة المرجانية وتتمزق الورقة من اليمين إلى اليسار. العنوان «طبقة فوق طبقة» موجود منذ البداية أسفل القناع، فينكشف مع الورق. |
-| 15–18 ث | تقع القصاصة الصغيرة على طرف الكادر. ثبّت التركيب النهائي واقطع الصوت مع استقرارها. يظهر اسم الاستايل على شريط جانبي نظيف. |
+Paper friction on the lift, tear on the peel, soft impact when a piece lands.
 
-## لو الشرح أطول من المثال
+## Limit
 
-صمّم صفحات مستقلة كأنها صفحات مجلة. في صفحة الخامات، قرّب الحافة حتى تظهر الألياف. في صفحة الإضاءة، اعرض نفس القصاصة فوق ظلين لشرح إحساس الارتفاع. في صفحة البرومبت، اطبعه فوق ورق مسطر وسط كادر ساكن واكشف السطر المطلوب بشريط لاصق يُرفع. لو النص طويل، وزّعه على عدة صفحات مع نقطة توقف للقراءة.
+Real limit: past roughly 25 seconds of continuous collage it reads as a craft demo. Use it for a section, or build the piece as a sequence of distinct pages.
 
-**تطبيق على موضوع تاني.** لو معاك صورة بطل واحدة، كرّر منها تفصيلة مقرّبة على قصاصة صغيرة تؤدي وظيفة الدليل البصري، واستخدم الورق الملوّن لتوجيه العين إلى الأصل. اختَر عنصرًا واحدًا يكشفه التمزق في كل لقطة.
+## Gate
 
-**وصلة اختيارية لفيديو متقن.** في النسخة المجمعة، افتح على ركن مرفوع يكمل حركة البطاقة السابقة. واختم بسحب ورقة كريمية من تحت التركيب؛ نفس الورقة تستقبل الخريطة في الفصل التالي.
+Any frozen frame shows which sheet is above which from the offsets alone. Edges identical on replay. Title fully readable after the tear.
 
-## تجربة تعديل على الهوا
+## What we learned
 
-مفاتيح التعديل: **EdgeRoughness** لخشونة الحافة، **PaperLift** لارتفاع الورقة وما يتبعه من ظل، **HoldFrames** لإيقاع الحركة المتقطعة. اربط اتساع الظل بارتفاع القصاصة.
-
-> أمر التجربة: «كرر آخر عملية كشف بنفس السرعة. في النسخة الأولى خلي الحافة مقصوصة بالمقص، وفي التانية خليها ممزقة يدويًا بألياف فاتحة. ثبّت مسار السحب.»
-
-**معيار القبول:** عند تجميد اللقطة تعرف أي ورقة فوق الثانية من التداخل والظل. عند إعادة تشغيل المشهد تظل الخامات والحواف نفسها، ويقدر المشاهد يقرأ العنوان كاملًا بعد التمزق.
-
-## التسليم
-
-اشتغل داخل مشروع المستخدم إن وُجد واستعمل أدواته. نفّذ مشهدًا قابلًا للتشغيل والتعديل. ضع النصوص والألوان والتوقيتات ومفاتيح التحكم المذكورة أعلاه في موضع واضح واحد. لو البيئة تدعم الرندر، افتح المعاينة وافحص البداية ونقطة التحول وآخر فريم، وصدّر MP4 إذا كان مطلوبًا ومتاحًا. في بيئة Artifacts أو عند غياب أدوات الرندر، سلّم معاينة متحركة ذاتية التشغيل يمكن إعادتها من البداية، أو مصدرًا كاملًا قابلًا للتشغيل مع أمر التشغيل إذا تعذرت المعاينة. اربط كل توقيت بزمن المشهد حتى تتكرر النتيجة نفسها. إذا توفر ملف صوت ادمجه بالمشهد، واجعل مؤثرات الصوت قابلة للكتم. اذكر في التسليم ما نُفّذ فعلًا ومكان تعديل المتغيرات.
+- Silence is what made the first cut feel dead, so the bed runs the whole way under this style too.
+- One register per beat. Three styles stitched in sequence read as a mess; the collage earns its place by contrast with the beats around it.
+- A second accent colour is not an upgrade: paper, ink, and one piece in violet or lemon is enough.
+- Fast: a lift and a tear, then out. The material is not a reason to slow down.

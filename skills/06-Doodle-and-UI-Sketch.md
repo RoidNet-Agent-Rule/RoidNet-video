@@ -1,55 +1,47 @@
-# Doodle & UI Sketch
+# 06 · Doodle and UI Sketch
 
-**الفكرة وهي بتترسم**
+**the pencil thinks out loud**
 
-> ملف برومبت مستقل لـ Claude • سلسلة «استايلات الموشن جرافيك» • متقن | Mutqin  
-> لصاحب المشروع: ارفع هذا الملف وحده مع السكريبت أو الفويس، واكتب «نفّذ الفصل بالاستايل المرفق». ولتجربة المثال اكتب «نفّذ مشهد العرض».
+> Self-contained rule set for a RoidNet video. This file alone is enough: art direction, motion, palette, sound, gate.
+> Motion craft lives in `00-motion-rules.md`; this file covers only what this style looks like and how its beats are built.
 
-## مهمة Claude عند استلام الملف
+## Ship rules (these win over anything below)
 
-تصرف كمخرج موشن ومصمم حركة ينفّذ المشهد. إذا وصل سكريبت أو فويس فطبّق قواعد الاستايل على معناه، واستبدل نص العرض وموضوعه بمحتوى المستخدم. عند طلب «مشهد العرض» أو تنفيذ الملف وحده، استخدم المشهد الجاهز أدناه. وإذا طلب المستخدم مخططًا أو برومبت فقط، سلّمه بالشكل الذي طلبه.
+- **Duration is a variable.** It comes from the script and the voice. Default 40 to 60s at 1080x1920 when the owner has not said otherwise. One beat per spoken clause; the beat count follows the voice, never the reverse.
+- **Type:** Almarai ExtraBold for display and captions, used very large. Alexandria Black only for the hero word. No third face.
+- **Palette (locked, permanent):** paper `#EFECE6`, ink `#0B1020`, violet `#6C3BFF`, cyan `#19D3FF`, lemon `#FFD84D` for the key word only, coral `#FF5C39` for shock beats only. Website blue `#0099FF` is not a video colour.
+- **Surface:** solid fields, hard edges, one colour per surface. No gradients, no glow, no soft shadows, no streaks. Depth is a hard ink offset. Motion comes from type and cuts.
+- **Footage:** real captures only, never a fabricated interface. A capture sits in a light frame labelled real; any enlargement is cropped from that same frame.
+- **Fast.** Short holds, quick entrances, exits faster still. If a beat feels comfortable, it is too slow.
+- **Ending:** the approved spoken close with the wordmark, short, on its own beat. Phone number small in the top corner throughout.
 
-الافتراضي حلقة يوتيوب أفقية 1920×1080 بمعدل 30 إطارًا/ثانية. مشهد العرض مدته 18 ثانية. لو فيه فويس، مدته ووقفاته تحكم المونتاج. علّم بدايات الجمل وكلمات الحركة بعد سماعه. إذا تعذرت قراءة الصوت، اعمل من النص المتاح بتوقيت تقديري واذكر ذلك، أو اطلب التفريغ لو مفيش نص. اترك هامش قراءة 6% للنص، واحفظ اتجاه العربية وتشكيل الحروف. اعزل الاسم الإنجليزي والأرقام عند مزجهما بالعربي. مثال الـ18 ثانية يوضح الأسلوب، وتوزيع الوقت يتغير مع الكلام الحقيقي.
+## Build
 
-## الإخراج الفني
+Sketch pad: paper field, ink line work, one lemon highlight, one coral correction. Outline about 5px at 720 wide, guides 2-3px. Arabic words whole under a mask that keeps the joins. Handwriting only for arrows and short notes.
 
-حوّل شاشة فاضية إلى لوحة اسكتشات لمصمم بيحل سؤالًا قدام الجمهور: «المستخدم هيضغط فين عشان يسمع السكريبت؟». خلّي المشاهد يشوف التفكير بالقلم قبل ما يشوف الواجهة مستقرة. ورق أبيض دافئ #FAF7ED بنقط رصاص خفيفة، حبر أزرق #20395A، وتمييز أصفر #FFD263. قلم التصحيح أحمر داكن #A73B36 لملاحظة واحدة محددة. البطل هنا مسار القلم والأثر الذي يتركه. اختَر خطًا عربيًا واضحًا للنص الأساسي، وحافظ على الكتابة اليدوية للسهم والتعليق القصير.
+## Motion
 
-## قاموس الحركة
+The nib draws: each element is a path with start, direction and speed, nib position tied to drawn length so it lands on the same frame. Slight tremor following the stroke, then still. Fast outline, slow at a corner, pen lift, short note. Pause after the question and after the press. The last line can continue into the next beat as its frame.
 
-- **رأس القلم يرسم فعلًا.** عرّف عناصر الاسكتش كمسارات، وحدد لكل منها نقطة بداية واتجاه وسرعة. اربط رأس القلم بطول المسار المرسوم حتى يصل إلى نفس النقطة في الفريم نفسه. ارفع القلم عن الورقة عند الانتقال إلى عنصر بعيد، وأضف وقتًا قصيرًا للحركة بين النقطتين.
-- **أثر اليد.** للحد الخارجي وزن يقارب 5 بكسل وللأدلة الثانوية 2–3. ثبّت مسارًا غير منتظم قليلًا لكل خط واجعل الارتعاش تابعًا لضربة الرسم. بعد اكتمال الخط استقر. يمكن تنفيذ التسطير والأسهم بـ SVG؛ اكشف الكلمات العربية كاملة بقناع يحافظ على اتصال الحروف.
-- **الإيقاع.** خط إطار سريع، تباطؤ خفيف عند ركن، رفع قلم، ثم تعليق قصير. السهم يتجه من الشرح إلى الزر وينتهي خارج نصه. توقّف لحظة بعد السؤال وبعد تنفيذ الضغطة حتى يقرأ المشاهد الاستجابة.
-- **الانتقال والصوت.** يبدأ صوت احتكاك السن لحظة ملامسة الورق وينتهي عند رفعه. خط قلم أخير يمكنه أن يستمر إلى المشهد التالي كإطار جديد. عند نقرة الزر يظهر أثر بصري ودليل صوتي أو موجة بحسب المواد المتاحة.
+## Beats
 
-## مشهد العرض • 18 ثانية
+One beat per thought: question, search, correction, result. A sketch beat may run silent; the drawing is the narration. Long voice means more reasoning drawn, not faster strokes.
 
-**الفويس المصري المقترح:** «لو دي أول مرة تشوف الشاشة دي، هتدوس فين عشان تسمع السكريبت؟ بص، الزر الصغير تاه. هنرسمه تاني جنب النص، ونكتب عليه اسمع. دلوقتي جرّبه… الموجة اتحركت، يبقى الضغطة وصلت.»
+## Sound
 
-| الزمن | اللي يظهر ويتحرك |
-|---|---|
-| 0–4 ث | على ورقة منقّطة يرسم القلم إطار معاينة، وسطرين يمثلان السكريبت، وزرًا صغيرًا بعيدًا في الركن. يظهر السؤال أعلى الشاشة: «هتضغط فين؟». |
-| 4–7 ث | يتحرك رأس القلم بين النص والزر كأنه يبحث عنه، يضع دائرة حمراء حول الزر الصغير، ثم يكتب بجواره «بعيد». |
-| 7–11 ث | يشطب القلم الزر الصغير بخط واحد. يرسم بجوار السكريبت زرًا أعرض، ويظهر داخله رمز تشغيل وكلمة «اسمع» متصلة وواضحة. |
-| 11–15 ث | يتحول رأس القلم إلى مؤشر ضغطة فوق الزر الجديد. تخرج من حافته موجة مرسومة بالحبر، وفي وجود فويس حقيقي حرّكها وفق شدّته. |
-| 15–18 ث | ثبّت الواجهة ومرّر خط تمييز أصفر أسفل «اسمع». بجانبها ملاحظة «الضغطة وصلت». احتفظ ببقايا الاسكتش الأول باهتة لتبان عملية التفكير. |
+Pencil scratch from contact to lift, click on a drawn press, low hit on the final correction.
 
-## لو الشرح أطول من المثال
+## Limit
 
-لكل مقطع سؤال تصميم واحد. ارسم محاولة أولى، شخّص المشكلة على الورق، عدّل عنصرًا واحدًا، ثم جرّب الواجهة. حين تعرض سطر البرومبت، ضعه على هامش الصفحة وارسم سهمًا منه إلى التأثير المقصود داخل الاسكتش. غيّر ترتيب التخطيط بين الصفحات مع ثبات القلم والورق. اترك مساحة فعلية للمؤشر إذا استخدمت تسجيل شاشة.
+No length limit. The real risk is legibility: if the drawing needs a second read, it is a bad beat at any length.
 
-**تطبيق على موضوع تاني.** لو الموضوع نموذج تسجيل أو إعدادات أداة، عرّف إجراءً واحدًا يمكن اختباره. ارسم محاولة أولى، حرّك المؤشر كما سيستخدمها مشاهد جديد، ثم أصلح الموضع أو التسمية واعرض استجابة الواجهة.
+## Gate
 
-**وصلة اختيارية لفيديو متقن.** في النسخة المجمعة، يكمل القلم ضلعًا وصل إليه من مشهد الزجاج ثم يسحبه ليصير حافة الشاشة المرسومة. عند نهاية الحلقة اترك منتصف الورقة خاليًا لجملة الختام التي يزوّدك بها صاحب القناة.
+Every Arabic word joined and readable, trace ends where the ink ends on the same frame, any drawn screen labelled as a sketch.
 
-## تجربة تعديل على الهوا
+## What we learned
 
-مفاتيح التعديل: **ButtonAnchor** لموضع زر الاستماع، **StrokeSpeed** لسرعة القلم، **PenLiftFrames** للزمن بين ضربتين. اربط منطقة الضغط ورسمة الزر ومؤشر النقر بنفس النقطة.
-
-> أمر التجربة: «اعرض نفس التصميم مرتين. في الأولى خلي زر اسمع في الركن البعيد، وفي التانية حطّه جنب نهاية سطر السكريبت. ثبّت حجم الزر واللون، وابدأ المؤشر من آخر كلمة في النص في النسختين.»
-
-**معيار القبول:** توقّف عند منتصف أي ضربة رسم؛ رأس القلم عند آخر نقطة ظاهرة. عند اكتمال المشهد تقدر تحدد المشكلة الأولى، والتعديل، والعلامة التي أكدت نجاح الضغطة.
-
-## التسليم
-
-اشتغل داخل مشروع المستخدم إن وُجد واستعمل أدواته. نفّذ مشهدًا قابلًا للتشغيل والتعديل. ضع النصوص والألوان والتوقيتات ومفاتيح التحكم المذكورة أعلاه في موضع واضح واحد. لو البيئة تدعم الرندر، افتح المعاينة وافحص البداية ونقطة التحول وآخر فريم، وصدّر MP4 إذا كان مطلوبًا ومتاحًا. في بيئة Artifacts أو عند غياب أدوات الرندر، سلّم معاينة متحركة ذاتية التشغيل يمكن إعادتها من البداية، أو مصدرًا كاملًا قابلًا للتشغيل مع أمر التشغيل إذا تعذرت المعاينة. اربط كل توقيت بزمن المشهد حتى تتكرر النتيجة نفسها. إذا توفر ملف صوت ادمجه بالمشهد، واجعل مؤثرات الصوت قابلة للكتم. اذكر في التسليم ما نُفّذ فعلًا ومكان تعديل المتغيرات.
+- A sketch is labelled as a sketch. Never let a drawn screen read as a real interface.
+- A crack or any effect may break the frame, never the words.
+- The palette is fixed; lemon highlights one word, coral marks the one correction.
+- Fast: the pencil is quick and the result holds only long enough to be read.
