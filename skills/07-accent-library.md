@@ -1,5 +1,7 @@
 # 07 · Accent and element library (approved set)
 
+> **Superseded on colour and motion, 13 Dec 2026.** Violet/purple, sheen and light sweeps, and camera shake are banned. `SKILL.md` at the repo root is the doctrine and wins wherever this file disagrees.
+
 Ten treatments, approved 13 Dec 2026. This is the reference set, not a set of tests: any video draws from these, and the number is how we refer to them.
 
 | # | Element | Colour | Field | Use it when |

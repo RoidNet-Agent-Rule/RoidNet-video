@@ -1,5 +1,7 @@
 # 08 · Motion vocabulary
 
+> **Superseded on colour and motion, 13 Dec 2026.** Violet/purple, sheen and light sweeps, and camera shake are banned. `SKILL.md` at the repo root is the doctrine and wins wherever this file disagrees.
+
 How things move. The accent library is static; this is the movement that carries it.
 
 Every move below was observed in the owner's own reference (Reel 2) or in a cut we shipped, so the name means something specific. Where it comes from the reference, the beat it happens on is named.

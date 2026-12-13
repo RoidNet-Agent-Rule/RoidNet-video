@@ -1,5 +1,7 @@
 # 09 · Pace, devices and stills (measured from the @mutqintech reference)
 
+> **Superseded on colour and motion, 13 Dec 2026.** Violet/purple, sheen and light sweeps, and camera shake are banned. `SKILL.md` at the repo root is the doctrine and wins wherever this file disagrees.
+
 Studied frame by frame from the file itself: Arabic, 51.70s, 1080x1920, 30fps, five free GitHub
 projects that make reels with code. This file carries what we take from it. We take the pace, the
 devices and the discipline, never the look: one dark canvas with orange is theirs; ours is paper,

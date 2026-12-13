@@ -1,5 +1,7 @@
 # 16 · Variety, motion craft and word emphasis
 
+> **Superseded on colour and motion, 13 Dec 2026.** Violet/purple, sheen and light sweeps, and camera shake are banned. `SKILL.md` at the repo root is the doctrine and wins wherever this file disagrees.
+
 Three notes from the owner after he signed off on speed (13 Dec): vary more, make the movement
 much more beautiful, and push some words louder than their line. Speed is settled at v9 and is not
 the complaint. Everything below is a build rule, not a mood.

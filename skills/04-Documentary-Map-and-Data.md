@@ -1,5 +1,7 @@
 # 04 · Documentary Map and Data
 
+> **Superseded on colour and motion, 13 Dec 2026.** Violet/purple, sheen and light sweeps, and camera shake are banned. `SKILL.md` at the repo root is the doctrine and wins wherever this file disagrees.
+
 **place, then amount, then conclusion**
 
 > Self-contained rule set for a RoidNet video. This file alone is enough: art direction, motion, palette, sound, gate.

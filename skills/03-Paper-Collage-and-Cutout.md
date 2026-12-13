@@ -1,5 +1,7 @@
 # 03 · Paper Collage and Cutout
 
+> **Superseded on colour and motion, 13 Dec 2026.** Violet/purple, sheen and light sweeps, and camera shake are banned. `SKILL.md` at the repo root is the doctrine and wins wherever this file disagrees.
+
 > **Retired 13 Dec 2026.** The owner rejected collage, cutout and hand-drawn scribble by name when he set the graphic standard (`00-graphic-standard.md`). This file is kept as a record of what was tried, not as a build brief: do not start a beat from it. If the register is wanted again it has to be rebuilt as dimensional panels holding real content, with real shadows.
 
 
