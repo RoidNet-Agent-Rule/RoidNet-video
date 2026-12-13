@@ -20,7 +20,9 @@ assets/logo/            the wordmark + where it appears
 assets/images/          the real capture and its magnified crop used by the reel
 assets/patterns/        background patterns as our own CSS and SVG, offline
 components/             GridBackdrop and SplitWords, ready to drop into a beat
-skills/                 the style files, the shared motion rules, the craft references
+skills/                 the rules (00, 00-graphic-standard), the styles, the craft references
+notes/                  the reference study and its measurements
+DECISIONS.md            one line per settled decision, with dates
 ```
 
 ## How to run it
