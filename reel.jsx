@@ -1,6 +1,6 @@
 import React from 'react';
 import { display, hero, fontFaceCss, PALETTE, HIGHLIGHT } from './theme';import{AbsoluteFill,Composition,Img,staticFile,useCurrentFrame,useVideoConfig,registerRoot}from'remotion';
-const { ink: N, violet: V, cyan: C, coral: K, lemon: Y } = PALETTE;
+const { ink: N, violet: V, cyan: C, coral: K, lemon: Y, paper: PAPER } = PALETTE;
 const L='#D9D5CB';
 const BG=['#EFECE6','#EFECE6','#EFECE6'];
 const A=s=>({position:'absolute',...s});
@@ -93,7 +93,7 @@ function Beat({i,lt}){const b=BEATS[i],t=trIn(i,lt),push=1+0.05*cl(lt/b.d);
   {b.reg==='paper'&&<div style={A({inset:0,transform:`scale(${push})`})}><PaperBG lt={lt}/></div>}
   <div style={A({inset:0,transform:`scale(${push})`,display:'flex',alignItems:'center',justifyContent:'center',paddingBottom:90,zIndex:2})}>
    <div style={{...display(b.size),lineHeight:1.34,textAlign:'center',display:'flex',flexDirection:'column',alignItems:'center',gap:16,maxWidth:660}}>
-    {b.lines.map((ln,k)=><Line key={k} words={ln} lt={lt} kind={b.in} acc={b.acc} accentWord={k===b.lines.length-1?ln.length-1:-1}/>)}
+    {b.lines.map((ln,k)=><Line key={k} words={ln} lt={lt} kind={b.in} acc={b.acc} accentWord={k===b.lines.length-1?ln.length-1:-1} useHero={b.hero}/>)}
     {(b.reg==='iso'||b.reg==='bento'||b.reg==='doodle'||b.reg==='gone')&&<Art name={b.reg} lt={lt} card={b.card||0}/>}
     {b.reg==='real'&&<div style={{position:'relative',marginTop:14}}>
      <div style={{width:320,height:690,border:`5px solid ${N}`,background:'#fff',overflow:'hidden',boxShadow:`10px 10px 0 ${N}`}}>
