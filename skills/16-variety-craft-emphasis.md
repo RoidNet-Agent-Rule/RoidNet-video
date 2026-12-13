@@ -1,4 +1,4 @@
-# 10 · Variety, motion craft and word emphasis
+# 16 · Variety, motion craft and word emphasis
 
 Three notes from the owner after he signed off on speed (13 Dec): vary more, make the movement
 much more beautiful, and push some words louder than their line. Speed is settled at v9 and is not
