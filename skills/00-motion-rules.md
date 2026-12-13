@@ -93,7 +93,9 @@ not drift back.
 ## The voice
 
 Charon, always, for every RoidNet video. Read `17-voice-and-narration.md` and `../DECISIONS.md` D1
-before writing a script or a mux note. Delivery: natural Syrian Levantine, fast, almost no pauses.
+before writing a script or a mux note. Delivery: young creator energy, punchy and driving, quick but
+every word clear, strong stress on the key words, an audible smile. The whole script is generated as
+one take, never line by line. Fast-and-flat and intimate-whisper reads are rejected.
 
 ## Variety, craft and emphasis
 

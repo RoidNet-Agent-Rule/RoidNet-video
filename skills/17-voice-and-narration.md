@@ -2,15 +2,25 @@
 
 ## The voice is Charon. Always.
 
-Every RoidNet video on this series is narrated in **Charon** (settled 13 Dec 2026, see
-`../DECISIONS.md` D1). Not a per-video choice, not a variable in a template, not something to test
+Every RoidNet video on this series is narrated in **Charon** (settled 13 Dec 2026, corrected 20:44,
+see `../DECISIONS.md` D1). Not a per-video choice, not a variable in a template, not something to test
 again. Any brief, script or mux note naming another voice is wrong before it starts.
 
 ## Delivery direction, carried with every script
 
-Natural Syrian Levantine colloquial. Fast and energetic. Almost no pauses between phrases. No
-newsreader formality, no MSA cadence, no announcer lift at the end of sentences. It reads as one
-person telling another something he noticed.
+Young creator energy for a short video. Punchy and driving. Quick, but every word clear. Strong stress
+on the key words. An audible smile. Momentum that pulls the viewer forward, and questions lifting at
+the end. It reads as one person telling another something he noticed.
+
+Rejected on 13 Dec, do not use: **fast and flat** (speed with no stress, no shape), **intimate
+whisper** (close, quiet, ASMR-adjacent), and **line-by-line generation**.
+
+## One clip, never line by line
+
+The whole script is generated as a **single take**. Splitting it into separate calls strips the
+prosody and the result sounds like a narrator who does not understand the text, which is exactly what
+he rejected at 20:41. Lines are only ever cut out of one take by silence; they are never generated
+separately. The generation call takes the full script, in order, with the delivery direction above.
 
 ## Writing for that read
 
@@ -28,7 +38,9 @@ Every mux note that leaves this repo carries this block verbatim:
 
 ```
 Voice: Charon (RoidNet series voice, fixed - DECISIONS.md D1).
-Delivery: natural Syrian Levantine, fast and energetic, almost no pauses, no newsreader formality.
+Delivery: young creator energy, punchy and driving, quick but every word clear, strong stress on the
+key words, an audible smile, momentum forward, questions lifting.
+Generation: ONE take for the whole script, never line by line. Lines cut from the take by silence.
 Tracks: <file> at <time> ... ; outro at <loop point>.
 Check: voice-only track through silencedetect, no gap longer than a breath, voice runs to the loop.
 ```
