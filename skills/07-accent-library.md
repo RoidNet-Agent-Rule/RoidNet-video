@@ -24,3 +24,25 @@ Ten treatments, approved 13 Dec 2026. This is the reference set, not a set of te
 - **Fields rotate.** Paper, warm paper, cool paper, near-white, ink, cyan, lemon. A run of videos on the same field is a run of the same look.
 
 Source in the repo: `accents.jsx`, rendered by `accents-render.mjs`.
+
+## The punch treatment: `components/Emphasis.tsx`
+
+The one word the voice stresses gets a hand-drawn mark, not a bar. A marker underline, circle or box
+reads as a person emphasising a word; a straight bar reads as a UI label under a label. Approved on
+the render 13 Dec 2026, and it replaces the straight accent bar (element 02) as the punch default.
+Element 02 stays in the set for the cases where a clean rule is what the frame needs.
+
+- **Variants:** `underline` (default), `circle`, `box`.
+- **Colour:** `ink`, `violet` or `cyan` only. Anything else falls back to ink rather than inventing a
+  colour that is not in the palette.
+- **`progress`** runs 0 to 1 and comes from `useCurrentFrame`. No CSS keyframes, no transitions, and a
+  fixed `seed`, so the hand-drawn wobble is identical on every render.
+- **Sizing comes from `fontSize`, never from a pixel constant.** The stroke is 7% of the font size,
+  and the underline sits below the rendered glyph box by a fifth of the font size. That clearance is
+  measured from the box the glyphs actually occupy because Arabic descenders (ي ج ح ع) reach deeper
+  than Latin ones: at 96px a fixed offset clipped them, and at 0.2em the line clears the two dots of
+  the ي with a visible gap.
+- **One per frame**, on the key word, same as every other accent element.
+
+Proof on the render: `ثانية` underlined in ink, `0.23` circled in cyan, `التجربة` boxed in violet, all
+three at progress 1.00, and the same frames at half progress show the stroke drawing on.
