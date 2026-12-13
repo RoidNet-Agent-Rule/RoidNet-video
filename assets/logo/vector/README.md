@@ -1,6 +1,6 @@
 # RoidNet logotype, vector reconstruction
 
-**Status: fitted to 0.876 against the 512 master, NOT yet approved by the owner. Do not use in a cut until he signs it off.** The logo of record is still
+**Status: fitted to 0.882 against the 512 master, NOT yet approved by the owner. Do not use in a cut until he signs it off.** The logo of record is still
 `../roidnet-wordmark.webp` (180x33) and the 512 square master in this folder. The producer has been
 told to use the 512 tile at 200px; that stands until the owner approves a vector.
 
@@ -126,3 +126,30 @@ slightly different inner cut. That is the next thing to fit.
 
 Measured at 900px with both images resampled the same way, whole-lockup agreement is 0.848, which is
 the number the side-by-side image reflects.
+
+## Pass 4: the bracket inner cut
+
+The two brackets were the last weak elements, and their error was where you said it would be: the inner
+cut, not the weight and not the position. Both were plain polygons whose inner arm met the outer arm at
+a single vertex; the master's arms are cut so the inner edge runs at a different angle from the outer.
+
+Fitted by adding four parameters (inner apex x, inner arm y, arm end x, and the outer tip height) and
+running coordinate descent on each bracket alone:
+
+| Element | Pass 3 | Pass 4 |
+|---|---|---|
+| `<` | 0.772 | **0.874** |
+| `/>` | 0.769 | **0.778** |
+| **lockup** | 0.876 | **0.882** |
+
+The `<` moved a long way: the outer tip is taller than I had it (31 against 29.25) and the arm ends at
+x32.75 rather than 30, which is what closes the wedge at the top and bottom of the bracket.
+
+The `/>` did not move, and it is the honest limit of the construction. Its error is not the chevron's
+inner cut but the way the slash and the chevron overlap in the master: at y20 the two merge into one
+run, so the master's chevron is *behind* the slash and the two shapes are drawn as one mass. A stroked
+chevron drawn as two segments measured 0.779 against the polygon's 0.778, so it is not the shape of the
+stroke either. The next thing to try is drawing the chevron and the slash as a single union path.
+
+Final state of the fit: lockup **0.882**, `<` 0.874, `/>` 0.778, `R` 0.92, `N` 0.92, `t` 0.97, `i` 0.95,
+`d` 0.90, `o` 0.85, `e` 0.82.
