@@ -57,3 +57,4 @@ person telling you something he noticed, not an announcer.
 **Why:** a different voice was used by mistake on 13 Dec and he rejected the cut on the voice alone,
 before discussing anything else: «الصوت سيء جدا، استخدم الأصوات اللي كنا نستخدمها». Every earlier
 RoidNet video was Charon. Reversing this costs a full re-record and a re-mux of the whole piece.
+| 13 Dec 2026 | Every Arabic caption line inside a panel is set `dir="rtl"` with `unicodeBidi: 'plaintext'` and written in logical order, so the number falls to the left edge by itself. Without it the Latin and digit runs sit in LTR order and the sentence reads backwards, even when the header line above looks right. Units next to a figure are set at roughly a third to a half of the numeral's cap height, baseline-aligned, same weight family. | `components/MetricPanel.tsx`, `components/RingStat.tsx` |

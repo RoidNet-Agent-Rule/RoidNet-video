@@ -42,9 +42,9 @@ export const RingStat: React.FC<{
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <div className="text-[56px] font-black leading-none text-ink" style={{ fontFamily: 'Almarai, sans-serif' }}>
-            {shown.toFixed(1)}
-            <span className="text-[24px]">{unit}</span>
+          <div className="flex items-baseline justify-center text-ink" style={{ fontFamily: 'Almarai, sans-serif', fontWeight: 800 }}>
+            <span className="text-[48px] leading-none">{shown.toFixed(1)}</span>
+            <span className="text-[24px] leading-none" style={{ marginLeft: 2 }}>{unit}</span>
           </div>
         </div>
       </div>
