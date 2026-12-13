@@ -32,14 +32,9 @@ assets/clips/           three silent 780x1688 screen recordings of roidnet.com, 
 rec2.mjs                records roidnet.com through Chrome DevTools Protocol with a real cursor
 stills.mjs              pulls any number of stills out of the rendered mp4
 rp.mjs                  renders a frame range to a segment, for joining in parts
-skills/09-pace-and-devices.md   pace targets, the counter and underline devices, the stills rule
-skills/16-variety-craft-emphasis.md  the variety budget, motion craft, the word-emphasis device
-skills/17-voice-and-narration.md     the voice: Charon, always, and how the script is written for it
-skills/18-sound-design.md            generated cues, levels, the cue vocabulary
 DECISIONS.md            settled series decisions, each one a rule (D1: the voice is Charon)
 assets/patterns/        background patterns as our own CSS and SVG, offline
 assets/audio/           the audio masters for the cut: t03.wav the voice, outro.wav the close, sfx.wav the bed
-skills/                 the numbered craft notes, 01-18. Detail library under SKILL.md, not a second set of rules
 ```
 
 ## How to run it
@@ -63,13 +58,13 @@ ffmpeg -i reel-video.mp4 -i voice.wav -i close.wav -i sfx.wav \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest out.mp4
 ```
 
-Then run the loudness pass from `skills/00-motion-rules.md`: two-pass loudnorm to -14 LUFS, true peak at or under -1 dBTP.
+Then run the loudness pass from the sound section of `SKILL.md`: two-pass loudnorm to -14 LUFS, true peak at or under -1 dBTP.
 
 ## Adding a new video
 
 1. Pick the hook first. Score five candidates, build only the winner. The scoring rules live outside this repo; the short version is: specific beats big, one idea, the title is confirmed in the first sentence, never open with who you are.
 2. Write the beats as a table, one row per spoken clause. Duration comes from the voice, not from a template.
-3. Choose the registers from `skills/`. Two or more per piece, one palette, one type family, one rhythm.
+3. Choose the registers from `SKILL.md`. Two or more per piece, one palette, one type family, one rhythm.
 4. Build it in a new composition file, import `display`, `hero`, `fontFaceCss` and `PALETTE` from `theme.ts`. No hex value and no font name inside the composition.
 5. Render, extract frames, look at them, fix, re-render. Then mux the voice, then loudnorm.
 6. Deliver a master plus a frame sheet. Nothing is published from this repo.
