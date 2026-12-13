@@ -7,3 +7,6 @@ out/
 
 # real capture clips are inputs, not renders: keep them
 !assets/clips/*.mp4
+
+# the audio masters are not renders: keep them
+!assets/audio/*.wav

@@ -1,5 +1,10 @@
 import {chromium} from 'playwright-core';
-const OUT='/tmp/pkgtest/assets/clips';
+import path from 'node:path';
+import fs from 'node:fs';
+// Where the recordings land. Pass a directory as the first argument, or set CLIP_OUT.
+// Defaults to the repo's own assets/clips, so a run never writes outside the project.
+const OUT = path.resolve(process.argv[2] || process.env.CLIP_OUT || 'assets/clips');
+fs.mkdirSync(OUT, {recursive: true});
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--hide-scrollbars']});
 const CUR=`(()=>{const mk=()=>{if(!document.body)return;const c=document.createElement('div');c.style.cssText='position:fixed;left:0;top:0;width:30px;height:30px;z-index:2147483647;pointer-events:none;will-change:transform';c.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24"><path d="M5.2 2.4l13.4 7.9-6.1 1.5-2.6 6.4z" fill="#fff" stroke="#0B1020" stroke-width="1.5" stroke-linejoin="round"/></svg>';document.body.appendChild(c);window.addEventListener('mousemove',e=>{c.style.transform='translate('+(e.clientX-3)+'px,'+(e.clientY-2)+'px)'},{passive:true});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mk);else mk();})();`;
 async function rec(name,fn,opts={}){

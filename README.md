@@ -32,6 +32,7 @@ stills.mjs              pulls any number of stills out of the rendered mp4
 rp.mjs                  renders a frame range to a segment, for joining in parts
 skills/09-pace-and-devices.md   pace targets, the counter and underline devices, the stills rule
 assets/patterns/        background patterns as our own CSS and SVG, offline
+assets/audio/           the audio masters for the cut: t03.wav the voice, outro.wav the close, sfx.wav the bed
 skills/                 the six style files and the shared motion rules
 ```
 
@@ -47,7 +48,7 @@ npm run render:reel -- 1 video 40 0 599    # frames 0-599 of the reel
 
 Each runner writes an mp4 next to the project. Frames are rendered at 720x1280 and scaled 1.5x on output, so the master is 1080x1920.
 
-The voice and the approved spoken close are **not** in this repository: they are the owner's own recordings. Supply them at mux time. Sound design is generated:
+The audio masters are in `assets/audio/`: `t03.wav` is the voice for the cut it belongs to, `outro.wav` the spoken close, and `sfx.wav` the generated bed, which `npm run sound` can rebuild. They are stored because the voice cannot be regenerated from anything else here. Supply them at mux time; nothing renders audio into the composition by itself. Sound design is generated:
 
 ```bash
 npm run sound            # writes sfx.wav (heartbeat bed, whooshes, thuds, pops)

@@ -1,9 +1,13 @@
 import {chromium} from 'playwright-core';
 import fs from 'node:fs';
+import path from 'node:path';
+// Same rule as rec.mjs: the output directory comes from the first argument or CLIP_OUT.
+const OUT = path.resolve(process.argv[2] || process.env.CLIP_OUT || 'assets/clips');
+fs.mkdirSync(OUT, {recursive: true});
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--hide-scrollbars']});
 const CUR=`(()=>{const mk=()=>{if(!document.body)return;const c=document.createElement('div');c.style.cssText='position:fixed;left:0;top:0;width:30px;height:30px;z-index:2147483647;pointer-events:none;will-change:transform';c.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24"><path d="M5.2 2.4l13.4 7.9-6.1 1.5-2.6 6.4z" fill="#fff" stroke="#0B1020" stroke-width="1.5" stroke-linejoin="round"/></svg>';document.body.appendChild(c);window.addEventListener('mousemove',e=>{c.style.transform='translate('+(e.clientX-3)+'px,'+(e.clientY-2)+'px)'},{passive:true});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mk);else mk();})();`;
 async function rec(name,fn,opts={}){
-  const dir=`/tmp/pkgtest/assets/clips/${name}`;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
+  const dir=path.join(OUT,name);fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
   const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
   await ctx.addInitScript(CUR);
   const page=await ctx.newPage();
