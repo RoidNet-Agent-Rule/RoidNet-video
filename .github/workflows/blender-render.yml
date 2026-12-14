@@ -44,8 +44,8 @@ jobs:
       - name: Render the test scene
         env:
           ENGINE: ${{ inputs.engine || 'CYCLES' }}
-          SAMPLES: ${{ inputs.samples || '24' }}
-          FRAMES: ${{ inputs.frames || '48' }}
+          SAMPLES: ${{ inputs.samples || '16' }}
+          FRAMES: ${{ inputs.frames || '24' }}
         run: |
           set -euo pipefail
           mkdir -p out
