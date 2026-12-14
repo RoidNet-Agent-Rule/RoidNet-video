@@ -88,6 +88,25 @@ sits beside the binary in `fonts/`, SIL OFL 1.1 from Google Fonts.
 
 `assets/logo/` holds the wordmark: a 180x33 raster, the only version that exists in the project. It is used at native size or below and never upscaled, which means about 180px wide on the 1080 master, small in the corner and on the outro beat. A larger mark needs the SVG from the owner; the raster is not stretched and not traced.
 
+## Rendering on Actions
+
+Two workflows render on a runner, so nobody needs a local Chrome or a local Blender.
+
+`reel-render` splits a composition into equal frame ranges, renders the segments in parallel, and joins
+them into one mp4. A new scene needs no workflow edit: drop the scene file in the repo and dispatch with
+its name.
+
+    gh workflow run reel-render.yml -f entry=reel-v2.jsx -f composition=ReelV2
+    gh workflow run reel-render.yml -f segments=6
+
+`entry` defaults to `reel.jsx` and `composition` to `Reel`, so a plain push to `reel.jsx`, `components/`,
+`theme.ts`, `colours.ts`, `scripts/` or `rp.mjs` renders the current reel with no arguments. The mp4 lands
+in the run's artifacts as `reel-mp4`, and each segment as `reel-segment-<i>`.
+
+`blender-render` runs headless Blender 4.4.3 with ffmpeg installed in the job and uploads `blender-test`.
+Measured on a 2-core runner at 720x1280: 17.8 s per frame at 16 samples, 29.0 s at 24. The defaults are
+24 frames at 16 samples, about 7 minutes; a 25-minute job holds about 80 frames at 16 samples or 49 at 24.
+
 ## What is deliberately not here
 
 No rendered videos, no `node_modules`, no API keys, no tokens, no analytics exports, no client data. Voice recordings are supplied at mux time, not stored here.
