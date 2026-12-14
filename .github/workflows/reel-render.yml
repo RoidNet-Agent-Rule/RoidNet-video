@@ -1,0 +1,98 @@
+name: reel-render
+
+# Batched Remotion render. A plan job splits the composition into equal frame ranges,
+# a matrix renders one segment per job, and a join job concatenates them into one mp4.
+# Short jobs keep each run cheap and make a failure cost one segment, not the whole reel.
+
+on:
+  workflow_dispatch:
+    inputs:
+      segments:
+        description: 'how many segment jobs to split the reel into'
+        default: '4'
+  push:
+    branches: [main]
+    paths:
+      - 'reel.jsx'
+      - 'components/**'
+      - 'theme.ts'
+      - 'colours.ts'
+      - '.github/workflows/reel-render.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total: ${{ steps.plan.outputs.total }}
+      fps: ${{ steps.plan.outputs.fps }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: plan
+        env:
+          SEGMENTS: ${{ inputs.segments || '4' }}
+        run: node scripts/reel-plan.mjs
+
+  segment:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Render frames ${{ matrix.from }} to ${{ matrix.to }}
+        run: |
+          set -euo pipefail
+          START=$(date +%s)
+          npx remotion render reel.jsx Reel "out/segment-${{ matrix.index }}.mp4" \
+            --frames=${{ matrix.from }}-${{ matrix.to }} --gl=swangle --log=info
+          END=$(date +%s)
+          echo "SEGMENT_SECONDS=$((END-START))" >> "$GITHUB_STEP_SUMMARY"
+          ls -la out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-segment-${{ matrix.index }}
+          path: out/segment-${{ matrix.index }}.mp4
+          retention-days: 7
+
+  join:
+    needs: [plan, segment]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reel-segment-*
+          path: segs
+          merge-multiple: true
+      - name: Concatenate
+        run: |
+          set -euo pipefail
+          ls -la segs
+          : > list.txt
+          for f in $(ls segs/segment-*.mp4 | sort -V); do echo "file '$PWD/$f'" >> list.txt; done
+          cat list.txt
+          mkdir -p out
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy out/reel.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/reel.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-mp4
+          path: out/reel.mp4
+          retention-days: 14

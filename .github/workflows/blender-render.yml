@@ -1,0 +1,63 @@
+name: blender-render
+
+# Headless Blender on a free runner. No GPU on the runner, so Cycles runs on CPU and
+# Workbench is there for quick previews. Nothing here needs a key or a paid service.
+
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: 'CYCLES or BLENDER_WORKBENCH'
+        default: 'CYCLES'
+      samples:
+        description: 'Cycles samples (CPU, keep it low)'
+        default: '24'
+      frames:
+        description: 'frames to render'
+        default: '48'
+  push:
+    paths:
+      - 'blender/**'
+      - '.github/workflows/blender-render.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          set -euo pipefail
+          V=4.4.3
+          curl -sSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender4.4/blender-${V}-linux-x64.tar.xz"
+          tar -xJf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-${V}-linux-x64" >> "$GITHUB_PATH"
+          /tmp/blender-${V}-linux-x64/blender --version | head -2
+
+      - name: Render the test scene
+        env:
+          ENGINE: ${{ inputs.engine || 'CYCLES' }}
+          SAMPLES: ${{ inputs.samples || '24' }}
+          FRAMES: ${{ inputs.frames || '48' }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          START=$(date +%s)
+          blender -b --factory-startup --python blender/scene.py -- \
+            --out /tmp/frames --samples "$SAMPLES" --frames "$FRAMES" --engine "$ENGINE" 2>&1 | tail -20
+          END=$(date +%s)
+          echo "RENDER_SECONDS=$((END-START))" >> "$GITHUB_STEP_SUMMARY"
+          ffmpeg -v error -y -framerate 30 -i /tmp/frames/%04d.png \
+            -c:v libx264 -pix_fmt yuv420p -crf 20 out/blender-test.mp4
+          ls -la out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-test
+          path: out/blender-test.mp4
+          retention-days: 14
