@@ -9,6 +9,13 @@ Creative short-form motion in a fast, hook-driven, kinetic-typography style. The
 
 Read `references/motion-patterns.md` before writing any shot list. The tool list, with what is installed and the exact import for each, is in `references/motion-tools.md`. It holds the transition library, easing values, and Arabic typography rules.
 
+**Editorial scope.** This file is the RoidNet Kinetic motion preset and the technical safeguards that go
+with it. It is one available visual style, not a mandatory look for every audience-growth video. Per-story
+visual direction comes from `media-os/BRAND/VISUAL-IDENTITY.md` and the approved episode brief, and a story
+may call for 2D, 2.5D, motion comics, 3D, charts, screen capture, AI-generated illustration, or a hybrid.
+The safeguards here still apply to every video: frame-driven rendering, correct Arabic shaping and
+direction, safe margins, licensed assets, accurate data, and the quality checks.
+
 ## 1. Style DNA (the five pillars)
 
 1. Fast movement. Something moves every frame. No static hold longer than 0.4s except the final CTA.
@@ -142,18 +149,28 @@ Use the pattern library in `references/motion-patterns.md`. Summary of rules:
 
 ## Narration voice
 
-The voice is **Sadachbia**. Not a candidate, not a per-video choice.
+The voice identity is **Sadachbia**, the approved RoidNet voice. Not a per-video choice, and never a new
+voice for each video.
 
-- **The read**, verbatim: "Hype reel narration in Levantine Arabic: high energy, punchy, driving
-  rhythm, hard stress on the key words, an audible smile, rising into the questions, zero monotone,
-  quick between beats."
-- **The script stays his Levantine Arabic**, as he writes it. It is never translated into Modern
-  Standard Arabic.
-- **One take for the whole script.** Lines are cut out of it by silence, never generated one by one.
+- **The delivery**, approved on 13 December: high energy, punchy, driving rhythm, hard stress on the key
+  words, an audible smile, rising into the questions, zero monotone, quick between beats. Warm, expressive
+  and conversational, with varied pacing, emphasis on the key words and natural pauses.
+- **The script register for new episodes** is simple Arabic white with a light Levantine touch: short
+  sentences, familiar words, the way a person explains something to a friend. No heavy classical Arabic,
+  no slang only one city understands, no marketing language. This supersedes the older strong-Levantine
+  direction for new episodes only; the earlier episodes keep the register they were written in.
+- **The script is read as written.** It is never auto-translated into heavy MSA or a strong local dialect.
+- **Instinct generates the narration itself** with a voice tool it can actually reach, in that one approved
+  voice identity. The owner is never asked to supply an audio file or to pick a voice per video.
+- **One take for the whole script.** Lines are cut out of it by silence, never generated one by one. Split
+  only when a tool limit or the timing forces it, and keep the same voice.
+- **Check pronunciation** of names, numbers, acronyms and borrowed technical terms before the final render.
 - **Gate:** a film with a different voice, or with a flat read, does not ship.
 
-Charon is out. He rejected it twice tonight as not the RoidNet voice, and rejected a calm MSA read of
-it as not energetic.
+The full language, delivery and script-quality rules are in `media-os/BRAND/BRAND-VOICE-AR.md`.
+
+Charon is out. He rejected it twice on 13 December as not the RoidNet voice, and rejected a calm MSA read
+of it as not energetic.
 
 ## 7. Sound design
 

@@ -34,6 +34,10 @@ was superseded", never as a file to open.
 | 13 Dec 2026 | Tailwind is in, deliberately: tailwindcss 4.3.5 through `@remotion/tailwind-v4`'s webpack override, preflight never imported, and the only CSS file is `components/tailwind.css`, imported by the components that use utilities. The Tailwind-first galleries are unblocked. | `skills/15-libraries.md`, `components/tailwind.css` |
 | 13 Dec 2026 | `MetricPanel`'s chart takes a 44px margin on both sides so the first and last x-axis labels sit inside the card. The draw-on is complete by frame 20, so the last frame is the one that used to clip. | `components/MetricPanel.tsx` |
 | 13 Dec 2026, 23:58 | The narration voice is Sadachbia, always, for every RoidNet video, in an energetic reel read: high energy, punchy, driving rhythm, hard stress on the key words, an audible smile, rising into the questions, zero monotone, quick between beats. The script stays his Levantine Arabic, never translated into MSA. The whole script is one take, never line by line. Full text below the table. | `DECISIONS.md`, `SKILL.md` |
+| 2026-12-15 | New audience-growth scripts use simple Arabic white with a light Levantine touch; this supersedes the older strong-Levantine narration direction for new episodes only. | `SKILL.md`, `media-os/BRAND/BRAND-VOICE-AR.md` |
+| 2026-12-15 | Instinct generates the male AI narration itself; keep one consistent approved voice identity (Sadachbia) and never ask the owner to provide audio or pick a voice per video. | `SKILL.md`, `media-os/BRAND/BRAND-VOICE-AR.md` |
+| 2026-12-15 | Visual style is selected per story; the existing RoidNet Kinetic look is a preset, not a universal template. | `SKILL.md`, `media-os/BRAND/VISUAL-IDENTITY.md` |
+| 2026-12-15 | Every episode needs explicit approval by its ID before production, and a finished video needs separate approval before publishing. | `AGENTS.md`, `media-os/WORKFLOW/APPROVAL-GATES.md` |
 
 ## Detail: the incoming decisions, kept in full
 

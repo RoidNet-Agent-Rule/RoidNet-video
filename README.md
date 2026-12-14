@@ -110,3 +110,9 @@ Measured on a 2-core runner at 720x1280: 17.8 s per frame at 16 samples, 29.0 s 
 ## What is deliberately not here
 
 No rendered videos, no `node_modules`, no API keys, no tokens, no analytics exports, no client data. Voice recordings are supplied at mux time from the producer's Drive snapshot, never stored here.
+
+## Editorial operating system
+
+Content strategy, brand voice, episode workflow, approvals and agent memory live in `media-os/`, and the
+rules every agent reads before a RoidNet content task are in `AGENTS.md`. Start at
+`media-os/START-HERE.md`. This README stays the technical guide to the Remotion project.

@@ -1,0 +1,19 @@
+# Instinct Task — Upload RoidNet Media OS + First 30 Episode Packs
+
+The attached archive is the combined RoidNet setup package. The target repository is:
+https://github.com/RoidNet-Agent-Rule/RoidNet-video
+
+Your task is to integrate the documentation and episode review packs into a safe Git branch and open a draft PR. It is NOT permission to produce videos.
+
+1. Extract the archive.
+2. Read `media-os/INTEGRATION-AND-UPLOAD.md`.
+3. Add root `AGENTS.md` and merge the complete `media-os/` directory.
+4. If the earlier Media OS v1 files already exist in the repository, compare and merge; do not overwrite newer owner-approved changes.
+5. Apply only the minimal changes specified for root `SKILL.md`, root `DECISIONS.md`, and root `README.md`. Preserve all other existing technical files and decisions.
+6. Use branch `content/roidnet-media-os-first-30`; never push directly to `main`.
+7. Verify all 30 episode directories, each with `REVIEW-PACK.md` and `SOURCES.md`.
+8. Verify all episodes remain `AWAITING_OWNER_APPROVAL`.
+9. Review the diff for unrelated changes, then commit, push and open a draft PR.
+10. Return the PR URL, branch, commit SHA, changed-file summary and verification results.
+
+Do not generate any final images, voice tracks, animations, renders or publications. The owner's per-episode approval is required before production, and a separate approval is required before publishing.
