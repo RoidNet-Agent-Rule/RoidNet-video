@@ -1,8 +1,14 @@
 import {bundle} from '@remotion/bundler';
 import {selectComposition,renderMedia} from '@remotion/renderer';
-const [a,b]=process.argv.slice(2).map(Number);
+import {existsSync} from 'node:fs';
+const [a,b,outArg]=process.argv.slice(2);
+const from=Number(a), to=Number(b);
+const out=outArg || `out/p${from}.mp4`;
 const serveUrl=await bundle({entryPoint:'./reel.jsx',publicDir:'.'});
-const browserExecutable='/usr/bin/google-chrome';
+// Locally we render against the system Chrome; on a runner there is none, so let
+// Remotion fetch its own headless shell instead of failing on a missing path.
+const browserExecutable = process.env.CHROME_BIN
+  || (existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
 const composition=await selectComposition({serveUrl,id:'Reel',inputProps:{},browserExecutable,logLevel:'error'});
-await renderMedia({serveUrl,composition,inputProps:{},browserExecutable,codec:'h264',crf:20,concurrency:2,scale:1.5,x264Preset:'veryfast',frameRange:[a,b],outputLocation:`out/p${a}.mp4`,logLevel:'error'});
-console.log('part',a,b);
+await renderMedia({serveUrl,composition,inputProps:{},browserExecutable,codec:'h264',crf:20,concurrency:2,scale:1.5,x264Preset:'veryfast',frameRange:[from,to],outputLocation:out,logLevel:'error'});
+console.log('part',from,to,out);

@@ -59,12 +59,13 @@ jobs:
       - name: Render frames ${{ matrix.from }} to ${{ matrix.to }}
         run: |
           set -euo pipefail
+          mkdir -p out
           START=$(date +%s)
-          npx remotion render reel.jsx Reel "out/segment-${{ matrix.index }}.mp4" \
-            --frames=${{ matrix.from }}-${{ matrix.to }} --gl=swangle --log=info
+          node rp.mjs ${{ matrix.from }} ${{ matrix.to }} "out/segment-${{ matrix.index }}.mp4"
           END=$(date +%s)
           echo "SEGMENT_SECONDS=$((END-START))" >> "$GITHUB_STEP_SUMMARY"
           ls -la out/
+
       - uses: actions/upload-artifact@v4
         with:
           name: reel-segment-${{ matrix.index }}

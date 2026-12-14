@@ -11,10 +11,10 @@ on:
         default: 'CYCLES'
       samples:
         description: 'Cycles samples (CPU, keep it low)'
-        default: '24'
+        default: '16'
       frames:
         description: 'frames to render'
-        default: '48'
+        default: '24'
   push:
     paths:
       - 'blender/**'
@@ -30,9 +30,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Blender
+      - name: Install Blender and ffmpeg
         run: |
           set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
           V=4.4.3
           curl -sSL -o /tmp/blender.tar.xz "https://download.blender.org/release/Blender4.4/blender-${V}-linux-x64.tar.xz"
           tar -xJf /tmp/blender.tar.xz -C /tmp
