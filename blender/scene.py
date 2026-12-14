@@ -31,6 +31,12 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
 
+    world = bpy.data.worlds.new("navy-world")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = lin(NAVY)
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.55
+    sc.world = world
+
     bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
     ground = bpy.context.object
     m = bpy.data.materials.new("navy"); m.use_nodes = True
@@ -48,7 +54,7 @@ def main():
     b.inputs["Roughness"].default_value = 0.8
     panel.data.materials.append(mp)
 
-    bpy.ops.mesh.primitive_torus_add(location=(0, -0.35, 1.5), major_radius=0.62, minor_radius=0.075)
+    bpy.ops.mesh.primitive_torus_add(location=(0, -0.14, 1.45), major_radius=0.42, minor_radius=0.055)
     ring = bpy.context.object
     mc = bpy.data.materials.new("cyan"); mc.use_nodes = True
     bc = mc.node_tree.nodes["Principled BSDF"]
