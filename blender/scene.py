@@ -66,6 +66,15 @@ def main():
     cam = bpy.context.object
     cam.data.lens = 55
     sc.camera = cam
+    # A camera_add camera points straight down (-Z), which framed nothing but ground.
+    # Aim it at the panel with a track-to empty so the keyframed dolly keeps its subject.
+    bpy.ops.object.empty_add(type="PLAIN_AXES", location=(0, 0, 1.45))
+    target = bpy.context.object
+    target.name = "aim"
+    tr = cam.constraints.new(type="TRACK_TO")
+    tr.target = target
+    tr.track_axis = "TRACK_NEGATIVE_Z"
+    tr.up_axis = "UP_Y"
 
     sc.render.engine = a.engine
     if a.engine == "CYCLES":
