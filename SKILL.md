@@ -7,7 +7,7 @@ description: Use this skill whenever the user asks for a short-form motion video
 
 Creative short-form motion in a fast, hook-driven, kinetic-typography style. The pacing and energy come from modern viral short videos; the colors and identity are RoidNet's own. Never copy another creator's footage, text, or layout. Copy the principles only.
 
-Read `references/motion-patterns.md` before writing any shot list. It holds the transition library, easing values, and Arabic typography rules.
+Read `references/motion-patterns.md` before writing any shot list. The tool list, with what is installed and the exact import for each, is in `references/motion-tools.md`. It holds the transition library, easing values, and Arabic typography rules.
 
 ## 1. Style DNA (the five pillars)
 
