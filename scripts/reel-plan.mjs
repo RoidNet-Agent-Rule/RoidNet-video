@@ -4,10 +4,12 @@ import {getCompositions} from '@remotion/renderer';
 import fs from 'node:fs';
 
 const segments = Number(process.env.SEGMENTS || 4);
-const serveUrl = await bundle({entryPoint: './reel.jsx', publicDir: '.'});
+const entry = process.env.ENTRY || './reel.jsx';
+const compositionId = process.env.COMPOSITION || 'Reel';
+const serveUrl = await bundle({entryPoint: entry, publicDir: '.'});
 const comps = await getCompositions(serveUrl, {inputProps: {}});
-const reel = comps.find((c) => c.id === 'Reel');
-if (!reel) throw new Error('composition Reel not found');
+const reel = comps.find((c) => c.id === compositionId);
+if (!reel) throw new Error(`composition ${compositionId} not found in ${entry}; available: ${comps.map((c) => c.id).join(', ')}`);
 const total = reel.durationInFrames;
 const per = Math.ceil(total / segments);
 const ranges = [];

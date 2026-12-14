@@ -54,7 +54,7 @@ def main():
     b.inputs["Roughness"].default_value = 0.8
     panel.data.materials.append(mp)
 
-    bpy.ops.mesh.primitive_torus_add(location=(0, -0.30, 1.45), major_radius=0.42, minor_radius=0.055)
+    bpy.ops.mesh.primitive_torus_add(location=(0, -0.50, 1.45), major_radius=0.42, minor_radius=0.055)
     ring = bpy.context.object
     mc = bpy.data.materials.new("cyan"); mc.use_nodes = True
     bc = mc.node_tree.nodes["Principled BSDF"]

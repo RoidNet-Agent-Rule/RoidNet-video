@@ -10,6 +10,12 @@ on:
       segments:
         description: 'how many segment jobs to split the reel into'
         default: '4'
+      entry:
+        description: 'scene file to bundle (a producer drops a new one and passes it here)'
+        default: 'reel.jsx'
+      composition:
+        description: 'composition id inside that scene'
+        default: 'Reel'
   push:
     branches: [main]
     paths:
@@ -17,6 +23,8 @@ on:
       - 'components/**'
       - 'theme.ts'
       - 'colours.ts'
+      - 'scripts/**'
+      - 'rp.mjs'
       - '.github/workflows/reel-render.yml'
 
 permissions:
@@ -40,6 +48,8 @@ jobs:
       - id: plan
         env:
           SEGMENTS: ${{ inputs.segments || '4' }}
+          ENTRY: ${{ inputs.entry || 'reel.jsx' }}
+          COMPOSITION: ${{ inputs.composition || 'Reel' }}
         run: node scripts/reel-plan.mjs
 
   segment:
@@ -57,6 +67,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Render frames ${{ matrix.from }} to ${{ matrix.to }}
+        env:
+          ENTRY: ${{ inputs.entry || 'reel.jsx' }}
+          COMPOSITION: ${{ inputs.composition || 'Reel' }}
         run: |
           set -euo pipefail
           mkdir -p out
