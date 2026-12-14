@@ -47,7 +47,7 @@ export const RingStat: React.FC<{
   const others = Math.max(0, finalLabel.length - digits - dots);
   const emWidth = 0.62 * digits + 0.34 * dots + 0.82 * others;
   const byModel = emWidth > 0 ? budget / emWidth : 46;
-  const { fontSize } = fitText({ text: finalLabel, withinWidth: budget, fontFamily: 'Almarai', fontWeight: 800 });
+  const { fontSize } = fitText({ text: finalLabel, withinWidth: budget, fontFamily: 'Alexandria', fontWeight: 800 });
   const size = Math.max(18, Math.min(46, byModel, fontSize));
 
   return (
@@ -70,7 +70,7 @@ export const RingStat: React.FC<{
           <div
             className="text-ink"
             style={{
-              fontFamily: 'Almarai, sans-serif',
+              fontFamily: 'Alexandria, sans-serif',
               fontWeight: 800,
               fontSize: size,
               lineHeight: 1,
@@ -82,7 +82,7 @@ export const RingStat: React.FC<{
           </div>
         </div>
       </div>
-      <div className="mt-4 text-center text-[22px] text-ink/60" style={{ fontFamily: 'Almarai, sans-serif' }}>
+      <div className="mt-4 text-center text-[22px] text-ink/60" style={{ fontFamily: 'Alexandria, sans-serif' }}>
         {label}
       </div>
     </div>

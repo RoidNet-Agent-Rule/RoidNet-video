@@ -24,7 +24,7 @@ variants-render.mjs     renders any subset of the ten variants
 reel-render.mjs         renders the reel, in frame ranges
 hookB-render.mjs        renders the reel with the alternate opening
 scripts/sfx.py          synthesizes the whole sound bed to WAV, no assets needed
-fonts/                  Almarai and Alexandria, with their OFL licence files
+fonts/                  Alexandria, with its OFL licence file
 assets/logo/            the wordmark + where it appears
 assets/images/          the real capture and its magnified crop used by the reel
 assets/clips/           three silent 780x1688 screen recordings of roidnet.com, made by rec2.mjs
@@ -49,7 +49,7 @@ npm run render:reel -- 1 video 40 0 599    # frames 0-599 of the reel
 
 Each runner writes an mp4 next to the project. Frames are rendered at 720x1280 and scaled 1.5x on output, so the master is 1080x1920.
 
-The audio masters are in `assets/audio/`. They are the pre-decision takes: Charon in Modern Standard Arabic, kept as the record of the cuts they belong to, not as the voice. The voice is Sadachbia in an energetic Levantine read, per `SKILL.md` and D1. `sfx.wav` is the generated bed, which `npm run sound` can rebuild. They are stored because the voice cannot be regenerated from anything else here. Supply them at mux time; nothing renders audio into the composition by itself. Sound design is generated:
+The narration masters are **not** in this repository. It is public, and those tracks are unpublished narration, so committing them would publish the audio before the video. They live in the producer's Drive snapshot and are restored on demand: after a wipe the cost is a download, not a leak. Everything the repo can rebuild stays in `assets/audio/`: `sfx.wav` is the generated bed (`npm run sound`), and `t03.wav` and `outro.wav` are the pre-decision takes kept as the record of the cuts they belong to. The voice is Sadachbia in an energetic Levantine read, per `SKILL.md` and D1. Supply the narration at mux time; nothing renders audio into the composition by itself. Sound design is generated:
 
 ```bash
 npm run sound            # writes sfx.wav (heartbeat bed, whooshes, thuds, pops)
@@ -109,4 +109,4 @@ Measured on a 2-core runner at 720x1280: 17.8 s per frame at 16 samples, 29.0 s 
 
 ## What is deliberately not here
 
-No rendered videos, no `node_modules`, no API keys, no tokens, no analytics exports, no client data. Voice recordings are supplied at mux time, not stored here.
+No rendered videos, no `node_modules`, no API keys, no tokens, no analytics exports, no client data. Voice recordings are supplied at mux time from the producer's Drive snapshot, never stored here.

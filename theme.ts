@@ -16,18 +16,14 @@ import { COLOURS } from './colours';
 export type Face = { family: string; weight: number; file: string; label: string };
 
 export const DISPLAY_FONT: Face = {
-  family: 'Almarai',
-  weight: 800,
-  file: 'fonts/Almarai-ExtraBold.ttf',
-  label: 'Almarai ExtraBold',
-};
-
-export const HERO_FONT: Face = {
   family: 'Alexandria',
   weight: 900,
   file: 'fonts/Alexandria-Variable.ttf',
   label: 'Alexandria Black',
 };
+
+/** The hero is the display face. One family, every size. */
+export const HERO_FONT: Face = DISPLAY_FONT;
 
 /** Small print, captions, labels. Kept on the display face so there is one voice. */
 export const BODY_FONT: Face = DISPLAY_FONT;

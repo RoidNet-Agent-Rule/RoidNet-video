@@ -46,14 +46,14 @@ export const BentoGrid: React.FC<{ cells: BentoCell[]; startFrame?: number }> = 
               }}
             />
             <div className="relative">
-              <div className="text-[26px] font-extrabold text-ink/70" style={{ fontFamily: 'Almarai, sans-serif' }}>
+              <div className="text-[26px] font-extrabold text-ink/70" style={{ fontFamily: 'Alexandria, sans-serif' }}>
                 {c.title}
               </div>
-              <div className="mt-1 text-[64px] font-black leading-none text-ink" style={{ fontFamily: 'Almarai, sans-serif' }}>
+              <div className="mt-1 text-[64px] font-black leading-none text-ink" style={{ fontFamily: 'Alexandria, sans-serif' }}>
                 {c.value}
               </div>
               {c.note ? (
-                <div className="mt-2 text-[18px] text-ink/55" style={{ fontFamily: 'Almarai, sans-serif' }}>
+                <div className="mt-2 text-[18px] text-ink/55" style={{ fontFamily: 'Alexandria, sans-serif' }}>
                   {c.note}
                 </div>
               ) : null}
