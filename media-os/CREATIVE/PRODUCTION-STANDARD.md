@@ -1,9 +1,0 @@
-V2.1 precedence: follow media-os/CREATIVE/V21-POLICY.md over any conflicting historical creative or voice rule below.
-
-# Production and review contract
-- Reference study: three relevant examples when accessible; record actual observations, not guesses. If unavailable, flag and ask for reference clips or use accessible alternatives. Prompt Motion is a discovery source, not a mandatory renderer.
-- Hook: visible premise in first two seconds; no greeting or logo intro. Every beat advances the story. Prioritize readable pacing over arbitrary cuts. Preserve approved narration and factual qualifications.
-- Art: use verified logo, fonts and palette from repository; blue/white is an anchor, not a universal palette. No generic AI decoration, meaningless cards, repetitive zooms or copied compositions. Generate layered assets where needed; keep Arabic text editable and RTL correct.
-- Engagement: one primary and one secondary objective; name the recipient/reason for shares, useful takeaway for saves, fair question for comments, or reason to replay. No forced CTA. Keep editorial brand integration subtle.
-- Loop: decide deliberately. For exact loops match boundary composition and test motion velocity and audio seam over two consecutive plays; avoid duplicate-frame pause. For non-loop endings deliver a strong payoff. Do not claim a loop passes without actual render inspection.
-- Build: select verified tools; Remotion/React, SVG, Three.js, compositing, image generation and FFmpeg are options, not requirements. Use existing dependencies where suitable. Verify rights and cost. Render 9:16 1080x1920 unless approved otherwise; time to actual voice. Inspect safe areas, Arabic shaping, sound, continuity, first/last frames and full playback. Record failures and fixes. No publication without explicit approval.
