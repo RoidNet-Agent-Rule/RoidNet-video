@@ -41,9 +41,23 @@ export const Lockup: React.FC<{
         textAlign: 'center',
       }}
     >
-      <img
-        src={staticFile('ads/logo/lockup-paper.svg')}
-        style={{width: lockW, height: lockW * (82 / 450), display: 'block', margin: '0 auto'}}
+      {/* the ink colourway of the vector, masked so it renders in the ink token and
+          never in a blue that is not in the palette */}
+      <div
+        style={{
+          width: lockW,
+          height: lockW * (82 / 450),
+          margin: '0 auto',
+          backgroundColor: colour,
+          WebkitMaskImage: `url(${staticFile('ads/logo/lockup-ink.svg')})`,
+          maskImage: `url(${staticFile('ads/logo/lockup-ink.svg')})`,
+          WebkitMaskSize: 'contain',
+          maskSize: 'contain',
+          WebkitMaskRepeat: 'no-repeat',
+          maskRepeat: 'no-repeat',
+          WebkitMaskPosition: 'center',
+          maskPosition: 'center',
+        }}
       />
       <div
         style={{

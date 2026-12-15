@@ -75,8 +75,8 @@ export const Ad1: React.FC = () => {
     [0.8, 86],
     [1.25, 175],
     [1.6, 215],
-    [1.95, 215],
-    [2.35, 0],
+    [2.3, 215],
+    [2.6, 0],
     [13.9, 0],
     [14.16, 150],
     [14.45, 0],
@@ -93,12 +93,16 @@ export const Ad1: React.FC = () => {
     [14.46, 0],
   ]);
   const splitX = printX + printW * 0.52;
+  // the stroke becomes the torn edge as the crack opens, so the page behind it is seen
+  const edgeK = ramp(t, 0.9, 1.7, io) * (1 - ramp(t, 14.1, 14.35, io));
+  const strokeX = splitX - (gap / 2) * edgeK;
+  const strokeW = lerp(146, 34, edgeK);
 
   // ---- the site, inside the crack then full frame ----------------------------
   const siteW = track(t, [
     [0, 0],
-    [1.55, 0],
-    [1.85, 120],
+    [1.3, 0],
+    [1.55, 190],
     [2.35, 640],
     [2.75, 1080],
     [2.85, 1080],
@@ -199,7 +203,7 @@ export const Ad1: React.FC = () => {
 
   // ---- type -----------------------------------------------------------------
   const word1P = ramp(t, 3.0, 3.42, io);
-  const circleP = ramp(t, 3.42, 3.88, io);
+  const circleP = ramp(t, 3.46, 3.82, io);
   const word2P = ramp(t, 3.6, 4.04, io);
   const typeCollapse = ramp(t, 4.35, 4.56, io);
   const typeScale = lerp(1, 0.04, typeCollapse);
@@ -348,11 +352,11 @@ export const Ad1: React.FC = () => {
       {/* the coral stroke: the key mark, it splits the print and later the film */}
       {strokeDraw > 0.001 ? (
         <Stroke
-          x0={splitX}
+          x0={strokeX}
           y0={printY - 40}
-          x1={splitX}
+          x1={strokeX}
           y1={printY + printH + 40}
-          width={146}
+          width={strokeW}
           colour={C.coral}
           draw={strokeDraw}
           boil={boil}
@@ -408,7 +412,7 @@ export const Ad1: React.FC = () => {
       {word1P > 0 && typeCollapse < 1 ? (
         <div style={{position: 'absolute', inset: 0, transform: `scale(${typeScale})`, transformOrigin: '540px 1010px'}}>
           <StrokeFill text="موقعك" size={190} cx={540} cy={880} p={word1P} colour={C.ink} />
-          <InkCircle cx={540} cy={880} rx={415} ry={132} colour={C.ink} weight={10} draw={circleP} boil={boil} turn={-0.12} />
+          <InkCircle cx={540} cy={880} rx={415} ry={132} colour={C.ink} weight={10} draw={circleP} boil={boil} turn={1.42 * Math.PI} />
         </div>
       ) : null}
       {word2P > 0 && typeCollapse < 1 ? (
