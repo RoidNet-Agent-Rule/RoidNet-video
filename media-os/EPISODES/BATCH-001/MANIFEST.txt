@@ -1,0 +1,6 @@
+RoidNet First 30 Full Script Pack
+Episodes: 30
+Series: 7
+Episode folders: 30
+Every episode: REVIEW-PACK.md + SOURCES.md
+Additional: BATCH-OVERVIEW.md, EDITORIAL-QA-CHECKLIST.md, README.md
