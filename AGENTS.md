@@ -6,9 +6,9 @@ Engine note (2026-12-15): the episode review packs name Remotion inside this rep
 
 # Agent Instructions — RoidNet Video
 
-This repository has two connected parts:
-1. The existing Remotion rendering project and motion references.
-2. `media-os/`, the editorial operating system for RoidNet's social video production.
+This repository has one editorial system and one rendering dependency:
+1. `media-os/`, the editorial operating system for RoidNet's social video production. This is where the instructions live.
+2. The Remotion dependencies in `package.json`, kept as the render scaffold. The old engine and its compositions were deleted on the owner's instruction on 2026-12-15 and the replacement engine is being built, so there are no render scripts or compositions in the tree today.
 
 ## Mandatory startup
 Before any RoidNet content task, read:
