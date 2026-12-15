@@ -1,0 +1,169 @@
+name: rn002
+
+# Renders the RN-002 composition as PNG frames on GitHub Actions, one job per frame
+# range, then assembles the ranges into one sequence and muxes the voice.
+#
+# The frames are rendered here rather than through render.yml: render.yml's contract is
+# the same shape (episode, from_frame, to_frame in, frames out, one artifact per range)
+# but its renderer is the placeholder Python module, so calling it would have produced
+# placeholder frames instead of the film. This job keeps that contract and runs the
+# Remotion entry point the build actually ships.
+#
+# Dispatch with no inputs to render the whole film in slices. Dispatch with from_frame
+# and to_frame to render one proof slice and skip the encode.
+
+on:
+  workflow_dispatch:
+    inputs:
+      from_frame:
+        description: "proof slice: first frame. Leave blank to render the whole film"
+        required: false
+        default: ""
+        type: string
+      to_frame:
+        description: "proof slice: last frame, inclusive"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rn002-${{ github.ref }}-${{ inputs.from_frame }}-${{ inputs.to_frame }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.ranges.outputs.matrix }}
+      total: ${{ steps.ranges.outputs.total }}
+      fps: ${{ steps.ranges.outputs.fps }}
+      proof: ${{ steps.ranges.outputs.proof }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # The slice plan comes from timing.json, not from a hand-written list, so a
+      # re-cut voice cannot leave the ranges and the film out of step.
+      - id: ranges
+        env:
+          PROOF_FROM: ${{ inputs.from_frame }}
+          PROOF_TO: ${{ inputs.to_frame }}
+        run: |
+          node -e '
+          const timing = require("./src/timing.json");
+          const total = timing.durationInFrames;
+          const proofFrom = (process.env.PROOF_FROM ?? "").trim();
+          const proofTo = (process.env.PROOF_TO ?? "").trim();
+          const proof = proofFrom !== "" && proofTo !== "";
+          let slices;
+          if (proof) {
+            slices = {from: [Number(proofFrom)], to: [Number(proofTo)]};
+          } else {
+            const step = 125;
+            slices = {from: [], to: []};
+            for (let start = 0; start < total; start += step) {
+              slices.from.push(start);
+              slices.to.push(Math.min(start + step - 1, total - 1));
+            }
+          }
+          const expected = slices.to.reduce((n, end, i) => n + (end - slices.from[i] + 1), 0);
+          console.log(`matrix=${JSON.stringify(slices)}`);
+          console.log(`total=${expected}`);
+          console.log(`fps=${timing.fps}`);
+          console.log(`proof=${proof}`);
+          ' >> "$GITHUB_OUTPUT"
+
+      - name: Show the plan
+        run: |
+          echo "matrix: ${{ steps.ranges.outputs.matrix }}"
+          echo "frames to render: ${{ steps.ranges.outputs.total }} at ${{ steps.ranges.outputs.fps }} fps"
+          echo "proof slice: ${{ steps.ranges.outputs.proof }}"
+
+  frames:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install the build
+        run: npm ci --no-audit --no-fund
+
+      # Remotion fetches its own Chrome Headless Shell; nothing is assumed to be on the
+      # runner and nothing is downloaded from anywhere else at render time.
+      - name: Fetch the browser Remotion renders with
+        run: node -e "import('@remotion/renderer').then((m) => m.ensureBrowser()).then(() => console.log('browser ready'))"
+
+      - name: Render the range
+        env:
+          EPISODE: RN002
+          FROM_FRAME: ${{ matrix.from }}
+          TO_FRAME: ${{ matrix.to }}
+          OUT_DIR: out/frames
+        run: node scripts/render-frames.mjs
+
+      - name: Count the frames
+        run: |
+          ls out/frames | wc -l
+          du -sh out/frames
+
+      - name: Upload the range
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-RN002-${{ matrix.from }}-${{ matrix.to }}
+          path: out/frames/
+          if-no-files-found: error
+          retention-days: 3
+
+  encode:
+    needs: [plan, frames]
+    if: needs.plan.outputs.proof == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-RN002-*
+          path: artifacts
+
+      - name: Assemble one contiguous sequence
+        run: node scripts/assemble.mjs artifacts out/frames ${{ needs.plan.outputs.total }}
+
+      - name: Encode with the voice
+        run: |
+          ffmpeg -hide_banner -y -framerate ${{ needs.plan.outputs.fps }} -i out/frames/f%05d.png \
+            -i public/rn002/voice.mp3 \
+            -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p \
+            -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart \
+            out/rn002.mp4
+
+      - name: Measure the delivered file
+        run: |
+          ffprobe -v error -show_entries format=duration -show_entries stream=codec_name,width,height,r_frame_rate -of default=nw=1 out/rn002.mp4
+          ffmpeg -hide_banner -i out/rn002.mp4 -af loudnorm=I=-14:TP=-1.0:print_format=summary -f null - 2>&1 | grep -E 'Input Integrated|Input True Peak'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rn002-film
+          path: out/rn002.mp4
+          retention-days: 7

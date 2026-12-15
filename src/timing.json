@@ -1,0 +1,214 @@
+{
+  "episode": "RN-002",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 33.24,
+  "durationInFrames": 997,
+  "voice": "rn002/voice.mp3",
+  "source": "silence boundaries measured on the delivered voice at -38 dB, 0.20 s floor; phrase-to-boundary mapping inferred from clause lengths",
+  "beats": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 2.12,
+      "from": 0,
+      "to": 64,
+      "durationInFrames": 64,
+      "note": "the phrase is measured, not animated: brackets clamp it, the clock starts",
+      "phrases": [
+        {
+          "id": "p1",
+          "text": "«دقيقة وبطلع»…",
+          "start": 0.39,
+          "end": 1.18,
+          "localFrom": 12,
+          "localTo": 35
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "start": 2.12,
+      "end": 4.17,
+      "from": 64,
+      "to": 125,
+      "durationInFrames": 61,
+      "note": "one paper flash, then the counter is born",
+      "phrases": [
+        {
+          "id": "p2",
+          "text": "قديش مرة قلتها اليوم؟",
+          "start": 2.12,
+          "end": 3.19,
+          "localFrom": 0,
+          "localTo": 32
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "start": 4.17,
+      "end": 11.13,
+      "from": 125,
+      "to": 334,
+      "durationInFrames": 209,
+      "note": "one continuous take: the feed path, the node, the cards, the push",
+      "phrases": [
+        {
+          "id": "p3",
+          "text": "بتفتح التطبيق على إشعار واحد،",
+          "start": 4.17,
+          "end": 6.33,
+          "localFrom": 0,
+          "localTo": 65
+        },
+        {
+          "id": "p4",
+          "text": "وبتلاقي فيديو،",
+          "start": 6.59,
+          "end": 7.38,
+          "localFrom": 73,
+          "localTo": 96
+        },
+        {
+          "id": "p5",
+          "text": "وبعده فيديو،",
+          "start": 7.92,
+          "end": 8.71,
+          "localFrom": 113,
+          "localTo": 136
+        },
+        {
+          "id": "p6",
+          "text": "وبعده شي ما كنت أصلاً عم تدور عليه.",
+          "start": 9.2,
+          "end": 11.13,
+          "localFrom": 151,
+          "localTo": 209
+        }
+      ]
+    },
+    {
+      "id": "noend",
+      "start": 11.13,
+      "end": 19.15,
+      "from": 334,
+      "to": 575,
+      "durationInFrames": 241,
+      "note": "the machinery is exposed: a bar that never completes, an end card that is shoved out",
+      "phrases": [
+        {
+          "id": "p7",
+          "text": "ليش صعب توقف؟",
+          "start": 11.98,
+          "end": 12.84,
+          "localFrom": 25,
+          "localTo": 51
+        },
+        {
+          "id": "p8",
+          "text": "لما المحتوى ما إله نهاية واضحة،",
+          "start": 13.7,
+          "end": 15.6,
+          "localFrom": 77,
+          "localTo": 134
+        },
+        {
+          "id": "p9",
+          "text": "ما في لحظة طبيعية تقول لك:",
+          "start": 16.05,
+          "end": 17.58,
+          "localFrom": 148,
+          "localTo": 193
+        },
+        {
+          "id": "p10",
+          "text": "خلصت.",
+          "start": 17.82,
+          "end": 18.35,
+          "localFrom": 201,
+          "localTo": 217
+        }
+      ]
+    },
+    {
+      "id": "instruction",
+      "start": 19.15,
+      "end": 28.39,
+      "from": 575,
+      "to": 852,
+      "durationInFrames": 277,
+      "note": "the only stillness in the film: grid, two marks, the node stops",
+      "phrases": [
+        {
+          "id": "p11",
+          "text": "جرّب قبل ما تفتح التطبيق",
+          "start": 19.15,
+          "end": 20.8,
+          "localFrom": 0,
+          "localTo": 49
+        },
+        {
+          "id": "p12",
+          "text": "تحدد شغلة واحدة بدك تعملها،",
+          "start": 21.07,
+          "end": 22.71,
+          "localFrom": 57,
+          "localTo": 106
+        },
+        {
+          "id": "p13",
+          "text": "ووقت تطلع فيه.",
+          "start": 23.15,
+          "end": 23.85,
+          "localFrom": 120,
+          "localTo": 141
+        },
+        {
+          "id": "p14",
+          "text": "هيك بتخلي قرار التوقف بإيدك،",
+          "start": 24.58,
+          "end": 26.76,
+          "localFrom": 162,
+          "localTo": 228
+        },
+        {
+          "id": "p15",
+          "text": "مو بانتظار آخر فيديو.",
+          "start": 27.2,
+          "end": 28.39,
+          "localFrom": 241,
+          "localTo": 277
+        }
+      ]
+    },
+    {
+      "id": "hour",
+      "start": 28.39,
+      "end": 33.24,
+      "from": 852,
+      "to": 997,
+      "durationInFrames": 145,
+      "note": "the hour lands, one colour shock, the lockup",
+      "phrases": [
+        {
+          "id": "p16",
+          "text": "لأنه أحياناً ساعة كاملة",
+          "start": 29.16,
+          "end": 30.87,
+          "localFrom": 23,
+          "localTo": 74
+        },
+        {
+          "id": "p17",
+          "text": "بتبدأ بوعد صغير…",
+          "start": 31.25,
+          "end": 32.84,
+          "localFrom": 86,
+          "localTo": 133
+        }
+      ]
+    }
+  ]
+}

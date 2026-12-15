@@ -1,6 +1,6 @@
 # RoidNet visual identity
 
-This repository holds the RoidNet visual identity: the logo, the palette, the font and the voice, with the rules for using them. Nothing else lives here. The video system that used to be in this repository was removed on 15 Dec 2026 at the owner's instruction, and every removed file is still in the history of this branch.
+This repository holds the RoidNet visual identity: the logo, the palette, the font and the voice, with the rules for using them, and the render build for RN-002. The video system that used to be in this repository was removed on 15 Dec 2026 at the owner's instruction, and every removed file is still in the history of this branch.
 
 ## The logo
 
@@ -50,6 +50,10 @@ Gemini TTS, model `gemini-3.8-flash-tts`, voice `Sadachbia`, with the delivery w
 ## Asset integrity
 
 Prefer original assets. Do not clone another creator's design, storyboard or animation, and do not use a character, music, footage, font or sound effect without a licence that covers it. Do not fabricate interfaces, statistics, quotes, screenshots or customer evidence, and label dramatisations and hypothetical examples. Keep a source log for anything that goes out.
+
+## The build
+
+`BUILD.md` documents the RN-002 composition: Remotion 4 and TypeScript, `src/` for the film and its kit and shots, `scripts/` for the frame renderer and the assembler, `.github/workflows/rn002.yml` to render frame ranges on Actions and encode the film, and `render/render.py` as the dependency-light placeholder path. `public/fonts/` carries a second copy of Alexandria because Remotion's `staticFile()` can only serve from `public/`; the record copy stays at `fonts/`.
 
 ## File map
 

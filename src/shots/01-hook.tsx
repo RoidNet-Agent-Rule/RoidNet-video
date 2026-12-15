@@ -1,0 +1,99 @@
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {C, H, SAFE, W, alex, clamp, ease, easeOut, mono, pad} from '../kit/palette';
+import {Bracket, Crosshair, Label, Ticks} from '../kit/Instrument';
+import {Grain} from '../kit/Grain';
+
+// BEAT 1  hook  0.00 - 2.12  «دقيقة وبطلع»
+// The camera is pinned. Nothing moves except the instrumentation and the phrase
+// arriving: the phrase is treated as a specimen being measured, not as a title
+// that animates in. The measurement is the hook.
+export const Hook: React.FC = () => {
+  const f = useCurrentFrame();
+
+  const land = easeOut((f - 12) / 4); // the phrase arrives on the first word
+  const clampIn = ease((f - 4) / 16); // brackets close on it
+  const release = ease((f - 35) / 10); // after the phrase, the instrument lets go
+  const colonOn = f % 15 < 8;
+
+  const boxW = 780;
+  const boxH = 460;
+  const boxX = (W - boxW) / 2;
+  const boxY = 760;
+  const inset = 18 + 62 * (1 - clampIn) + 10 * release;
+
+  return (
+    <AbsoluteFill style={{backgroundColor: C.ink}}>
+      {/* the ruler the phrase is measured against */}
+      <Ticks x={SAFE.left - 34} y={boxY - 40} length={520} count={16} vertical opacity={0.5 * (1 - release * 0.6)} />
+      <Ticks x={boxX} y={boxY - 74} length={boxW} count={18} opacity={0.45 * (1 - release * 0.6)} />
+
+      <Bracket
+        x={boxX - inset}
+        y={boxY - inset}
+        w={boxW + inset * 2}
+        h={boxH + inset * 2}
+        size={44}
+        color={C.cyan}
+        opacity={0.85 * (1 - release * 0.55)}
+      />
+
+      <Crosshair x={boxX - inset} y={boxY - inset} opacity={0.7 * (1 - release)} />
+      <Crosshair x={boxX + boxW + inset} y={boxY + boxH + inset} opacity={0.7 * (1 - release)} />
+
+      {/* the phrase */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: boxY,
+          width: W,
+          height: boxH,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          opacity: land,
+          transform: `scale(${1.06 - 0.06 * land})`,
+        }}
+      >
+        <div dir="rtl" style={{...alex(168), color: C.paper, textAlign: 'center'}}>
+          <div>«دقيقة</div>
+          <div>وبطلع»</div>
+        </div>
+      </div>
+
+      {/* the clock the phrase is about */}
+      <div
+        style={{
+          position: 'absolute',
+          left: SAFE.right,
+          top: SAFE.top,
+          transform: 'translateX(-100%)',
+          ...mono(76, 700),
+          color: C.paper,
+          opacity: 0.92,
+        }}
+      >
+        01<span style={{opacity: colonOn ? 1 : 0.15}}>:</span>00
+      </div>
+      <Label x={SAFE.right} y={SAFE.top + 92} align="right" color={C.cyan} opacity={0.6}>
+        min / sec
+      </Label>
+
+      <Label x={SAFE.left} y={SAFE.top} opacity={0.7}>
+        rn-002 · beat 01
+      </Label>
+      <Label x={SAFE.left} y={SAFE.top + 32} opacity={0.45}>
+        specimen · measured
+      </Label>
+
+      <Label x={SAFE.left} y={SAFE.bottom} opacity={0.6}>
+        f {pad(f, 3)} / 997
+      </Label>
+      <Label x={SAFE.right} y={SAFE.bottom} align="right" opacity={0.6}>
+        33.24 s
+      </Label>
+
+      <Grain frame={f} opacity={0.14} />
+    </AbsoluteFill>
+  );
+};
