@@ -127,3 +127,19 @@ sound dropping before the biggest hit and the picture cutting on the hit.
 - Nothing was watched in real time. Frames were inspected as stills at known timecodes and the cuts were
   measured from decoded frames. Easing curves are therefore inferred from frame differences, not seen.
   No claim about easing or about how a transition feels is made here.
+### Method status, recorded so the next pass does not lose time
+
+The same-origin fetch works only when the file is already in the tab's HTTP cache, which is how the first
+video was obtained: it had been opened on its page and seeked through first. On a fresh media URL the fetch
+does not complete: a plain `execute-js` fetch times out at the browser's 30 s command limit, and the same
+fetch in background mode reports `running` indefinitely while the tab stops answering later commands.
+Re-navigating the tab to the page and playing the video at 16x to force it into cache also timed out.
+
+So the remaining references need one of these before the pass continues:
+
+1. A browser route that can save a response to disk directly, rather than carrying bytes out through a
+   JavaScript return value.
+2. Or, per video: open its page, let it play to the end once so the whole file is cached, then navigate to
+   the media URL and fetch it. This is the untested part of the working method and is the first thing to try.
+3. Or, if he is willing, the twelve files downloaded by hand and handed over. The measured analysis is a
+   local ffmpeg step and takes seconds once the bytes exist.
