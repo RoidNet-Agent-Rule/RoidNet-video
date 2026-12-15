@@ -237,3 +237,23 @@ what a rejected cut cost us.
 - **Nothing is cropped.** Not the door, not the type, nothing.
 - **Freeze the frame and look at it before anything goes to him.** If it would not survive his
   five-second read, it does not leave.
+
+## 12. Editorial batch (media-os) — approval gates
+
+The 30-episode batch under `media-os/EPISODES/BATCH-001/` is content, not engine. Nothing above in this
+file changes because of it: the render engine, the type and motion gates, the measured gates and the frame
+rules stay exactly as written.
+
+Before preparing any production for an episode:
+
+1. Read `media-os/EPISODES/BATCH-001/BATCH-OVERVIEW.md`.
+2. Read that episode's `REVIEW-PACK.md` and `SOURCES.md`.
+3. Apply `media-os/EPISODES/BATCH-001/EDITORIAL-QA-CHECKLIST.md` in full.
+
+**Production gate:** no final asset, no final voice, no animation before the owner approves that episode by
+ID (`اعتمد RN-001 للإنتاج`). Selecting or reading an episode is not approval, and approving the batch idea
+is not approval either.
+
+**Publication gate:** a finished video needs a separate approval before publication.
+
+`node scripts/verify-batch.mjs` checks the batch structure; it does not check taste, accuracy or the gates.
