@@ -72,6 +72,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      # pycairo ships no wheel for this Python, so it builds from source and needs
+      # the cairo headers. Without this the pip step fails at meson's cairo lookup.
+      - name: Install the system libraries cairo needs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcairo2-dev pkg-config
+
       - name: Install the render dependencies
         run: |
           python -m pip install --upgrade pip
