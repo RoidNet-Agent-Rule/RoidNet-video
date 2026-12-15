@@ -60,7 +60,6 @@ export const SURFACE_RULES = [
   'One colour per surface. A surface is a field or a panel, never a gradient.',
   'Every graphic is a dimensional panel: a hairline edge, a layered soft shadow in ink, and a rim light where the light catches the edge. No gradients, no glow, no streaks.',
   'Depth comes from the panel, its shadow and its edge. A hard ink offset stays legal for type and for the chip, never as the only depth on a graphic.',
-  'The camera never parks: a slow push, pull or drift on every beat. The capture stays fixed inside its panel while the stage moves.',
   'Motion comes from type, panels and the camera, not from moving colour.',
   'One light direction for the whole piece. Every shadow falls the same way.',
 ] as const;
