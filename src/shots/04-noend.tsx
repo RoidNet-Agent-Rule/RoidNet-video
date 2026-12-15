@@ -29,14 +29,16 @@ export const NoEnd: React.FC = () => {
   }
 
   const bar = cycle(f);
+  // the clauses start earlier and overlap, so the beat is a queue being pushed
+  // rather than three slides with gaps between them
   const lines = [
-    {at: 25, size: 78, text: 'ليش صعب توقف؟'},
-    {at: 77, size: 62, text: 'لما المحتوى ما إله نهاية واضحة،'},
-    {at: 148, size: 62, text: 'ما في لحظة طبيعية تقول لك:'},
+    {at: 18, size: 78, text: 'ليش صعب توقف؟'},
+    {at: 62, size: 62, text: 'لما المحتوى ما إله نهاية واضحة،'},
+    {at: 118, size: 62, text: 'ما في لحظة طبيعية تقول لك:'},
   ];
   // the END card does not leave once and stay gone: it keeps arriving and keeps
   // being shoved out, which is the beat's whole idea
-  const endPhase = f < 160 ? 0 : (f - 160) % 56;
+  const endPhase = f < 160 ? 0 : (f - 160) % 30;
   const endShove = ease(endPhase / 15);
 
   return (
@@ -93,7 +95,7 @@ export const NoEnd: React.FC = () => {
             {/* word by word, not line by line: a clause that fades in as one block leaves
                 seconds of nothing on the beats that carry the argument */}
             {words.map((word, w) => {
-              const at = l.at + w * 9;
+              const at = l.at + w * 5;
               if (f < at) return <span key={w} style={{opacity: 0}}>{word} </span>;
               const on = easeOut((f - at) / 8);
               return (

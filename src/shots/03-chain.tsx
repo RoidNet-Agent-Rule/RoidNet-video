@@ -11,7 +11,9 @@ import {Playhead} from '../kit/Playhead';
 const PATH =
   'M 540 1980 C 540 1760 250 1720 250 1500 C 250 1280 830 1240 830 1020 C 830 800 250 760 250 540 C 250 320 700 300 700 40 L 700 -80';
 
-const BIRTHS = [0, 73, 113, 151];
+// a card every ~35 frames, not every two seconds: the beat is about not being able to
+// keep up, so something is always arriving and something is always being shoved out
+const BIRTHS = [0, 35, 73, 110, 151, 185];
 
 const CARDS = [
   {word: 'إشعار واحد', sub: 'notification', accent: C.violet, size: 72},
@@ -65,11 +67,12 @@ export const Chain: React.FC = () => {
         })}
 
         {/* the cards */}
-        {CARDS.map((card, i) => {
+        {BIRTHS.map((_, i) => {
+          const card = CARDS[i % CARDS.length];
           const age = f - BIRTHS[i];
           if (age < 0) return null;
           const s = stackShift(i);
-          const enter = easeOut(age / 10);
+          const enter = easeOut(age / 9);
           const blur = age < 9 ? (1 - age / 9) * 9 : 0;
           return (
             <div
