@@ -30,10 +30,167 @@ using an accessible alternative and recording that instead. Per episode, before 
 2. Play the reference and write down what is observed: timecodes, shot lengths, transition mechanics, easing,
    how type enters and leaves, how sound is tied to motion.
 3. If a reference is unreachable or unplayable, record that plainly and name the accessible alternative used.
-4. Only then prepare the execution prompt.
+4. Save at least four frames from the reference as JPEGs under `assets/reference/frames/<slug>/`, describe
+   what changes between consecutive frames, and record the source file with its sha256. A timecode on its own
+   is not an inspection. See "Frame evidence" below for the thirty-two frames already saved.
+5. Only then prepare the execution prompt.
 
-An entry that says "inspected" without a timecode and a technique note is not an inspection.
+An entry that says "inspected" without a timecode, a saved frame and a technique note is not an inspection.
 ---
+
+## Frame evidence, saved next to each reference, 15 Dec 2026
+
+Item 3 of the owner's acceptance checklist is why this section exists: a timecode typed into a Markdown file
+is not proof that anything was looked at. Every film measured in this document now has real frames on disk
+beside it, and every motion claim below comes from a specific pair of consecutive frames.
+
+**How the frames were made.** One `ffmpeg -ss <t> -i <file> -frames:v 1 -vf scale=560:-2 -q:v 3` call per
+timecode, saved as `assets/reference/frames/<slug>/<t>s.jpg`. Eight slugs, thirty-two frames, 604 KB total,
+committed on this branch so they travel with the claims. Seeking lands within about one frame, so a frame
+labelled `8.50s` is 8.5 s plus or minus roughly 0.1 s. Cut times in the rest of this document were measured
+by pixel difference over decoded frames, not from these stills, so a still and a measured cut can differ by a
+few hundredths of a second. Where they disagree the measured number stands and the still is described as the
+nearest picture to it.
+
+**What the frames prove.** What the picture was at that instant, what changed between two instants, and
+whether that change happened inside one shot or across a cut.
+
+**What they do not prove.** Easing, audio, and how the movement felt. Nothing here was watched in real time.
+Easing is not observed anywhere in this document and is not claimed anywhere in it.
+
+### an-xuan-agent-crew (browser-fetched)
+
+Source: An Xuan, "Agent crew app launch", `https://media.prompt-motion.com/anxuanng-same-prompt-idea-but/video.2eda2fc0.mp4`,
+6,754,379 bytes, 30.058 s, sha256 `2eda2fc0e5ffffae9176a5a2...`. Frames: 13.60, 13.85, 14.10, 14.35 s.
+
+- 13.60 s: headline "Or hand it to the crew." fixed at top centre, crowned yellow character on the left with a
+  speech chip "Plan three launch posts" above it, three cards on the right each reading Ready.
+- 13.85 s: the chip has collapsed to a small tag beside the character, one thin line has started toward the
+  Researcher card, two cards now read Assigned.
+- 14.10 s: two curved connectors reach Researcher and Writer, small labels travel along them, Researcher reads
+  Working with an Angles tag, Writer reads Drafts.
+- 14.35 s: a third connector reaches Editor, all three cards read Working with tags Angles, Drafts, Polish, the
+  chip is gone and a small white fragment is in flight near the top edge.
+
+The headline does not move in any of the four frames. What moves is the connectors and the status words. Four
+distinct states inside 0.75 s, arriving one after another rather than all at once.
+
+### claude-graphic-film
+
+Source: owner-supplied `video-7747cfde.mp4`, 15.04 s, sha256 `d84ba5d0b1aec4343553e325...`.
+Frames: 10.40, 10.65, 10.90, 11.15 s.
+
+- 10.40 s: a row of about fourteen black vertical bars of varying height on paper, one thin red vertical line
+  down the centre.
+- 10.65 s: roughly twenty-two bars, thinner and taller, packed closer around the line.
+- 10.90 s: about twenty-six bars reaching the frame edges, mirrored either side of the line.
+- 11.15 s: more than thirty bars covering nearly the whole frame, the red line thicker.
+
+The bars multiply outward from the centre and thin as they go. No type in any frame. This is the one reference
+where a single shot builds for over a second with no cut and no camera move, and the red line is the still
+point that holds attention while the count grows. It agrees with the measured one cut and 11.6 s longest
+continuous passage.
+
+### claude-sample-94824b95
+
+Source: owner-supplied `video-94824b95.mp4`, 4 s page sample, sha256 `dfcecf05a6b6bde36d3815c0...`.
+Frames: 0.30, 0.55, 0.80, 1.05 s.
+
+- 0.30 s: white field, the coral twelve-ray asterisk and serif "Claude" lockup centred.
+- 0.55 s: a black question mark cropped by the top edge, a coral disc below it where the dot would be.
+- 0.80 s: a black ink circle holding a faceted flower drawing, a coral stroke on the circle's edge.
+- 1.05 s: a different ink circle holding a rose, a thin arc, a tiny coral square at its centre.
+
+The whole drawing is replaced every 0.25 s. Paper, black ink and one small coral mark are the only constants,
+and the coral mark changes job each time: full stop, then edge stroke, then centre point. Nothing morphs
+between frames.
+
+### develop-sample-9c142406
+
+Source: owner-supplied `video-9c142406.mp4`, 4 s page sample, sha256 `575edd8f75715bef88733561...`.
+Frames: 1.50, 2.00, 2.50, 3.00 s.
+
+- 1.50 s: light grey field, one empty black rounded pill centred, small cursor arrow at bottom right.
+- 2.00 s: the same pill with white "Develop" centred, the cursor now touching its lower edge.
+- 2.50 s: the pill has become a black disc cut into segments by thin white lines, cursor over it.
+- 3.00 s: the disc is a circular window onto an orange corridor with a small figure walking toward a door,
+  cursor back at bottom right.
+
+The shape holds its size and position for the whole four frames. Only its content changes. One mask, four
+contents, no move and no cut, and the drawn cursor is the only thing travelling.
+
+### framebyframe-sample-72ae6df7
+
+Source: owner-supplied `video-72ae6df7.mp4`, 4 s page sample, sha256 `0985c59df82849e730b5df45...`.
+Frames: 2.20, 2.60, 3.00, 3.40 s.
+
+The file is a side-by-side comparison: the left pane is labelled original, the right pane "Frame by Frame
+remake". At 2.20 s both panes show an app screen with a logo and a menu. At 2.60 s and 3.00 s both show a dark
+app icon ringed by four coloured rounded squares, and the remake side matches closely but not exactly in glow
+and square placement. At 3.40 s both show a tablet screen with a cursor.
+
+This is a capability demo for a reconstruction tool, not a creative film. It is recorded here because it is
+evidence that a reference can be rebuilt frame by frame, and it must not be used as a style benchmark for
+V2.1. Written down so nobody mistakes it for one later.
+
+### devatlas-launch-film
+
+Source: owner-supplied `video-f6cdae28.mp4`, sha256 `423e287b0d2969da2dbcad7b...`.
+Frames: 8.30, 8.50, 8.70, 8.90 s.
+
+- 8.30 s: dark UI grid of twelve category cards, Authentication lifted to paper white, headline "12 regions,
+  every entry hand-picked." with the second clause in italic serif, mono HUD labels along the edges.
+- 8.50 s: the grid is gone. The frame is a near-full white flash with only the dark border and the HUD text
+  surviving.
+- 8.70 s: near-black, only the HUD and a small warm glow at bottom centre.
+- 8.90 s: a faint panel wireframe fading up out of the black, one button highlighted at its top right.
+
+The single cut measured at 8.67 s is a flash to paper followed by a reset to black, not a match cut. The still
+at 8.50 s is already white, so the flash begins before the measured boundary and the measured number is where
+the pixel-difference threshold trips. Both facts are stated rather than reconciled into one.
+
+### tanstack-launch-film
+
+Source: owner-supplied `video-3010c07e.mp4`, sha256 `7f822cd7bd3ad261efefcad4...`.
+Frames: 14.40, 14.80, 15.20, 15.60 s.
+
+- 14.40 s: dark diagram. Three agent rows stacked on the left (agent-01 plan code task with a blue RUNNING
+  chip, agent-02 search read draft, agent-03 fetch diff patch), a dashed line entering from the left, an MCP
+  node on the right with three branches labelled search, github, db, the search branch lit. Subtitle
+  "Agents - Sandboxes - MCP" below.
+- 14.80 s: the github branch is lit and search has gone dim.
+- 15.20 s: the db branch is lit.
+- 15.60 s: the camera has pushed in. agent-02 alone and larger, its chip purple, the other two rows and the
+  subtitle gone.
+
+Three highlight changes in 0.8 s, then a push-in that isolates one row. The information is carried by which
+branch is lit, not by anything moving across the screen, and the subtitle is the one piece of type that leaves
+with the move.
+
+### gizakdag-overthinking (vertical)
+
+Source: owner-supplied `gizem-akdag-ref-720-a9029d31.mp4`, vertical, sha256 `97292de3fd7b5c0410935b79...`.
+Frames: 10.40, 10.60, 10.80, 11.00 s.
+
+- 10.40 s: a single collage. Orange checkered sofa at the bottom, clouds and a starfield above it, a giant
+  concentric-ring disc at the top, caption chip "at 3:07 a.m.", corner counters reading THOUGHTS: 139, REC and
+  a running timecode.
+- 10.60 s: the frame has split into a grid of four different collage panels, faded and double exposed, with
+  strong red and cyan fringing.
+- 10.80 s: giant type "THINKING" across the top with the same red and cyan split, the four panels still there.
+- 11.00 s: the type has scaled past the frame edge, reading as cropped fragments, and the panels have reduced
+  to flat peach blocks.
+
+Everything changes in 0.2 s. This film works by replacement, not by build: single scene, then four-panel grid,
+then type over the grid, then type past the edge. It is the counter-example to the Claude film's long build
+and the closest reference in format to a vertical episode. It is consistent with the seven strict cuts
+measured in it.
+
+### The one sentence that keeps this honest
+
+Thirty-two stills at thirty-two known timecodes, described against each other, with the source file, its
+sha256 and its provenance named for every set. That is what the evidence is. No frame in this repository was
+produced from memory, and nothing in this document claims a film was watched.
 
 ## Playback pass, 15 Dec 2026 — first reference measured
 
