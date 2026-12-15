@@ -21,16 +21,22 @@ const Line: React.FC<{at: number; size: number; top: number; text: string; ink?:
         width: SAFE.right - SAFE.left,
         ...alex(size),
         color: ink ? C.ink : C.paper,
+        // flex + gap, so each word keeps its own space instead of being welded to the
+        // next one by the inline-block layout
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'flex-start',
+        gap: '0.24em',
       }}
     >
       {/* word by word: this is the beat that was frozen for nine seconds */}
       {words.map((word, i) => {
         const wAt = at + i * 8;
-        if (f < wAt) return <span key={i} style={{opacity: 0}}>{word} </span>;
+        if (f < wAt) return <span key={i} style={{opacity: 0}}>{word}</span>;
         const on = easeOut((f - wAt) / 8);
         return (
           <span key={i} style={{opacity: on, display: 'inline-block', transform: `translateY(${16 * (1 - on)}px)`}}>
-            {word}{' '}
+            {word}
           </span>
         );
       })}
@@ -47,6 +53,9 @@ export const Instruction: React.FC = () => {
 
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
+      {/* ground and playhead sit behind the type: nothing crosses a letter */}
+      <RuledGround frame={f} opacity={0.4} spacing={84} speed={2} />
+      <Playhead frame={f} color={C.ink} opacity={0.28} />
       {/* the grid is drawn, not present */}
       <svg width="100%" height="100%" style={{position: 'absolute', inset: 0}}>
         {Array.from({length: 13}).map((_, i) => (
@@ -129,8 +138,6 @@ export const Instruction: React.FC = () => {
         <span style={{fontSize: 16, opacity: 0.7, marginLeft: 8}}>min</span>
       </div>
 
-      <RuledGround frame={f} opacity={0.4} spacing={84} speed={2} />
-      <Playhead frame={f} color={C.ink} opacity={0.28} />
       <Grain frame={f} opacity={0.1} />
     </AbsoluteFill>
   );

@@ -22,6 +22,9 @@ export const NoEnd: React.FC = () => {
   if (f >= 201 && f < 217) {
     return (
       <AbsoluteFill style={{backgroundColor: C.paper, alignItems: 'center', justifyContent: 'center'}}>
+      {/* ground and playhead sit behind the type: nothing crosses a letter */}
+      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
+      <Playhead frame={f} opacity={0.5} />
         <div dir="rtl" style={{...alex(300), color: C.ink}}>
           خلصت
         </div>
@@ -91,20 +94,26 @@ export const NoEnd: React.FC = () => {
               ...alex(l.size),
               color: C.paper,
               opacity: dim,
+              // flex + gap: an inline-block span swallows the space that used to sit
+              // between the words, and Arabic then reads as one joined run
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '0.24em',
             }}
           >
             {/* word by word, not line by line: a clause that fades in as one block leaves
                 seconds of nothing on the beats that carry the argument */}
             {words.map((word, w) => {
               const at = l.at + w * 5;
-              if (f < at) return <span key={w} style={{opacity: 0}}>{word} </span>;
+              if (f < at) return <span key={w} style={{opacity: 0}}>{word}</span>;
               const on = easeOut((f - at) / 8);
               return (
                 <span
                   key={w}
                   style={{opacity: on, display: 'inline-block', transform: `translateY(${20 * (1 - on)}px)`}}
                 >
-                  {word}{' '}
+                  {word}
                 </span>
               );
             })}
@@ -118,8 +127,6 @@ export const NoEnd: React.FC = () => {
         <span style={{fontSize: 18, opacity: 0.6, marginLeft: 8}}>min</span>
       </div>
 
-      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
-      <Playhead frame={f} opacity={0.5} />
       <Grain frame={f} opacity={0.15} />
     </AbsoluteFill>
   );

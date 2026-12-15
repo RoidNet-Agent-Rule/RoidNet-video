@@ -36,6 +36,9 @@ export const Chain: React.FC = () => {
 
   return (
     <AbsoluteFill style={{backgroundColor: C.ink, overflow: 'hidden'}}>
+      {/* ground and playhead sit behind the type: nothing crosses a letter */}
+      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
+      <Playhead frame={f} opacity={0.5} />
       <div
         style={{
           position: 'absolute',
@@ -120,8 +123,6 @@ export const Chain: React.FC = () => {
         path · no end
       </Label>
 
-      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
-      <Playhead frame={f} opacity={0.5} />
       <Grain frame={f} opacity={0.15} />
     </AbsoluteFill>
   );

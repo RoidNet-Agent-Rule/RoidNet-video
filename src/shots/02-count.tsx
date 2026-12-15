@@ -15,6 +15,9 @@ export const Count: React.FC = () => {
     const s = 1.04 - 0.04 * easeOut(f / 5);
     return (
       <AbsoluteFill style={{backgroundColor: C.paper, alignItems: 'center', justifyContent: 'center'}}>
+      {/* ground and playhead sit behind the type: nothing crosses a letter */}
+      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
+      <Playhead frame={f} opacity={0.45} />
         <div dir="rtl" style={{...alex(300), color: C.ink, transform: `scale(${s})`}}>
           قديش؟
         </div>
@@ -97,8 +100,6 @@ export const Count: React.FC = () => {
         count / today
       </Label>
 
-      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
-      <Playhead frame={f} opacity={0.45} />
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>
   );

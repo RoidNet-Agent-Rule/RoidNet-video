@@ -25,6 +25,9 @@ export const Hook: React.FC = () => {
 
   return (
     <AbsoluteFill style={{backgroundColor: C.ink}}>
+      {/* ground and playhead sit behind the type: nothing crosses a letter */}
+      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
+      <Playhead frame={f} opacity={0.5} />
       {/* the ruler the phrase is measured against */}
       <Ticks x={SAFE.left - 34} y={boxY - 40} length={520} count={16} vertical opacity={0.5 * (1 - release * 0.6)} />
       <Ticks x={boxX} y={boxY - 74} length={boxW} count={18} opacity={0.45 * (1 - release * 0.6)} />
@@ -91,8 +94,6 @@ export const Hook: React.FC = () => {
         min / sec
       </Label>
 
-      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
-      <Playhead frame={f} opacity={0.5} />
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>
   );
