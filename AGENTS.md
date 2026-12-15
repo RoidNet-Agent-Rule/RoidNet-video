@@ -2,6 +2,8 @@ V2.1 precedence: follow media-os/CREATIVE/V21-POLICY.md over any conflicting his
 
 > V2 precedence: creative direction follows media-os/SKILLS/creative-director/SKILL.md and media-os/CREATIVE/PRODUCTION-STANDARD.md (paths relative to repository root). Fixed visual styles and mandatory universal loops are superseded. Preserve factual, privacy and approval rules.
 
+Engine note (2026-12-15): the episode review packs name Remotion inside this repository as the preferred engine. The old engine and its production logic were deleted on the owner's instruction, so that reference is superseded: treat the Remotion dependency in package.json as the scaffold and assume the replacement engine is being built. Do not follow the old engine paths.
+
 # Agent Instructions — RoidNet Video
 
 This repository has two connected parts:

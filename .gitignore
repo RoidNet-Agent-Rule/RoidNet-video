@@ -10,3 +10,6 @@ out/
 
 # the audio masters are not renders: keep them
 !assets/audio/*.wav
+
+# the owner-approved reference ad belongs in the repo
+!assets/reference/*.mp4
