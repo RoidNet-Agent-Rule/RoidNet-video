@@ -37,7 +37,7 @@ export const Chain: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: C.ink, overflow: 'hidden'}}>
       {/* ground and playhead sit behind the type: nothing crosses a letter */}
-      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
+      <Ground frame={f} opacity={0.44} spacing={38} radius={5} speed={3} />
       <Playhead frame={f} opacity={0.5} />
       <div
         style={{

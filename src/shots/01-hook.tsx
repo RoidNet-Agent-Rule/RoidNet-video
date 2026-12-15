@@ -26,7 +26,7 @@ export const Hook: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: C.ink}}>
       {/* ground and playhead sit behind the type: nothing crosses a letter */}
-      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
+      <Ground frame={f} opacity={0.44} spacing={38} radius={5} speed={3} />
       <Playhead frame={f} opacity={0.5} />
       {/* the ruler the phrase is measured against */}
       <Ticks x={SAFE.left - 34} y={boxY - 40} length={520} count={16} vertical opacity={0.5 * (1 - release * 0.6)} />

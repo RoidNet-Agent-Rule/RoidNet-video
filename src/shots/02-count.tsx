@@ -1,8 +1,8 @@
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C, SAFE, W, alex, ease, easeOut, mono, pad} from '../kit/palette';
 import {Label, Ticks} from '../kit/Instrument';
-import {Grain} from '../kit/Grain';
 import {Ground} from '../kit/Ground';
+import {Ink} from '../kit/Ink';
 import {Playhead} from '../kit/Playhead';
 
 // BEAT 2  count  2.12 - 4.17  قديش مرة قلتها اليوم؟
@@ -26,7 +26,7 @@ export const Count: React.FC = () => {
   }
 
   if (f < 10) {
-    return <AbsoluteFill style={{backgroundColor: C.ink}} />;
+    return <Ink frame={f} />;
   }
 
   // the number keeps climbing until the beat ends: it used to stop at frame 42 and
@@ -36,7 +36,7 @@ export const Count: React.FC = () => {
   const shove = ease((f - 45) / 12);
 
   return (
-    <AbsoluteFill style={{backgroundColor: C.ink}}>
+    <Ink frame={f}>
       <div
         dir="rtl"
         style={{
@@ -100,7 +100,6 @@ export const Count: React.FC = () => {
         count / today
       </Label>
 
-      <Grain frame={f} opacity={0.14} />
-    </AbsoluteFill>
+    </Ink>
   );
 };

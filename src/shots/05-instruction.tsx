@@ -54,7 +54,7 @@ export const Instruction: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: C.paper}}>
       {/* ground and playhead sit behind the type: nothing crosses a letter */}
-      <RuledGround frame={f} opacity={0.4} spacing={84} speed={2} />
+      <RuledGround frame={f} opacity={0.5} spacing={84} speed={3} />
       <Playhead frame={f} color={C.ink} opacity={0.28} />
       {/* the grid is drawn, not present */}
       <svg width="100%" height="100%" style={{position: 'absolute', inset: 0}}>

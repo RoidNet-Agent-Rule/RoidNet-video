@@ -1,9 +1,9 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
 import {Bracket, Label, Ticks} from '../kit/Instrument';
-import {Grain} from '../kit/Grain';
 import {Ground} from '../kit/Ground';
 import {Playhead} from '../kit/Playhead';
+import {Ink} from '../kit/Ink';
 
 // BEAT 4  no end  11.13 - 19.15
 // The machinery is exposed. A progress bar fills and resets and never completes, an
@@ -46,7 +46,7 @@ export const NoEnd: React.FC = () => {
   const endShove = ease(endPhase / 15);
 
   return (
-    <AbsoluteFill style={{backgroundColor: f >= 217 ? '#070B16' : C.ink}}>
+    <Ink frame={f} bg={f >= 217 ? '#070B16' : C.ink} playheadOpacity={0.5}>
       {/* a bar that never finishes */}
       <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 40, width: SAFE.right - SAFE.left, height: 10, backgroundColor: 'rgba(239,236,230,0.12)'}} />
       <div
@@ -127,7 +127,6 @@ export const NoEnd: React.FC = () => {
         <span style={{fontSize: 18, opacity: 0.6, marginLeft: 8}}>min</span>
       </div>
 
-      <Grain frame={f} opacity={0.15} />
-    </AbsoluteFill>
+    </Ink>
   );
 };

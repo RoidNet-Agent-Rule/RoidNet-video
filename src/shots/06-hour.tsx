@@ -1,9 +1,8 @@
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {C, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
-import {Label, Ticks} from '../kit/Instrument';
-import {Grain} from '../kit/Grain';
+import {C, SAFE, W, alex, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
+import {Ticks} from '../kit/Instrument';
 import {Ground} from '../kit/Ground';
-import {Playhead} from '../kit/Playhead';
+import {Ink} from '../kit/Ink';
 
 // BEAT 6  hour  28.39 - 33.24
 // The hour lands, colour is used exactly once, and the film stops on a lockup.
@@ -29,6 +28,7 @@ export const Hour: React.FC = () => {
       .join(' ');
     return (
       <AbsoluteFill style={{backgroundColor: C.coral}}>
+        <Ground frame={f} color={C.paper} opacity={0.5} spacing={38} radius={5} speed={3} />
         <svg width="100%" height="100%" style={{position: 'absolute', inset: 0}} viewBox="0 0 1080 1920">
           <polyline points={wave} fill="none" stroke={C.paper} strokeWidth={3} opacity={0.95} transform="translate(90,0)" />
         </svg>
@@ -41,7 +41,7 @@ export const Hour: React.FC = () => {
   }
 
   return (
-    <AbsoluteFill style={{backgroundColor: C.ink, overflow: 'hidden'}}>
+    <Ink frame={f}>
       {/* the number that turns into an hour */}
       <div style={{position: 'absolute', left: 0, top: 380, width: W, textAlign: 'center', ...mono(260, 700), color: C.paper, opacity: 1 - out}}>
         {pad(minutes, 2)}
@@ -90,9 +90,6 @@ export const Hour: React.FC = () => {
         </div>
       </div>
 
-      {f < 133 ? <Ground frame={f} opacity={0.3} spacing={38} radius={4} speed={2} /> : null}
-      {f < 133 ? <Playhead frame={f} opacity={0.4} /> : null}
-      <Grain frame={f} opacity={0.14} />
-    </AbsoluteFill>
+    </Ink>
   );
 };

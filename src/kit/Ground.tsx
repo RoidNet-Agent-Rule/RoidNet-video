@@ -61,7 +61,7 @@ export const RuledGround: React.FC<{
           <line key={`v${c}`} x1={c * spacing - dx} y1={0} x2={c * spacing - dx} y2={H} stroke={C.ink} strokeWidth={1} opacity={0.5} />
         ))}
         {Array.from({length: rows}).map((_, r) => (
-          <line key={`h${r}`} x1={0} y1={r * spacing - dy} x2={W} y2={r * spacing - dy} stroke={C.ink} strokeWidth={1} opacity={0.5} />
+          <line key={`h${r}`} x1={0} y1={r * spacing - dy} x2={W} y2={r * spacing - dy} stroke={C.ink} strokeWidth={2} opacity={0.55} />
         ))}
       </svg>
     </AbsoluteFill>
