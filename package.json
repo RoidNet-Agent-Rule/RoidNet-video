@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "verify:brand": "node scripts/verify-brand.mjs",
+    "check:episode": "node scripts/require-episode.mjs",
     "render:variants": "node scripts/no-engine.mjs",
     "render:variant": "node scripts/no-engine.mjs",
     "render:reel": "node scripts/no-engine.mjs",

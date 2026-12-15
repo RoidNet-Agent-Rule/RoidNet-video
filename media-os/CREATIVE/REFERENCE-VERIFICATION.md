@@ -520,7 +520,7 @@ moment on its own. The end card is the only place type is the subject, and there
 
 ---
 
-## The house style question: cut count and longest continuous passage
+## Cut count and longest continuous passage across the reference set
 
 | File | Length | fps | Hard cuts (> 0.20) | Longest continuous passage |
 |---|---|---|---|---|
@@ -533,10 +533,14 @@ moment on its own. The end card is the only place type is the subject, and there
 | video-72ae6df7 (4 s sample) | 4.00 s | 30 | 1 | 3.4 s |
 | Gizem Akdag, OVERTHINKING (vertical, re-encoded) | 15.08 s | 30 | 7 (strict), 17 at 0.20 | 6.6 s strict, 3.0 s at 0.20 |
 
-The answer to whether the Claude film is the house style or one film's choice: it is the house style, and it is
-stronger than the Claude film suggested. Across the four films of fifteen seconds or more, the count of hard
-cuts is 8, 1, 1 and 0, and the longest continuous passage is never shorter than 11.5 s. Two of the four films
-are effectively one take. The fast cutting appears only in the four-second page samples, which are not films.
+What the set shows: across the four films of fifteen seconds or more, the count of hard cuts is 8, 1, 1 and 0,
+and the longest continuous passage is never shorter than 11.5 s. Two of the four are effectively one take. Fast
+cutting appears only in the four-second page samples, which are not films.
+
+This is evidence of what these references do, not a house cut rate. Nothing here sets a rate for RoidNet, and no
+episode is required to hold a take or match any of these numbers. The per-episode direction in
+`media-os/CREATIVE/OWNER-DECISIONS-V21.md` decides that, and the vertical film measured further down cuts seven
+times in fifteen seconds, which is the opposite answer from the same set.
 
 So "fast" in these references does not mean fast cutting. It means fast motion inside a long take: a camera
 travelling through a drawn world, a rail carrying elements past a fixed viewpoint, graphic primitives changing
@@ -631,13 +635,13 @@ This is the one film in the set where type is the subject for most of its runnin
 shots move the type itself, which no other file does. The HUD chrome stays pinned throughout, as in the DevAtlas
 film, and it is the only fixed element.
 
-### What this adds to the house style answer
+### What this adds to the cut-rate question
 
 The vertical film is the fastest-cutting film measured, and the only one where type carries the motion. That is
 a real difference between the landscape references and the vertical one, and it matters because the vertical one
-is the closest to what we are building. It is also the only film whose longest continuous passage is in doubt,
-because of the re-encode. Both facts belong in the prompts: portrait references cut faster than landscape ones,
-and in portrait the type itself is allowed to be the moving thing.
+is the closest to what we are building in format. It is also the only film whose longest continuous passage is in
+doubt, because of the re-encode. Both facts belong in a per-episode prompt as options, not as rules: portrait
+references in this set cut faster than landscape ones, and in portrait the type itself can be the moving thing.
 
 ### What was not observed
 
