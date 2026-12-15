@@ -162,4 +162,130 @@ and never let both the picture and the type carry the motion in the same beat.
 
 Measured against this film: the label shot at 14.0 s falls inside the 15.9 s continuous passage, so the
 label holds through a long move. The subject shot at 24.0 s is one of the accelerating cuts in the close.
+---
 
+## Owner-supplied reference files, 15 Dec 2026
+
+Four files were downloaded by the owner and handed over, so these were measured locally with ffprobe and
+ffmpeg. No browser was involved and nothing here depends on the fetch route recorded above.
+
+Which is which, stated plainly: one is a film (15.04 s). The other three are four-second page samples, not a
+page's featured film, and none of them is allowed to stand in for one.
+
+---
+
+### video-7747cfde.mp4 — film, 15.04 s
+
+1920x1080 · 60 fps · 900 frames · AAC 48 kHz stereo · 2,942,791 bytes
+
+Hard cuts:
+
+| Threshold | Cut timecodes (s) |
+|---|---|
+| > 0.50 | 11.55 |
+| > 0.30 | 11.55 |
+| > 0.20 | 11.55 |
+| > 0.10 | 3.52, 4.53, 5.03, 5.57, 10.30, 10.55, 10.80, 11.05, 11.53, 11.55, 11.57, 12.07, 13.57, 13.58, 13.63 |
+
+Shot structure: one continuous 11.55 s opening passage, then a single cut, then 3.49 s. This film is not cut
+together at all in its first three quarters. The activity at 10.30 - 11.05 and 13.57 - 13.63 is fast in-frame
+change, not cuts: it clears the 0.10 threshold but stays well below 0.20, which is where a hard cut measures.
+
+Sound, RMS at 0.25 s: a steady pulse. Levels alternate roughly -10 / -11 dBFS on the beat with -20 to -22
+dBFS between, for the first two seconds, then settle to an alternation between -10 and -13 for the body of the
+track. Rises over 8 dB (accents): 0.5, 1.0, 1.5, 2.0, 10.5, 11.0, 11.5, 12.0. That is a half-second pulse,
+120 quarter-note beats per minute.
+
+Cut against sound: the one cut at 11.55 s lands 0.05 s after the accent at 11.50 s. On the beat, inside a
+frame and a half. The track also dips to -20, -21 and -21 dBFS at 10.25, 10.75 and 11.25 before that accent,
+and to -28 dBFS at 11.75 after it.
+
+Picture, observed at five timecodes:
+
+- 1.5 s: full-bleed orange field cut by horizontal orange and paper bands. No type. Pure graphic primitive.
+- 4.0 s: the same orange, with the word BEAT set enormous in white, filling the frame edge to edge.
+- 5.3 s: orange field with four circles in a row, white, blue, black, white. No type.
+- 8.0 s: paper field with concentric orange and blue rings, a target or ripple. No type.
+- 11.8 s, just after the cut: paper field with a single vertical orange bar down the centre. No type.
+
+Type behaviour: type appears once in fifteen seconds, at 4.0 s, and it is the subject of its shot, not a label
+on one. Everything else in the film is carried by flat colour fields and geometric primitives. A single word,
+given a whole shot, is the entire typographic budget of the film.
+
+The owner believes this is the Claude editorial ad he keeps pointing at. The file itself does not confirm that
+attribution; what is measured above is what the file contains.
+
+---
+
+### video-94824b95.mp4 — 4 s page sample, not a featured film
+
+406x720 · 30 fps · 120 frames · no audio track · 337,534 bytes
+
+Hard cuts: 1.17 (> 0.50, > 0.30); 0.77, 1.17, 3.20 (> 0.20); 0.50, 0.77, 0.87, 1.07, 1.17, 2.10, 2.50, 2.80,
+3.17, 3.20, 3.27, 3.30, 3.33, 3.47, 3.50, 3.67 (> 0.10).
+
+Shot lengths on the > 0.20 set: 0.00 - 0.77 (0.8 s), 0.77 - 1.17 (0.4 s), 1.17 - 3.20 (2.0 s), 3.20 - 4.00
+(0.8 s).
+
+Picture: at 0.4 s a wordmark lockup sits small and centred on white with a motion trail behind the lettering.
+At 2.9 s an engraved hand holds a pen over a circle of ink and ornate calligraphic script fills the lower half.
+
+Type behaviour: type is the subject in both shots. In the first the wordmark is the only thing on screen and
+the trail is its motion. In the second the calligraphy is the picture and the hand is what moves it. No label
+type anywhere in four seconds.
+
+---
+
+### video-9c142406.mp4 — 4 s page sample, not a featured film
+
+720x720 · 30 fps · 120 frames · no audio track · 64,397 bytes
+
+Hard cuts: none above 0.20. Only 3.07, 3.10 and 3.63 rise above 0.10. One continuous shot with a late change
+inside it.
+
+Picture: at 0.4 s the word "develop." is set huge in black on warm off-white with a small line beneath it,
+"from screen to wall." At 2.9 s a circular vignette holds a dark interior with an orange doorway and a
+silhouetted figure standing in it, the rest of the frame still off-white.
+
+Type behaviour: type is the subject at the open, and it is gone by 2.9 s. The change from a type-led shot to an
+image-led shot happens with no cut at all, so the type is replaced inside one continuous move rather than being
+cut away.
+
+---
+
+### video-72ae6df7.mp4 — 4 s page sample, not a featured film
+
+720x406 · 30 fps · 120 frames · no audio track · 86,721 bytes
+
+Hard cuts: 3.37 (> 0.20); 2.40 (> 0.10).
+
+Picture: a permanent split screen. Fixed small labels at the top of each panel read "original" and "Frame by
+Frame remake". At 0.4 s each panel holds a product UI with its own wordmark and a pill of text. At 2.9 s each
+panel holds an app icon with four coloured chips arranged around it, and the chips differ between the panels.
+
+Type behaviour: this is the label case, and it is the cleanest example of it in the four files. The type at the
+top never moves and never draws attention; all motion is inside the panels, in the icon and the chips. The
+labels exist to tell you which panel is which.
+
+---
+
+### Type behaviour across the four files
+
+| File | Where type appears | Label or subject | Enters relative to the shot | Holds or moves |
+|---|---|---|---|---|
+| video-7747cfde | once, at 4.0 s | subject | at the start of its own shot | holds, filling the frame |
+| video-94824b95 | both observed shots | subject | present at the shot's open | moves: the wordmark trails, the pen moves |
+| video-9c142406 | the first half | subject, then gone | present at the open | holds, then is replaced without a cut |
+| video-72ae6df7 | throughout | label | present from frame one | holds; motion is inside the panels |
+
+What this adds to the principle recorded above: in every file the motion in a shot belongs to one element.
+Where type is the subject it either fills the frame and holds, or it moves as the single moving thing. Where
+type is a label it is pinned and does not move at all. No file has type and picture both carrying the motion in
+the same beat.
+
+### What was not observed in these four
+
+Nothing here was watched in real time. Frames were extracted at the stated timecodes and inspected as stills,
+and cut points and audio levels were measured from the decoded files. Easing, and how a transition feels, are
+not observed and are not claimed. The three four-second files are page samples; no featured film from their
+pages has been measured.
