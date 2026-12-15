@@ -99,13 +99,6 @@ export const NoEnd: React.FC = () => {
         <span style={{fontSize: 18, opacity: 0.6, marginLeft: 8}}>min</span>
       </div>
 
-      <Label x={SAFE.left} y={SAFE.bottom} opacity={0.6}>
-        f {pad(f, 3)} / 997
-      </Label>
-      <Label x={SAFE.right} y={SAFE.bottom} align="right" opacity={0.6}>
-        rn-002 · beat 04
-      </Label>
-
       <Grain frame={f} opacity={0.15} />
     </AbsoluteFill>
   );

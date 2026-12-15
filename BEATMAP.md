@@ -49,8 +49,14 @@ this time arrives and stops. That stop is the argument. No camera move at all.
 
 **6 hour.** The counter runs to 60 as «ساعة كاملة» lands, and colour is used exactly once:
 four frames of coral with a waveform and the measurement on it. Then the film stops on a
-lockup — mark, wordmark, «قرار التوقف بإيدك». The loop back to frame one is a hard cut,
-because the last spoken words already complete the first line.
+lockup: the wordmark from `public/logo/roidnet-wordmark-white.svg`, rendered as an image at
+its true 450:82 proportions and never retyped, with «قرار التوقف بإيدك» under it. The loop
+back to frame one is a hard cut, because the last spoken words already complete the first
+line.
+
+The hook phrase carries no quotation marks of its own. Arabic guillemets are bidi-mirrored,
+so « typed at the start of an RTL run is drawn as », and splitting the phrase across two
+lines orphaned one mark per line. The bracket system around the phrase is the quotation.
 
 ## Rules the build holds itself to
 

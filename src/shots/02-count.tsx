@@ -89,14 +89,8 @@ export const Count: React.FC = () => {
         [ دقيقة وبطلع ]
       </div>
 
-      <Label x={SAFE.left} y={SAFE.top} opacity={0.7}>
-        rn-002 · beat 02
-      </Label>
       <Label x={SAFE.right} y={SAFE.top} align="right" opacity={0.6}>
         count / today
-      </Label>
-      <Label x={SAFE.left} y={SAFE.bottom} opacity={0.6}>
-        f {pad(f, 3)} / 997
       </Label>
 
       <Grain frame={f} opacity={0.14} />

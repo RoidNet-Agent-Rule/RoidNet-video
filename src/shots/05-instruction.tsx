@@ -110,14 +110,8 @@ export const Instruction: React.FC = () => {
         }}
       />
 
-      <Label x={SAFE.left} y={SAFE.top - 40} color={C.ink} opacity={0.55}>
-        rn-002 · beat 05
-      </Label>
       <Label x={SAFE.right} y={SAFE.top - 40} align="right" color={C.ink} opacity={0.55}>
         one thing · one time
-      </Label>
-      <Label x={SAFE.left} y={SAFE.bottom} color={C.ink} opacity={0.5}>
-        f {pad(f, 3)} / 997
       </Label>
 
       <Grain frame={f} opacity={0.1} />

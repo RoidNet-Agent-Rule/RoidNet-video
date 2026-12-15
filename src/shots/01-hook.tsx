@@ -55,9 +55,11 @@ export const Hook: React.FC = () => {
           transform: `scale(${1.06 - 0.06 * land})`,
         }}
       >
-        <div dir="rtl" style={{...alex(168), color: C.paper, textAlign: 'center'}}>
-          <div>«دقيقة</div>
-          <div>وبطلع»</div>
+        <div
+          dir="rtl"
+          style={{...alex(168), color: C.paper, textAlign: 'center', width: SAFE.right - SAFE.left, lineHeight: 1.14}}
+        >
+          دقيقة وبطلع
         </div>
       </div>
 
@@ -77,20 +79,6 @@ export const Hook: React.FC = () => {
       </div>
       <Label x={SAFE.right} y={SAFE.top + 92} align="right" color={C.cyan} opacity={0.6}>
         min / sec
-      </Label>
-
-      <Label x={SAFE.left} y={SAFE.top} opacity={0.7}>
-        rn-002 · beat 01
-      </Label>
-      <Label x={SAFE.left} y={SAFE.top + 32} opacity={0.45}>
-        specimen · measured
-      </Label>
-
-      <Label x={SAFE.left} y={SAFE.bottom} opacity={0.6}>
-        f {pad(f, 3)} / 997
-      </Label>
-      <Label x={SAFE.right} y={SAFE.bottom} align="right" opacity={0.6}>
-        33.24 s
       </Label>
 
       <Grain frame={f} opacity={0.14} />

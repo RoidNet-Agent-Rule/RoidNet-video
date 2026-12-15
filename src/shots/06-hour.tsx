@@ -1,4 +1,4 @@
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {C, SAFE, W, alex, clamp, ease, easeOut, mono, pad} from '../kit/palette';
 import {Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
@@ -69,33 +69,22 @@ export const Hour: React.FC = () => {
           transform: `translateY(${18 * (1 - lock)}px)`,
         }}
       >
-        <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
-          <div style={{width: 24, height: 24, backgroundColor: C.violet}} />
-          <div style={{...mono(30), color: C.cyan, opacity: 0.9}}>[ rn ]</div>
-        </div>
         <div
           style={{
-            fontFamily: 'Alexandria',
-            fontWeight: 900,
-            fontVariationSettings: "'wght' 900",
-            fontSize: 150,
-            color: C.paper,
-            letterSpacing: '-0.02em',
+            width: 720,
+            height: (720 * 82) / 450,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-          RoidNet
+          {/* the logo of record, never retyped: vector, true proportions 450:82 */}
+          <Img src={staticFile('logo/roidnet-wordmark-white.svg')} style={{width: 720, height: 'auto'}} />
         </div>
-        <div dir="rtl" style={{...alex(40, 600), color: C.paper, opacity: 0.72}}>
+        <div dir="rtl" style={{...alex(60, 600), color: C.paper, opacity: 0.82}}>
           قرار التوقف بإيدك
         </div>
       </div>
-
-      <Label x={SAFE.left} y={SAFE.bottom} opacity={0.6}>
-        f {pad(f, 3)} / 997
-      </Label>
-      <Label x={SAFE.right} y={SAFE.bottom} align="right" opacity={0.6}>
-        rn-002 · end
-      </Label>
 
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>

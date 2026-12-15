@@ -111,17 +111,8 @@ export const Chain: React.FC = () => {
       </div>
       <Ticks x={SAFE.right - 240} y={SAFE.top + 56} length={240} count={12} opacity={0.4} />
 
-      <Label x={SAFE.left} y={SAFE.top} opacity={0.7}>
-        rn-002 · beat 03
-      </Label>
-      <Label x={SAFE.left} y={SAFE.top + 32} opacity={0.45}>
+      <Label x={SAFE.left} y={SAFE.top} opacity={0.55}>
         path · no end
-      </Label>
-      <Label x={SAFE.left} y={SAFE.bottom} opacity={0.6}>
-        f {pad(f, 3)} / 997
-      </Label>
-      <Label x={SAFE.right} y={SAFE.bottom} align="right" opacity={0.6}>
-        take 01 · no cut
       </Label>
 
       <Grain frame={f} opacity={0.15} />
