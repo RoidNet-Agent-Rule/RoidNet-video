@@ -1,0 +1,94 @@
+name: render
+
+# Renders a slice of an episode to numbered PNGs and uploads them as one artifact.
+#
+# Two ways in, on purpose:
+#   - workflow_dispatch, for one slice by hand (episode, from_frame, to_frame).
+#   - workflow_call, so a second workflow can fan out slices as a matrix and get one
+#     artifact per slice. Example caller:
+#
+#       jobs:
+#         slice:
+#           strategy:
+#             matrix:
+#               from: [0, 30, 60, 90, 120, 150, 180, 210, 240, 270]
+#           uses: ./.github/workflows/render.yml
+#           with:
+#             episode: ${{ inputs.episode }}
+#             from_frame: ${{ matrix.from }}
+#             to_frame: ${{ matrix.from + 30 }}
+#
+# Artifacts are named frames-<episode>-<from>-<to>, so ten slices give ten
+# separately downloadable sets that are stitched after the fact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: episode id, used in the frame file names
+        required: true
+        default: placeholder-001
+        type: string
+      from_frame:
+        description: first frame, inclusive
+        required: true
+        default: "0"
+        type: string
+      to_frame:
+        description: last frame, exclusive
+        required: true
+        default: "30"
+        type: string
+  workflow_call:
+    inputs:
+      episode:
+        required: true
+        type: string
+      from_frame:
+        required: true
+        type: string
+      to_frame:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.episode }}-${{ inputs.from_frame }}-${{ inputs.to_frame }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: render ${{ inputs.episode }} frames ${{ inputs.from_frame }}-${{ inputs.to_frame }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the render dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy pillow pycairo fonttools
+
+      - name: Render the slice
+        run: |
+          python render/render.py \
+            --episode "${{ inputs.episode }}" \
+            --from "${{ inputs.from_frame }}" \
+            --to "${{ inputs.to_frame }}" \
+            --out frames
+
+      - name: Upload the frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ inputs.episode }}-${{ inputs.from_frame }}-${{ inputs.to_frame }}
+          path: frames/
+          if-no-files-found: error
+          retention-days: 3
