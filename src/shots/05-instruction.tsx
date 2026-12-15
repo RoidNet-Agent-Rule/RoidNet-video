@@ -1,15 +1,15 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, H, SAFE, W, alex, clamp, ease, easeOut, mono, pad} from '../kit/palette';
+import {C, H, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
 import {Bracket, Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Playhead} from '../kit/Playhead';
 
 // BEAT 5  instruction  19.15 - 28.39
 // The only still passage in the film. Paper, a grid, two marks, and one moving thing:
 // the node from beat 3, which this time stops.
 const Line: React.FC<{at: number; size: number; top: number; text: string; ink?: boolean}> = ({at, size, top, text, ink = true}) => {
   const f = useCurrentFrame();
-  if (f < at) return null;
-  const on = easeOut((f - at) / 9);
+  const words = text.split(' ');
   return (
     <div
       dir="rtl"
@@ -20,11 +20,19 @@ const Line: React.FC<{at: number; size: number; top: number; text: string; ink?:
         width: SAFE.right - SAFE.left,
         ...alex(size),
         color: ink ? C.ink : C.paper,
-        opacity: on,
-        transform: `translateY(${14 * (1 - on)}px)`,
       }}
     >
-      {text}
+      {/* word by word: this is the beat that was frozen for nine seconds */}
+      {words.map((word, i) => {
+        const wAt = at + i * 8;
+        if (f < wAt) return <span key={i} style={{opacity: 0}}>{word} </span>;
+        const on = easeOut((f - wAt) / 8);
+        return (
+          <span key={i} style={{opacity: on, display: 'inline-block', transform: `translateY(${16 * (1 - on)}px)`}}>
+            {word}{' '}
+          </span>
+        );
+      })}
     </div>
   );
 };
@@ -114,6 +122,13 @@ export const Instruction: React.FC = () => {
         one thing · one time
       </Label>
 
+      {/* the same clock as the rest of the film, in ink on paper */}
+      <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top - 40, ...mono(26, 700), color: C.ink, opacity: 0.55}}>
+        {pad(clockMinutes('instruction', f), 2)}
+        <span style={{fontSize: 16, opacity: 0.7, marginLeft: 8}}>min</span>
+      </div>
+
+      <Playhead frame={f} color={C.ink} opacity={0.28} />
       <Grain frame={f} opacity={0.1} />
     </AbsoluteFill>
   );

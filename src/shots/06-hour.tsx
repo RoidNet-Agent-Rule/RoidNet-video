@@ -1,7 +1,8 @@
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {C, SAFE, W, alex, clamp, ease, easeOut, mono, pad} from '../kit/palette';
+import {C, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
 import {Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Playhead} from '../kit/Playhead';
 
 // BEAT 6  hour  28.39 - 33.24
 // The hour lands, colour is used exactly once, and the film stops on a lockup.
@@ -9,11 +10,13 @@ import {Grain} from '../kit/Grain';
 // first line, so the cut reads as a return rather than a restart.
 export const Hour: React.FC = () => {
   const f = useCurrentFrame();
-  const count = clamp((f - 20) / 54);
-  const minutes = 1 + Math.round(easeOut(count) * 59);
+  // the same clock the whole film reads: it reaches 60 on the frame the hour lands
+  const minutes = clockMinutes('hour', f);
   const shock = f >= 74 && f < 78;
   const out = ease((f - 88) / 8);
-  const lock = easeOut((f - 96) / 24);
+  // the lockup keeps arriving until the last 0.4 s, then holds: a lockup that lands
+  // early and sits still for a second and a half reads as a dead end
+  const lock = easeOut((f - 96) / 37);
 
   if (shock) {
     const wave = Array.from({length: 120})
@@ -86,6 +89,7 @@ export const Hour: React.FC = () => {
         </div>
       </div>
 
+      {f < 96 ? <Playhead frame={f} opacity={0.5} /> : null}
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>
   );

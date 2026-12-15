@@ -1,7 +1,8 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, SAFE, W, alex, clamp, ease, easeOut, mono, pad} from '../kit/palette';
+import {C, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
 import {Bracket, Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Playhead} from '../kit/Playhead';
 
 // BEAT 4  no end  11.13 - 19.15
 // The machinery is exposed. A progress bar fills and resets and never completes, an
@@ -33,7 +34,10 @@ export const NoEnd: React.FC = () => {
     {at: 77, size: 62, text: 'لما المحتوى ما إله نهاية واضحة،'},
     {at: 148, size: 62, text: 'ما في لحظة طبيعية تقول لك:'},
   ];
-  const endShove = ease((f - 160) / 15);
+  // the END card does not leave once and stay gone: it keeps arriving and keeps
+  // being shoved out, which is the beat's whole idea
+  const endPhase = f < 160 ? 0 : (f - 160) % 56;
+  const endShove = ease(endPhase / 15);
 
   return (
     <AbsoluteFill style={{backgroundColor: f >= 217 ? '#070B16' : C.ink}}>
@@ -69,9 +73,8 @@ export const NoEnd: React.FC = () => {
 
       {/* the argument, one clause at a time */}
       {lines.map((l, i) => {
-        if (f < l.at) return null;
-        const on = easeOut((f - l.at) / 8);
         const dim = i < lines.length - 1 ? 0.42 : 1;
+        const words = l.text.split(' ');
         return (
           <div
             key={i}
@@ -84,21 +87,35 @@ export const NoEnd: React.FC = () => {
               textAlign: 'center',
               ...alex(l.size),
               color: C.paper,
-              opacity: on * dim,
-              transform: `translateY(${18 * (1 - on)}px)`,
+              opacity: dim,
             }}
           >
-            {l.text}
+            {/* word by word, not line by line: a clause that fades in as one block leaves
+                seconds of nothing on the beats that carry the argument */}
+            {words.map((word, w) => {
+              const at = l.at + w * 9;
+              if (f < at) return <span key={w} style={{opacity: 0}}>{word} </span>;
+              const on = easeOut((f - at) / 8);
+              return (
+                <span
+                  key={w}
+                  style={{opacity: on, display: 'inline-block', transform: `translateY(${20 * (1 - on)}px)`}}
+                >
+                  {word}{' '}
+                </span>
+              );
+            })}
           </div>
         );
       })}
 
       {/* the counter keeps climbing while it cannot finish */}
       <div style={{position: 'absolute', left: SAFE.left, top: 1290, ...mono(30, 700), color: C.cyan, opacity: 0.8}}>
-        {pad(1 + Math.round(clamp(f / 240) * 59), 2)}
+        {pad(clockMinutes('noend', f), 2)}
         <span style={{fontSize: 18, opacity: 0.6, marginLeft: 8}}>min</span>
       </div>
 
+      <Playhead frame={f} opacity={0.5} />
       <Grain frame={f} opacity={0.15} />
     </AbsoluteFill>
   );

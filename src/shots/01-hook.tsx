@@ -2,6 +2,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, H, SAFE, W, alex, clamp, ease, easeOut, mono, pad} from '../kit/palette';
 import {Bracket, Crosshair, Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Playhead} from '../kit/Playhead';
 
 // BEAT 1  hook  0.00 - 2.12  «دقيقة وبطلع»
 // The camera is pinned. Nothing moves except the instrumentation and the phrase
@@ -10,7 +11,7 @@ import {Grain} from '../kit/Grain';
 export const Hook: React.FC = () => {
   const f = useCurrentFrame();
 
-  const land = easeOut((f - 12) / 4); // the phrase arrives on the first word
+  const land = easeOut((f - 8) / 5); // the frame is ready before the words are
   const clampIn = ease((f - 4) / 16); // brackets close on it
   const release = ease((f - 35) / 10); // after the phrase, the instrument lets go
   const colonOn = f % 15 < 8;
@@ -59,7 +60,15 @@ export const Hook: React.FC = () => {
           dir="rtl"
           style={{...alex(168), color: C.paper, textAlign: 'center', width: SAFE.right - SAFE.left, lineHeight: 1.14}}
         >
-          دقيقة وبطلع
+          {/* the two words arrive one after the other, so the phrase is still being set
+              while the instrument measures it. A block that lands once and then holds is
+              the freeze this film was rejected for. */}
+          <div style={{opacity: easeOut((f - 10) / 7), transform: `translateY(${30 * (1 - easeOut((f - 10) / 7))}px)`}}>
+            دقيقة
+          </div>
+          <div style={{opacity: easeOut((f - 26) / 7), transform: `translateY(${30 * (1 - easeOut((f - 26) / 7))}px)`}}>
+            وبطلع
+          </div>
         </div>
       </div>
 
@@ -81,6 +90,7 @@ export const Hook: React.FC = () => {
         min / sec
       </Label>
 
+      <Playhead frame={f} opacity={0.5} />
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>
   );

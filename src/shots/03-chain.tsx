@@ -1,7 +1,8 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, SAFE, W, alex, clamp, ease, easeOut, mono, pad} from '../kit/palette';
+import {C, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
 import {Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Playhead} from '../kit/Playhead';
 
 // BEAT 3  chain  4.17 - 11.13
 // One continuous take, no cuts inside it. The feed is a path, the notification is a
@@ -106,7 +107,7 @@ export const Chain: React.FC = () => {
 
       {/* the counter never stops in this beat */}
       <div style={{position: 'absolute', left: SAFE.right, top: SAFE.top, transform: 'translateX(-100%)', ...mono(34, 700), color: C.cyan}}>
-        {pad(1 + Math.round(push * 59), 2)}
+        {pad(clockMinutes('chain', f), 2)}
         <span style={{fontSize: 20, opacity: 0.6, marginLeft: 8}}>min</span>
       </div>
       <Ticks x={SAFE.right - 240} y={SAFE.top + 56} length={240} count={12} opacity={0.4} />
@@ -115,6 +116,7 @@ export const Chain: React.FC = () => {
         path · no end
       </Label>
 
+      <Playhead frame={f} opacity={0.5} />
       <Grain frame={f} opacity={0.15} />
     </AbsoluteFill>
   );

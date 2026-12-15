@@ -2,6 +2,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C, SAFE, W, alex, ease, easeOut, mono, pad} from '../kit/palette';
 import {Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Playhead} from '../kit/Playhead';
 
 // BEAT 2  count  2.12 - 4.17  قديش مرة قلتها اليوم؟
 // Two hard cuts and then a number that will not sit still. The paper frame is the
@@ -24,8 +25,10 @@ export const Count: React.FC = () => {
     return <AbsoluteFill style={{backgroundColor: C.ink}} />;
   }
 
-  const n = interpolate(f, [12, 42], [1, 12], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const bar = ease((f - 12) / 34);
+  // the number keeps climbing until the beat ends: it used to stop at frame 42 and
+  // leave the last second of the beat with nothing moving in it
+  const n = interpolate(f, [12, 58], [1, 15], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const bar = ease((f - 12) / 46);
   const shove = ease((f - 45) / 12);
 
   return (
@@ -93,6 +96,7 @@ export const Count: React.FC = () => {
         count / today
       </Label>
 
+      <Playhead frame={f} opacity={0.45} />
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>
   );

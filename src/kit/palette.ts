@@ -1,4 +1,5 @@
 import type {CSSProperties} from 'react';
+import timing from '../timing.json';
 
 export const C = {
   paper: '#EFECE6',
@@ -50,3 +51,34 @@ export const easeOut = (t: number) => {
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * clamp(t);
 
 export const pad = (n: number, w = 2) => String(Math.round(n)).padStart(w, '0');
+
+// ---- the clock ---------------------------------------------------------------
+// One clock for the whole film, and it only ever climbs. It reads the minutes lost
+// since the phrase in the hook, from 1 at the first frame to 60 on the frame the hour
+// lands, and it holds at 60 after that. Every shot reads the same source, so the number
+// cannot jump backwards between beats the way it did when each beat kept its own.
+export const CLOCK_FROM = 1;
+export const CLOCK_TO = 60;
+export const CLOCK_FULL_AT = 926; // the frame the hour lands, inside the last beat
+
+const beatStart = (id: string) => timing.beats.find((b) => b.id === id)?.from ?? 0;
+
+/** Absolute frame for a local frame inside a named beat. */
+export const filmFrame = (beatId: string, local: number) => beatStart(beatId) + local;
+
+/** Minutes lost, 1 to 60, monotonic across the film. */
+export const clockMinutes = (beatId: string, local: number) => {
+  const g = filmFrame(beatId, local);
+  return CLOCK_FROM + Math.round((CLOCK_TO - CLOCK_FROM) * clamp(g / CLOCK_FULL_AT));
+};
+
+/** Seconds shown on the small readout: the fractional minute, running fast because it is. */
+export const clockSeconds = (beatId: string, local: number) => {
+  const g = filmFrame(beatId, local);
+  const minute = (CLOCK_TO - CLOCK_FROM) * clamp(g / CLOCK_FULL_AT);
+  return Math.floor((minute - Math.floor(minute)) * 60);
+};
+
+/** Zero padded minutes and seconds for the readout. */
+export const clockReadout = (beatId: string, local: number) =>
+  `${pad(clockMinutes(beatId, local), 2)}:${pad(clockSeconds(beatId, local), 2)}`;
