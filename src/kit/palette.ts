@@ -17,12 +17,12 @@ export const H = 1920;
 // Nothing that has to be read goes outside this box.
 export const SAFE = {top: 150, bottom: H - 330, left: 84, right: W - 170};
 
-export const alex = (size: number, weight = 900): CSSProperties => ({
+export const alex = (size: number, weight = 900, lineHeight = 1.04): CSSProperties => ({
   fontFamily: 'Alexandria',
   fontWeight: weight,
   fontVariationSettings: `'wght' ${weight}`,
   fontSize: size,
-  lineHeight: 1.04,
+  lineHeight,
   letterSpacing: 0,
   direction: 'rtl',
 });

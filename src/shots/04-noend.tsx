@@ -91,7 +91,7 @@ export const NoEnd: React.FC = () => {
               top: 620 + i * 210,
               width: SAFE.right - SAFE.left,
               textAlign: 'center',
-              ...alex(l.size),
+              ...alex(l.size, 900, 1.42),
               color: C.paper,
               opacity: dim,
               // flex + gap: an inline-block span swallows the space that used to sit
@@ -99,7 +99,8 @@ export const NoEnd: React.FC = () => {
               display: 'flex',
               flexWrap: 'wrap',
               justifyContent: 'center',
-              gap: '0.24em',
+              columnGap: '0.24em',
+              rowGap: '0.30em',
             }}
           >
             {/* word by word, not line by line: a clause that fades in as one block leaves

@@ -62,7 +62,7 @@ export const Hook: React.FC = () => {
       >
         <div
           dir="rtl"
-          style={{...alex(168), color: C.paper, textAlign: 'center', width: SAFE.right - SAFE.left, lineHeight: 1.14}}
+          style={{...alex(168, 900, 1.42), color: C.paper, textAlign: 'center', width: SAFE.right - SAFE.left}}
         >
           {/* the two words arrive one after the other, so the phrase is still being set
               while the instrument measures it. A block that lands once and then holds is

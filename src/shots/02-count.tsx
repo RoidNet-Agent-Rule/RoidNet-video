@@ -45,7 +45,7 @@ export const Count: React.FC = () => {
           top: 520,
           width: W,
           textAlign: 'center',
-          ...alex(92),
+          ...alex(92, 900, 1.42),
           color: C.paper,
           opacity: easeOut((f - 10) / 6),
         }}

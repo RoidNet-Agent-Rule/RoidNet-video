@@ -51,10 +51,10 @@ export const Hour: React.FC = () => {
       </div>
       <Ticks x={W / 2 - 300} y={730} length={600} count={12} opacity={0.45 * (1 - out)} />
 
-      <div dir="rtl" style={{position: 'absolute', left: SAFE.left, top: 860, width: SAFE.right - SAFE.left, textAlign: 'center', ...alex(74), color: C.paper, opacity: easeOut((f - 23) / 9) * (1 - out)}}>
+      <div dir="rtl" style={{position: 'absolute', left: SAFE.left, top: 860, width: SAFE.right - SAFE.left, textAlign: 'center', ...alex(74, 900, 1.42), color: C.paper, opacity: easeOut((f - 23) / 9) * (1 - out)}}>
         لأنه أحياناً ساعة كاملة
       </div>
-      <div dir="rtl" style={{position: 'absolute', left: SAFE.left, top: 970, width: SAFE.right - SAFE.left, textAlign: 'center', ...alex(74), color: C.paper, opacity: easeOut((f - 86) / 9) * (1 - out)}}>
+      <div dir="rtl" style={{position: 'absolute', left: SAFE.left, top: 1140, width: SAFE.right - SAFE.left, textAlign: 'center', ...alex(74, 900, 1.42), color: C.paper, opacity: easeOut((f - 86) / 9) * (1 - out)}}>
         بتبدأ بوعد صغير…
       </div>
 

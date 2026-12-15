@@ -19,14 +19,15 @@ const Line: React.FC<{at: number; size: number; top: number; text: string; ink?:
         left: SAFE.left,
         top,
         width: SAFE.right - SAFE.left,
-        ...alex(size),
+        ...alex(size, 900, 1.42),
         color: ink ? C.ink : C.paper,
         // flex + gap, so each word keeps its own space instead of being welded to the
         // next one by the inline-block layout
         display: 'flex',
         flexWrap: 'wrap',
         justifyContent: 'flex-start',
-        gap: '0.24em',
+        columnGap: '0.24em',
+        rowGap: '0.30em',
       }}
     >
       {/* word by word: this is the beat that was frozen for nine seconds */}

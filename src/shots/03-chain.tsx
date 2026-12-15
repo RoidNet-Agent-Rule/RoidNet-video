@@ -104,7 +104,7 @@ export const Chain: React.FC = () => {
                 <div style={{width: 18, height: 18, backgroundColor: card.accent}} />
                 <div style={{...mono(22), color: card.accent, opacity: 0.9}}>{card.sub}</div>
               </div>
-              <div dir="rtl" style={{...alex(card.size), color: C.paper, lineHeight: 1.1}}>
+              <div dir="rtl" style={{...alex(card.size, 900, 1.42), color: C.paper}}>
                 {card.word}
               </div>
             </div>
