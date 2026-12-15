@@ -49,7 +49,7 @@ npm run render:reel -- 1 video 40 0 599    # frames 0-599 of the reel
 
 Each runner writes an mp4 next to the project. Frames are rendered at 720x1280 and scaled 1.5x on output, so the master is 1080x1920.
 
-The narration masters are **not** in this repository. It is public, and those tracks are unpublished narration, so committing them would publish the audio before the video. They live in the producer's Drive snapshot and are restored on demand: after a wipe the cost is a download, not a leak. Everything the repo can rebuild stays in `assets/audio/`: `sfx.wav` is the generated bed (`npm run sound`), and `t03.wav` and `outro.wav` are the pre-decision takes kept as the record of the cuts they belong to. The voice is Sadachbia in an energetic Levantine read, per `SKILL.md` and D1. Supply the narration at mux time; nothing renders audio into the composition by itself. Sound design is generated:
+The final narration masters are **not** in this repository. It is public, and those tracks are unpublished narration, so committing them would publish the audio before the video. They live in the producer's Drive snapshot and are restored on demand: after a wipe the cost is a download, not a leak. Two narration takes are in the repo and always have been: `assets/audio/t03.wav` (the voice) and `assets/audio/outro.wav` (the close), kept as the record of the cuts they belong to. An earlier version of this paragraph said the narration was not here at all, which was untrue. Everything the repo can rebuild stays in `assets/audio/`: `sfx.wav` is the generated bed (`npm run sound`). The voice is Sadachbia in an energetic Levantine read, per `SKILL.md` and D1. Supply the narration at mux time; nothing renders audio into the composition by itself. Sound design is generated:
 
 ```bash
 npm run sound            # writes sfx.wav (heartbeat bed, whooshes, thuds, pops)
@@ -72,9 +72,10 @@ Then run the loudness pass from the sound section of `SKILL.md`: two-pass loudno
 ## Fonts
 
 One face, one variable in `theme.ts`: `DISPLAY_FONT` = Alexandria Black, used at every size. `HERO_FONT`
-is the same face. There is no second family and no fallback chain: `components/FontGate.tsx` fails the
-render when the face the composition actually uses does not measure as Alexandria. The licence file
-sits beside the binary in `fonts/`, SIL OFL 1.1 from Google Fonts.
+is the same face. There is no second family and no fallback chain. Note that the font gate this file used
+to describe does not exist: no `components/FontGate.tsx` was ever committed, so nothing fails the render
+when a composition uses the wrong face. Until a gate is written, checking the face is a manual step. The
+licence file sits beside the binary in `fonts/`, SIL OFL 1.1 from Google Fonts.
 
 ## Colours
 
