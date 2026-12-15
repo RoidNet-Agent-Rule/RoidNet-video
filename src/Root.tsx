@@ -1,8 +1,11 @@
 import {Composition} from 'remotion';
 import {Film} from './Film';
 import timing from './timing.json';
+import {AdsRoot} from './ads/Root';
 
 export const RemotionRoot: React.FC = () => (
+  <>
+  <AdsRoot />
   <Composition
     id="RN002"
     component={Film}
@@ -11,4 +14,5 @@ export const RemotionRoot: React.FC = () => (
     width={timing.width}
     height={timing.height}
   />
+  </>
 );
