@@ -143,3 +143,23 @@ So the remaining references need one of these before the pass continues:
    the media URL and fetch it. This is the untested part of the working method and is the first thing to try.
 3. Or, if he is willing, the twelve files downloaded by hand and handed over. The measured analysis is a
    local ffmpeg step and takes seconds once the bytes exist.
+
+## Named principle: type is a label or a subject, never decoration
+
+Observed in the one reference measured (An Xuan, "Agent crew app launch"), and written here as the test to
+apply to every episode prompt:
+
+- **Type as label.** At 14.0 s the headline "Or hand it to the crew." sits above a diagram of characters and
+  cards. It holds still. The motion in the shot belongs to the connector lines and the small travelling
+  labels between the cards, not to the headline. The words name what the picture is already doing.
+- **Type as subject.** At 24.0 s a single word fills a full-bleed colour field and slides through frame. The
+  word is the shot. That frame is a hard cut that lands on an audio accent.
+
+The distinction is what separates these references from a slideshow. A slideshow puts text on a still and
+animates the text. These films give the motion to one element and let the type either name it (label) or be
+it (subject). Applied to an episode: decide before building which of the two the type is doing in each shot,
+and never let both the picture and the type carry the motion in the same beat.
+
+Measured against this film: the label shot at 14.0 s falls inside the 15.9 s continuous passage, so the
+label holds through a long move. The subject shot at 24.0 s is one of the accelerating cuts in the close.
+
