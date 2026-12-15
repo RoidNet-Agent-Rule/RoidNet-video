@@ -2,6 +2,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, H, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
 import {Bracket, Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {RuledGround} from '../kit/Ground';
 import {Playhead} from '../kit/Playhead';
 
 // BEAT 5  instruction  19.15 - 28.39
@@ -128,6 +129,7 @@ export const Instruction: React.FC = () => {
         <span style={{fontSize: 16, opacity: 0.7, marginLeft: 8}}>min</span>
       </div>
 
+      <RuledGround frame={f} opacity={0.4} spacing={84} speed={2} />
       <Playhead frame={f} color={C.ink} opacity={0.28} />
       <Grain frame={f} opacity={0.1} />
     </AbsoluteFill>

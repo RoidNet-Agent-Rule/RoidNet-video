@@ -2,6 +2,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C, SAFE, W, alex, ease, easeOut, mono, pad} from '../kit/palette';
 import {Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Ground} from '../kit/Ground';
 import {Playhead} from '../kit/Playhead';
 
 // BEAT 2  count  2.12 - 4.17  قديش مرة قلتها اليوم؟
@@ -96,6 +97,7 @@ export const Count: React.FC = () => {
         count / today
       </Label>
 
+      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
       <Playhead frame={f} opacity={0.45} />
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>

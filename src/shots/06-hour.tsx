@@ -2,6 +2,7 @@ import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {C, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
 import {Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Ground} from '../kit/Ground';
 import {Playhead} from '../kit/Playhead';
 
 // BEAT 6  hour  28.39 - 33.24
@@ -89,6 +90,7 @@ export const Hour: React.FC = () => {
         </div>
       </div>
 
+      {f < 133 ? <Ground frame={f} opacity={0.3} spacing={38} radius={4} speed={2} /> : null}
       {f < 133 ? <Playhead frame={f} opacity={0.4} /> : null}
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>

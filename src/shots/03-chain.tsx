@@ -2,6 +2,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
 import {Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Ground} from '../kit/Ground';
 import {Playhead} from '../kit/Playhead';
 
 // BEAT 3  chain  4.17 - 11.13
@@ -119,6 +120,7 @@ export const Chain: React.FC = () => {
         path · no end
       </Label>
 
+      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
       <Playhead frame={f} opacity={0.5} />
       <Grain frame={f} opacity={0.15} />
     </AbsoluteFill>

@@ -2,6 +2,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, H, SAFE, W, alex, clamp, ease, easeOut, mono, pad} from '../kit/palette';
 import {Bracket, Crosshair, Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Ground} from '../kit/Ground';
 import {Playhead} from '../kit/Playhead';
 
 // BEAT 1  hook  0.00 - 2.12  «دقيقة وبطلع»
@@ -90,6 +91,7 @@ export const Hook: React.FC = () => {
         min / sec
       </Label>
 
+      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
       <Playhead frame={f} opacity={0.5} />
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>

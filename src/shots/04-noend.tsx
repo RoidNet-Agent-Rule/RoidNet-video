@@ -2,6 +2,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, SAFE, W, alex, clamp, clockMinutes, ease, easeOut, mono, pad} from '../kit/palette';
 import {Bracket, Label, Ticks} from '../kit/Instrument';
 import {Grain} from '../kit/Grain';
+import {Ground} from '../kit/Ground';
 import {Playhead} from '../kit/Playhead';
 
 // BEAT 4  no end  11.13 - 19.15
@@ -117,6 +118,7 @@ export const NoEnd: React.FC = () => {
         <span style={{fontSize: 18, opacity: 0.6, marginLeft: 8}}>min</span>
       </div>
 
+      <Ground frame={f} opacity={0.32} spacing={38} radius={4} speed={2} />
       <Playhead frame={f} opacity={0.5} />
       <Grain frame={f} opacity={0.15} />
     </AbsoluteFill>
