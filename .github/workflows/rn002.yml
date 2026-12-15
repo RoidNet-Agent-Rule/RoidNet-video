@@ -156,11 +156,37 @@ jobs:
       - name: Assemble one contiguous sequence
         run: node scripts/assemble.mjs artifacts out/frames ${{ needs.plan.outputs.total }}
 
+      # Two-pass loudnorm: measure the voice first, then apply the measured values. A
+      # single pass undershoots by about half a unit, and the ceiling is what decides
+      # the result here, so the measurement has to be real.
+      - name: Measure the voice
+        id: loud
+        run: |
+          ffmpeg -hide_banner -i public/rn002/voice.mp3 \
+            -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2> /tmp/loud.txt || true
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib, re
+          text = pathlib.Path('/tmp/loud.txt').read_text()
+          measured = json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', text, re.S).group(0))
+          print("i=" + measured["input_i"])
+          print("tp=" + measured["input_tp"])
+          print("lra=" + measured["input_lra"])
+          print("thresh=" + measured["input_thresh"])
+          print("offset=" + measured["target_offset"])
+          PY
+
       - name: Encode with the voice
+        env:
+          M_I: ${{ steps.loud.outputs.i }}
+          M_TP: ${{ steps.loud.outputs.tp }}
+          M_LRA: ${{ steps.loud.outputs.lra }}
+          M_TH: ${{ steps.loud.outputs.thresh }}
+          M_OFF: ${{ steps.loud.outputs.offset }}
         run: |
           ffmpeg -hide_banner -y -framerate ${{ needs.plan.outputs.fps }} -i out/frames/f%05d.png \
             -i public/rn002/voice.mp3 \
             -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p \
+            -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${M_I}:measured_TP=${M_TP}:measured_LRA=${M_LRA}:measured_thresh=${M_TH}:offset=${M_OFF}" \
             -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart \
             out/rn002.mp4
 
