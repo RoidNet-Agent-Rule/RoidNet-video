@@ -1,14 +1,28 @@
-# RoidNet video: visual identity
+# RoidNet visual identity
 
-This repository now holds the RoidNet visual identity and nothing else. The video system that used to live here was removed on 15 Dec 2026 at the owner's instruction. Nothing was rewritten and nothing left the history: every removed file is still in the commits that added it.
+This repository holds the RoidNet visual identity: the logo, the palette, the font and the voice, with the rules for using them. Nothing else lives here. The video system that used to be in this repository was removed on 15 Dec 2026 at the owner's instruction, and every removed file is still in the history of this branch.
 
-## What is here
+## The logo
 
-- `assets/logo/`: the logo in every format present. `roidnet-wordmark.webp` (180x33) is the logo of record, `vector/roidnet-icon-512.png` is the 512 square master, and `vector/` holds six colourways as SVG: colour on navy, colour on paper, colour transparent, currentColor, mono black, mono white. `assets/logo/README.md` and `assets/logo/vector/README.md` say what each one is for. `assets/images/wordmark.webp` is the same file as the wordmark.
-- `colours.ts`: the palette, single source of truth, six values with the rule that governs each.
-- `fonts/` and `public/fonts/`: Alexandria, variable, with the SIL Open Font License 1.1 text beside it in both copies. `fonts/README.md` describes the two copies.
-- `media-os/CREATIVE/VOICE-IDENTITY.md`: the narration voice, recorded so it never has to be recovered again.
-- `media-os/BRAND/VISUAL-IDENTITY.md` and `media-os/BRAND/BRAND-VOICE-AR.md`: the written definitions of the art direction and the Arabic writing voice.
+| File | Field | Job |
+|---|---|---|
+| `assets/logo/roidnet-wordmark.webp` | any | The logo of record. 180x33, transparent, the wordmark from roidnet.com |
+| `assets/logo/vector/roidnet-icon-512.png` | any | The 512 square master |
+| `assets/logo/vector/roidnet-logo-colour-navy.svg` | dark | The official lockup: blue "Roid" and white "Net" on the navy field |
+| `assets/logo/vector/roidnet-logo-colour-transparent.svg` | dark only | The same blue and white with no field of its own |
+| `assets/logo/vector/roidnet-logo-colour-paper.svg` | light | Blue "Roid" and ink "Net", the light-field asset |
+| `assets/logo/vector/roidnet-logo-mono-black.svg` | any | One colour, black |
+| `assets/logo/vector/roidnet-logo-mono-white.svg` | dark | One colour, white |
+| `assets/logo/vector/roidnet-logo-currentcolor.svg` | any | Inherits `currentColor`, for a surface we do not own |
+
+Rules:
+
+- The wordmark is a raster 180px wide, so 180px is its ceiling on a 1080-wide frame. Never upscale it, never trace it, never stretch it. When a larger mark is needed use the 512 master or a vector colourway.
+- The vectors are a geometric reconstruction fitted to the 512 master, measured at 0.882 whole-lockup agreement, not a trace and not a redesign. They have not been signed off by the owner, so the logo of record stays the wordmark and the 512 master until he approves one.
+- On a light field use the paper colourway. The transparent and navy files carry a white "Net" that measures 1.18:1 on warm paper and disappears.
+- The two-tone reading is the mark. Do not collapse "Roid" and "Net" to one colour unless the surface forces it, and then mono black, not a tint of blue.
+- The colourways above are the allowed states. `currentColor` is for a surface we do not own, not licence to invent a fifth.
+- Let the mark appear where it belongs, the close or a publisher mark, rather than on every frame. The vectors are drawn at `viewBox 0 0 450 82` and carry paths only.
 
 ## The palette
 
@@ -21,16 +35,34 @@ This repository now holds the RoidNet visual identity and nothing else. The vide
 | lemon | `#FFD84D` | A highlight bar or a single underline only |
 | coral | `#FF5C39` | Shock beats only |
 
-`colours.ts` carries the full rule for each value. It also carries one more colour, `#0099FF`, which is the website's accent and explicitly not a video colour.
+`colours.ts` carries the full rule for each value, the surface rules, and one more colour, `#0099FF`, which belongs to the website and explicitly not to the video.
+
+The palette is an option the story can use, not a scheme forced onto every piece. One colour per surface, no gradients, one light direction throughout.
 
 ## The font
 
-Alexandria, variable, one axis `wght` 100 to 900. The file's own name table declares family `Alexandria` and subfamily `Regular`. The brand sets it at 900, Black. The file is byte-identical to the Google Fonts release, sha256 `db8ae03b62d55a65aa4e04307878df8c00d6e5388e4800635cbe0e22b6411b64`.
+Alexandria, variable, one axis `wght` 100 to 900. The file's own name table declares family `Alexandria` and subfamily `Regular`. The brand sets it at 900, Black. It is byte-identical to the Google Fonts release, sha256 `db8ae03b62d55a65aa4e04307878df8c00d6e5388e4800635cbe0e22b6411b64`, and the SIL Open Font License 1.1 text sits beside it in `fonts/`. Arabic is set in this face and stays correctly shaped and readable.
 
 ## The voice
 
-Gemini TTS, model `gemini-3.8-flash-tts`, voice `Sadachbia`, with the delivery written out in `media-os/CREATIVE/VOICE-IDENTITY.md`.
+Gemini TTS, model `gemini-3.8-flash-tts`, voice `Sadachbia`, with the delivery written out in `media-os/CREATIVE/VOICE-IDENTITY.md`. How the brand writes, in Arabic, is recorded in `media-os/BRAND/BRAND-VOICE-AR.md`.
 
-## One note on the two brand documents
+## Asset integrity
 
-`VISUAL-IDENTITY.md` and `BRAND-VOICE-AR.md` were written while the V2.1 system was in place, and their precedence lines name `media-os/CREATIVE/V21-POLICY.md`, which this repository no longer holds. The documents themselves are unchanged.
+Prefer original assets. Do not clone another creator's design, storyboard or animation, and do not use a character, music, footage, font or sound effect without a licence that covers it. Do not fabricate interfaces, statistics, quotes, screenshots or customer evidence, and label dramatisations and hypothetical examples. Keep a source log for anything that goes out.
+
+## File map
+
+```
+README.md                                  this file
+colours.ts                                 the palette, single source of truth
+assets/logo/roidnet-wordmark.webp          the logo of record, 180x33
+assets/logo/vector/roidnet-icon-512.png    the 512 square master
+assets/logo/vector/*.svg                   six colourways
+fonts/Alexandria-Variable.ttf              the brand face, variable 100-900
+fonts/OFL-Alexandria.txt                   its licence
+media-os/CREATIVE/VOICE-IDENTITY.md        the narration voice
+media-os/BRAND/BRAND-VOICE-AR.md           the Arabic writing voice
+```
+
+One note: `BRAND-VOICE-AR.md` was written while the V2.1 system was in place and its precedence line names `media-os/CREATIVE/V21-POLICY.md`, which this repository no longer holds. The document itself is unchanged.
