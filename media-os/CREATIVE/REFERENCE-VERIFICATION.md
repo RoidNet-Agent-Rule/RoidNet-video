@@ -289,3 +289,105 @@ Nothing here was watched in real time. Frames were extracted at the stated timec
 and cut points and audio levels were measured from the decoded files. Easing, and how a transition feels, are
 not observed and are not claimed. The three four-second files are page samples; no featured film from their
 pages has been measured.
+---
+
+## Two more main films, 15 Dec 2026
+
+Both supplied by the owner and measured locally. Each is named for what the file actually shows, not for what
+was expected of it.
+
+### video-f6cdae28.mp4 — the DevAtlas launch film
+
+Not a showreel. The file is a dark, HUD-framed walkthrough of a site called DevAtlas (devatlas.site), titled in
+its own corner as "DEVATLAS — LAUNCH FILM", with a running timecode top right, a plate name bottom left and
+camera telemetry bottom right.
+
+1920x1080 · 60 fps · 1800 frames · 30.08 s · AAC 48 kHz stereo · 17,111,295 bytes
+
+Hard cuts: **one**, at 8.67 s. Above 0.50 and above 0.30 both give only 8.67. Above 0.20 adds 8.45 and 8.68,
+which is the same transition seen across three frames. Above 0.10 adds 2.17 only.
+
+**Longest continuous passage: 21.4 s**, from 8.70 to the end at 30.08. The first passage runs 0 to 8.45.
+
+Sound: quiet and even, around -19 dBFS for the opening two seconds, then a step up to about -10 at 1.75 s and a
+body that alternates roughly -11 and -14 dBFS for the rest. One rise over 8 dB, at 1.75 s, which is the music
+entering rather than an accent. Dips to -21 at 16.5 s, and a long fade from 28.25 to -39 dBFS at the end. No
+accent anywhere near the single cut at 8.67 s: this film does not cut on the music.
+
+Camera movement: **the file states it in its own overlay.** The bottom-right telemetry reads CAM X +0000 Y +0000
+Z 1.00 at 1.0 s, CAM X -0083 Y +0062 Z 1.03 at 12.0 s and CAM X -0211 Y +0000 Z 1.00 at 20.0 s. That is a
+leftward dolly of 211 units across the film with a small rise in Y in the middle and a slight push from Z 1.00
+to 1.03, all inside a single continuous passage. Plate 03 at 4.0 s shows a plane tilted in perspective, so the
+camera also rotates around its subject rather than only sliding.
+
+Picture: at 1.0 s a compass rose on a coordinate grid, with "SHEET 01 · A FIELD GUIDE TO" and "PLATE 01 —
+ORIGIN". At 4.0 s "PLATE 03 — THE SURVEY", a dashed plane in perspective with radar rings. At 12.0 s "PLATE 06
+— FILTERS", a browser window showing a real page in perspective with a cursor. At 20.0 s "PLATE 10 — THE WALK",
+a route line with numbered stops and cards for PostgreSQL and Valkey. At 28.0 s back to a small compass rose on
+the grid.
+
+Type behaviour: mostly **label**. The HUD chrome, plate names, coordinates and telemetry are pinned and do not
+move, and they are the film's voice. The words inside the browser window belong to the page being shown, so they
+are content rather than design. Motion belongs to the camera and the drawn elements, never to the type.
+
+### video-3010c07e.mp4 — the TanStack AI launch film
+
+Not HowDevelop by anything visible in the file. The end card reads "TanStack AI", "Build what's next.", a
+RELEASE CANDIDATE pill, tanstack.com/ai and "A STUDIO1 FILM".
+
+1920x1080 · 30 fps · 901 frames · 30.12 s · AAC stereo · 4,736,680 bytes
+
+Hard cuts: **none at any threshold.** Not above 0.10, 0.20, 0.30 or 0.50. The whole film is one continuous
+shot, so the longest continuous passage is the entire 30.12 s.
+
+Sound: a pulse that alternates about -12 and -17 dBFS, three rises over 8 dB at 3.0, 7.0 and 21.5 s, a quiet
+passage from 3.5 to 6.75 s at -26 to -28 dBFS, and a long fade from 26.0 s down to -45 dBFS at the end. With no
+cuts, the accents land on events inside the shot, not on edits.
+
+Camera movement: no frame-wide translation is detected by correlation between frames, and the frames show why.
+The camera holds still and the world travels past it along a single horizontal rail: a glowing vertical bar at
+1.0 s, a dashed horizontal rail with a red tick at 7.0 s, agent cards entering from the right and joining a
+rail at 15.0 s, and a green rail with a travelling dot at 22.0 s. Motion is lateral, left to right, inside one
+fixed viewpoint. Recorded as measured: the automated shift check cannot separate "world moves past a fixed
+camera" from "nothing moves", so the rail reading comes from the frames, not from the number.
+
+Picture: 1.0 s dark starfield, a single vertical light bar and the line "What can one AI API become?". 7.0 s an
+orange nebula glow with the rail and no type. 15.0 s three agent cards marked DONE, joined by curves to an MCP
+node and to search, github and db, with the caption "Agents · Sandboxes · MCP". 22.0 s a stream card reading
+"Summarising 3 agent runs →" with a token counter, the rail carrying a dot, and the caption "Persistent.
+Durable.". 29.0 s the end card inside a dashed ellipse orbit of small coloured dots.
+
+Type behaviour: **label**, with one exception. The captions under the diagrams are pinned and do not move while
+the diagram animates above them. The exception is the opening line, which is the only type that carries a
+moment on its own. The end card is the only place type is the subject, and there it holds.
+
+---
+
+## The house style question: cut count and longest continuous passage
+
+| File | Length | fps | Hard cuts (> 0.20) | Longest continuous passage |
+|---|---|---|---|---|
+| An Xuan, agent crew film | 30.06 s | 60 | 8 | 15.9 s |
+| video-7747cfde (Claude-style graphic film) | 15.04 s | 60 | 1 | 11.6 s |
+| video-f6cdae28 (DevAtlas launch film) | 30.08 s | 60 | 1 | 21.4 s |
+| video-3010c07e (TanStack AI launch film) | 30.12 s | 30 | 0 | 30.1 s |
+| video-94824b95 (4 s sample) | 4.00 s | 30 | 3 | 2.0 s |
+| video-9c142406 (4 s sample) | 4.00 s | 30 | 0 | 4.0 s |
+| video-72ae6df7 (4 s sample) | 4.00 s | 30 | 1 | 3.4 s |
+
+The answer to whether the Claude film is the house style or one film's choice: it is the house style, and it is
+stronger than the Claude film suggested. Across the four films of fifteen seconds or more, the count of hard
+cuts is 8, 1, 1 and 0, and the longest continuous passage is never shorter than 11.5 s. Two of the four films
+are effectively one take. The fast cutting appears only in the four-second page samples, which are not films.
+
+So "fast" in these references does not mean fast cutting. It means fast motion inside a long take: a camera
+travelling through a drawn world, a rail carrying elements past a fixed viewpoint, graphic primitives changing
+state inside one shot. That is the answer to the dead-stretch problem: the stretch is filled by camera travel
+and by elements entering and leaving a single continuous space, not by cutting more often.
+
+### What was not observed in these two
+
+As before, frames were inspected as stills at the stated timecodes and the numbers come from the decoded files.
+Nothing was watched in real time and no claim is made about easing or about how a transition feels. For
+video-3010c07e the direction of travel is read from the frames, not from the correlation measure, which is not
+sensitive enough to tell a moving world from a still one.
