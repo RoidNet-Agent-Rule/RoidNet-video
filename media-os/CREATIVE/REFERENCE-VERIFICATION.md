@@ -374,6 +374,7 @@ moment on its own. The end card is the only place type is the subject, and there
 | video-94824b95 (4 s sample) | 4.00 s | 30 | 3 | 2.0 s |
 | video-9c142406 (4 s sample) | 4.00 s | 30 | 0 | 4.0 s |
 | video-72ae6df7 (4 s sample) | 4.00 s | 30 | 1 | 3.4 s |
+| Gizem Akdag, OVERTHINKING (vertical, re-encoded) | 15.08 s | 30 | 7 (strict), 17 at 0.20 | 6.6 s strict, 3.0 s at 0.20 |
 
 The answer to whether the Claude film is the house style or one film's choice: it is the house style, and it is
 stronger than the Claude film suggested. Across the four films of fifteen seconds or more, the count of hard
@@ -391,3 +392,97 @@ As before, frames were inspected as stills at the stated timecodes and the numbe
 Nothing was watched in real time and no claim is made about easing or about how a transition feels. For
 video-3010c07e the direction of travel is read from the frames, not from the correlation measure, which is not
 sensitive enough to tell a moving world from a still one.
+---
+
+## The vertical film, 15 Dec 2026
+
+### Re-encode caveat, read this before using any number below
+
+The original is video-433f96c6.mp4, 1080x1920, 30 fps, 15.08 s with audio, 33 MB, too large to send. What was
+measured is gizem-akdag-ref-720.mp4: the same film re-encoded to 720x1280, CRF 28, 96k audio, 15.08 s,
+7,467,099 bytes.
+
+- **Valid from this file:** every timing measurement. Duration, frame rate, cut timecodes, shot lengths, audio
+  level and accent times are preserved by a re-encode.
+- **Not valid from this file:** anything about picture quality, grain, compression, bitrate or sharpness. Those
+  are artefacts of the owner's encoder, not of the film. No such observation is made anywhere below.
+- Cut detection thresholds also read slightly differently on a re-encode, because compression noise changes
+  per-frame difference scores. That affects which events clear a threshold, never when they happen.
+
+### What the file is
+
+"OVERTHINKING — A MOTION STUDY · ART BY GIZAKDAG", vertical, with its own HUD chrome: "OVERTHINKING / REEL 26"
+top left, a running timecode top right, a thought counter bottom left ("THOUGHTS 0008"), "REC" bottom right.
+
+720x1280 · 30 fps · 449 frames · 15.082 s · AAC 48 kHz stereo
+
+### Cuts
+
+Strict list, threshold above 0.30, adjacent frames merged where one transition spans two frames:
+1.63, 4.03, 10.63, 10.83, 11.03, 11.10, 12.23. Seven cuts.
+
+Above 0.20, ten more events appear: 7.07, 8.33, 9.17, 9.93, 10.73, 10.87, 11.07, 11.13, 11.23, 11.60. In a
+re-encode these may be flashes rather than cuts, and the file cannot tell us which.
+
+**Longest continuous passage: 6.6 s** on the strict list, from 4.03 to 10.63. On the 0.20 list that same
+stretch is split into 3.04 s, 1.26 s, 0.84 s and 0.76 s. The difference between 6.6 s and 3.0 s matters for the
+house-style question and cannot be settled from a re-encoded file. The original would settle it.
+
+Whatever the answer, the shape is clear and it is the opposite of the landscape films: an opening, a long middle
+that holds, then a burst of rapid cutting between 10.6 and 12.2 s where events come less than a quarter-second
+apart, and a 2.85 s held close from 12.23 s to the end.
+
+### Sound
+
+RMS at 0.25 s alternates around -12 to -17 dBFS. Rises over 8 dB at 4.0, 7.0 and 10.5 s. Drops over 8 dB at
+2.0 (-27), 4.25, 4.75, 7.25, 10.25 (-21) and 12.25 (-30), after which the track fades steadily to -41 dBFS at
+14.75. A quiet stretch runs from 2.0 to 3.75 s at -20 to -27 dBFS.
+
+Cut against sound: the 4.03 s cut lands on the 4.0 s accent and the 7.07 s event lands on the 7.0 s accent.
+Both within one 0.25 s window. The rapid burst from 10.6 s starts on the 10.5 s accent, and the last cut at
+12.23 s lands on the -30 dBFS drop, so the film cuts into silence and then holds its close.
+
+### Camera movement
+
+Read from the frames, since a re-encode and the fixed HUD chrome both defeat a frame-correlation measure:
+
+- 0.5 s: near-black starfield, one small yellow dot centred with a soft glow, the word "one" beneath it. The
+  frame is almost empty and the camera is still.
+- 3.0 s: concentric rings and a wireframe lattice filling the frame with dozens of words set at angles, all
+  rotating and tumbling together around the centre. Rotation around the centre of frame, not a slide.
+- 6.0 s: a full collage, huge words above and below, a psychedelic face and grid behind them, colour fringing
+  across the whole frame. The layers move against each other rather than the camera travelling.
+- 9.0 s: diagonal rainbow streaks and a starburst over a field of seats, the caption "replay. replay.
+  replay." pinned in a yellow box. Motion is diagonal, down and to the left.
+- 14.5 s: black starfield, "breathe." above a circular framed image, "OVERTHINKING" set large below. Still.
+
+So the movement in this film is rotation, layer parallax and diagonal travel inside the frame. There is no
+camera dolly of the kind the two landscape launch films use, and no lateral rail of the kind the TanStack film
+uses.
+
+### Type behaviour
+
+| Time | What the type is doing | Label or subject | Holds or moves |
+|---|---|---|---|
+| 0.5 s | "one", small, under a dot | subject, as the only thing on screen | holds |
+| 3.0 s | dozens of words at angles on rotating rings | subject | moves, tumbling with the rings |
+| 6.0 s | "OVER", "THINKING", "again." stacked and huge | subject | holds while the layers behind it move |
+| 9.0 s | "replay. replay. replay." in a yellow box | label | pinned |
+| 14.5 s | "breathe." then "OVERTHINKING" and the credit line | subject, then label | holds |
+
+This is the one film in the set where type is the subject for most of its running time. Two of five observed
+shots move the type itself, which no other file does. The HUD chrome stays pinned throughout, as in the DevAtlas
+film, and it is the only fixed element.
+
+### What this adds to the house style answer
+
+The vertical film is the fastest-cutting film measured, and the only one where type carries the motion. That is
+a real difference between the landscape references and the vertical one, and it matters because the vertical one
+is the closest to what we are building. It is also the only film whose longest continuous passage is in doubt,
+because of the re-encode. Both facts belong in the prompts: portrait references cut faster than landscape ones,
+and in portrait the type itself is allowed to be the moving thing.
+
+### What was not observed
+
+Frames were inspected as stills at the stated timecodes. Nothing was watched in real time, easing is not
+observed, and no picture-quality judgement is made from a re-encoded file.
