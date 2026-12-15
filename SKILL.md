@@ -55,7 +55,10 @@ Pick one hook pattern per video:
 
 Hook text maximum 6 words. Maximum 2 lines. Largest type size in the whole video.
 
-## 4. Structure (default 15-20s, 9:16, 1080x1920, 30fps)
+## 4. Structure (9:16, 1080x1920, 30fps)
+
+Duration follows the timed narration, not a fixed target: `media-os/CREATIVE/V21-POLICY.md`. Vary tempo by
+story and extend the piece rather than rush or silently cut the voice.
 
 | Time | Block | Purpose |
 |---|---|---|
@@ -90,10 +93,11 @@ Run these three checks on your own render before it leaves:
 | Check | Pass | Fail |
 |---|---|---|
 | A word held still | every word changes at least once while it is on screen | any word lands and holds unchanged |
-| Change-event rate, counted on the rendered frames | above **1.6 per second** (the reference cut measures 1.84) | 1.6 or below |
+| Change-event rate, counted on the rendered frames | whatever the story needs; no universal floor (V21-POLICY) | a held frame with nothing moving on purpose |
 | Longest static hold anywhere in the piece | under 0.4s | 0.4s or more |
 
-- The floor is 1.6 change events per second. Count them on the rendered frames, not on the shot list:
+- There is no universal change-event floor under V2.1. Count what the cut actually does on the rendered frames, and
+  judge it against the story rather than a number:
   each entrance, scale, colour change, flip, underline, frame, cut, camera move and panel change counts
   once.
 - **Nothing is allowed to sit still on screen at any point in the piece.** Not the background, not a
@@ -203,7 +207,7 @@ Then: color tokens used, font and sizes, music direction with BPM, SFX list, and
 - Text stays inside safe margins.
 - Ends with one clear CTA and the RoidNet mark.
 - No grey placeholder bars; every small line is real Arabic.
-- Above 1.6 change events per second, counted on the rendered frames.
+- Movement is motivated and countable on the rendered frames. No universal rate; V21-POLICY governs pacing.
 - No word lands and holds: every word visibly changes while it is on screen.
 - No static hold anywhere in the piece reaches 0.4s.
 - At least one animated data element: a counter, a chart, a drawn line or arrow, a marked figure.
@@ -231,7 +235,8 @@ what a rejected cut cost us.
 - **Layer stack, every frame:** dot grid, soft glow, card for screens and panels, pill for micro-copy.
   Texture must be felt, not seen.
 - **No grey placeholder bars anywhere.** If a frame needs small type, it is real Arabic.
-- **Motion floor:** above 1.6 change events per second, and every shot has one thing moving the eye.
+- **Movement is motivated:** every shot moves the eye for a reason the story gives it. A deliberate hold is allowed;
+  a template rate is not.
 - **The door is a motif, not a scene.** It opens the piece and closes it. No single visual carries the
   whole film.
 - **Nothing is cropped.** Not the door, not the type, nothing.
