@@ -1,60 +1,71 @@
-# Contradictions found in the owner's audit, 15 Dec 2026
+# Contradictions found in the owner's audit, and how each was resolved
 
-Recorded because the owner found them himself, and because each one is a way the repository could tell an agent
-to do the wrong thing. Every quote below was checked against the file at the time of writing.
+A contradiction gets resolved, not documented. Each entry states the problem, the exact evidence, and the change
+that removed it.
 
-## 1. SKILL.md forbids violet, and the codebase is built on it
+## 1. SKILL.md forbade violet while the codebase is built on it - RESOLVED
 
-- `SKILL.md` line 37, under Rules: "**No violet. No purple. No brand gradient.**"
-- `colours.ts` lines 24-26 define it: `violet: { hex: '#6C3BFF', name: 'Violet' }`.
-- `theme.ts` line 35 exports it: `violet: COLOURS.violet.hex`.
-- `reel.jsx` line 6 imports and uses it: `const { paper: PAPER, ink: N, violet: V, ... } = PALETTE;`.
-- `SKILL.md` contradicts itself as well: line 231 says "Violet and sheen are history, not rules: both were tried
-  and rejected on sight."
+Evidence: `SKILL.md` line 37 said "No violet. No purple. No brand gradient."; `colours.ts` lines 24-26 define
+`violet: { hex: '#6C3BFF', name: 'Violet' }`; `theme.ts` line 35 exports it; `reel.jsx` line 6 destructures
+`violet: V` from `PALETTE`. `SKILL.md` also contradicted itself at line 231, where violet was "history, not rules".
 
-Status: not changed. `SKILL.md` is now marked superseded and is not instruction, so the conflict is historical.
-The palette stays as the brand defines it. If violet is genuinely out, that is a brand decision for the owner,
-not something to be settled by deleting a hex value.
+Resolution: the rule existed only in `SKILL.md`, and `SKILL.md` is now out of every discovery path, at
+`docs/history/SKILL-pre-v21.md`. The palette is authoritative, because V21-POLICY requires the official palette
+from the live repository. `npm run verify:brand` asserts all six anchors, violet included.
 
-## 2. The README described a font gate that does not exist
+## 2. The README described a font gate that never existed - RESOLVED, and the gate now exists
 
-- `README.md`, Fonts section: "`components/FontGate.tsx` fails the render when the face the composition
-  actually uses does not measure as Alexandria."
-- There is no `components/FontGate.tsx` in the tree, and none in git history: `git log --all -- components/FontGate.tsx`
-  returns nothing.
+Evidence: `README.md` said "`components/FontGate.tsx` fails the render when the face the composition actually uses
+does not measure as Alexandria". No such file exists in the tree or in git history.
 
-Status: fixed in `README.md`. It now says the gate does not exist, that nothing fails the render on a wrong face,
-and that checking the face is manual until a gate is written.
+Resolution: `scripts/verify-brand.mjs` is a real gate, run by `npm run verify:brand`. It reads the six palette
+anchors out of `colours.ts`, resolves the font file named in `theme.ts`, parses that file's sfnt name table and
+fails unless the family it declares is Alexandria, and checks `VOICE-IDENTITY.md` still records Gemini TTS,
+`gemini-3.8-flash-tts` and `Sadachbia`. Exit 1 means nothing renders. Tested: 10 checks pass.
 
-## 3. The README said the narration is not in the repo, while it is
+## 3. The README said the narration was not in the repo, while it is - RESOLVED
 
-- `README.md` said: "The narration masters are **not** in this repository."
-- `assets/audio/` holds `t03.wav` (624,080 bytes, the voice take), `outro.wav` (224,720 bytes, the close) and
-  `sfx.wav` (2,346,164 bytes, the generated bed).
+Evidence: `README.md` said "The narration masters are **not** in this repository", while `assets/audio/` holds
+`t03.wav` (624,080 bytes, the voice), `outro.wav` (224,720 bytes, the close) and `sfx.wav` (2,346,164 bytes).
 
-Status: fixed in `README.md`. It now separates the two facts: the final masters are not in the repo, and two
-narration takes always have been, kept as the record of the cuts they belong to.
+Resolution: the README now separates the two facts. The final masters are not in the repo; two narration takes
+always have been, kept as the record of the cuts they belong to.
 
-## 4. A workflow rendered on push, with reel.jsx as its default entry
+## 4. A workflow rendered on push with reel.jsx as its default entry - RESOLVED
 
-- `.github/workflows/reel-render.yml` defaulted to `entry: reel.jsx`, `composition: Reel`, and triggered on
-  pushes touching `reel.jsx`, `components/**`, `theme.ts`, `colours.ts`, `scripts/**` and `rp.mjs`.
-- `.github/workflows/blender-render.yml` triggered on `blender/**`.
+Evidence: `.github/workflows/reel-render.yml` defaulted to `entry: reel.jsx`, `composition: Reel`, and fired on
+pushes touching `reel.jsx`, `components/**`, `theme.ts`, `colours.ts`, `scripts/**` and `rp.mjs`.
+`blender-render.yml` fired on `blender/**`.
 
-Status: both workflows are deleted on the owner's instruction, and they stay deleted. Nothing renders on push
-any more, and there is no default entry point that an agent could mistake for the production path.
+Resolution: both workflows are deleted and stay deleted. The npm scripts that used to render (`render:variants`,
+`render:variant`, `render:reel`, `sound`) now route to `scripts/no-engine.mjs`, which exits 1 with a message naming
+the active instruction and forbidding any fallback to the old compositions. Tested: `npm run render:reel` exits 1.
 
-## Two smaller ones found while doing this
+## 5. theme.ts loaded the font from a path Remotion cannot serve - RESOLVED
 
-- `README.md` "How to run it" names `rp.mjs` and `stills.mjs` as tools. Neither is in the tree: they were deleted
-  with the old production logic and were not in the owner's restore list. The README lines are left as they are
-  so the gap is visible rather than quietly tidied; restore those two files, or drop the lines, when the owner
-  decides.
-- `rec.mjs`, `rec2.mjs` and `rec3.mjs` import `playwright-core`, which is not in `package.json`. They were screen
-  recorders, kept for the record only.
+Evidence: `theme.ts` names `file: 'fonts/Alexandria-Variable.ttf'` and loads it through Remotion's `staticFile()`,
+which resolves inside `public/`. There was no `public/` directory, so the font would have failed at render.
 
-## What is active, for anyone reading this later
+Resolution: `public/fonts/` now holds the font and its OFL licence, and the gate fails if the file is missing from
+`public/` even when a copy exists at the root.
 
-`media-os/CREATIVE/V21-POLICY.md` and `.roo/skills/creative-director/` are the creative instruction. `SKILL.md`
-at the root is marked superseded. `references/motion-patterns.md` is an optional, non-binding library. `reel.jsx`,
-`variants.jsx`, `accents.jsx`, `videos/v3-v5.jsx` and `motion/` are historical examples, not templates.
+## 6. Restored code imported a dependency that is not installed - RESOLVED
+
+Evidence: `rec.mjs`, `rec2.mjs` and `rec3.mjs` import `playwright-core`, which is not in `package.json`.
+
+Resolution: those three are screen recorders and part of the old engine. They now live under `docs/history/engine/`,
+outside the active system, so `package.json` carries no dependency for them. If the replacement engine needs screen
+capture, add it then, with the dependency.
+
+## 7. The README named tools that are not in the tree - RESOLVED
+
+Evidence: `README.md` described `rp.mjs` and `stills.mjs`, neither of which exists. They were deleted with the old
+production logic and were not in the owner's restore list.
+
+Resolution: the README file map and its "How to run it" block now describe what is actually here.
+
+## What is active
+
+`media-os/CREATIVE/V21-POLICY.md` and `.roo/skills/creative-director/` are the creative instruction. `docs/history/`
+holds the old doctrine and the old engine as history and is not discovered by the Roo configuration. There is no
+render path in the repository today, and `npm run render:*` fails on purpose.

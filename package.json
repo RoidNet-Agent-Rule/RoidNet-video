@@ -5,10 +5,11 @@
   "description": "Remotion compositions for RoidNet vertical videos",
   "type": "module",
   "scripts": {
-    "render:variants": "node variants-render.mjs 1 2 3 4 5 6 7 8 9 10",
-    "render:variant": "node variants-render.mjs",
-    "render:reel": "node reel-render.mjs",
-    "sound": "python3 scripts/sfx.py"
+    "verify:brand": "node scripts/verify-brand.mjs",
+    "render:variants": "node scripts/no-engine.mjs",
+    "render:variant": "node scripts/no-engine.mjs",
+    "render:reel": "node scripts/no-engine.mjs",
+    "sound": "node scripts/no-engine.mjs"
   },
   "dependencies": {
     "@mantine/core": "^9.9.1",

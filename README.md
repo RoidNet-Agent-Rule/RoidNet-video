@@ -14,38 +14,35 @@ Everything here is deterministic: the same source renders the same frames. Nothi
 ## What is in it
 
 ```
-SKILL.md                THE doctrine for motion work. Read this first; where it and a numbered file disagree, this wins
-references/motion-patterns.md   the transition library, easings and Arabic type rules SKILL.md reads before any shot list
+media-os/CREATIVE/V21-POLICY.md   the active creative instruction. Read this first
+media-os/CREATIVE/PRODUCTION-STANDARD.md   the production standard V21-POLICY points at
+.roo/skills/creative-director/    the creative director skill, the Roo discovery path
 colours.ts              the locked palette, single source of truth
-theme.ts                the two font variables + the palette the compositions read
-variants.jsx            the ten background variants, one composition, prop v = 1..10
-reel.jsx                the full 40s topic piece, eleven beats, five registers
-variants-render.mjs     renders any subset of the ten variants
-reel-render.mjs         renders the reel, in frame ranges
-hookB-render.mjs        renders the reel with the alternate opening
-scripts/sfx.py          synthesizes the whole sound bed to WAV, no assets needed
+theme.ts                the two font variables + the palette
 fonts/                  Alexandria, with its OFL licence file
 assets/logo/            the wordmark + where it appears
-assets/images/          the real capture and its magnified crop used by the reel
-assets/clips/           three silent 780x1688 screen recordings of roidnet.com, made by rec2.mjs
-                        (normal load, a scroll pass, and one throttled to 400ms / 400KB/s)
-rec2.mjs                records roidnet.com through Chrome DevTools Protocol with a real cursor
-stills.mjs              pulls any number of stills out of the rendered mp4
-rp.mjs                  renders a frame range to a segment, for joining in parts
-DECISIONS.md            settled series decisions, each one a rule (D1: the voice is Sadachbia)
+assets/images/          the real capture and its magnified crop
+assets/clips/           three silent 780x1688 screen recordings of roidnet.com
 assets/patterns/        background patterns as our own CSS and SVG, offline
-assets/audio/           the audio masters for the cut: t03.wav the voice, outro.wav the close, sfx.wav the bed
+assets/audio/           audio: t03.wav the voice take, outro.wav the close, sfx.wav the generated bed
+assets/reference/       the owner-approved reference ad
+DECISIONS.md            settled series decisions, each one a rule (D1: the voice is Sadachbia)
+scripts/verify-brand.mjs  fails loudly if the palette, the font or the voice identity drift
+docs/history/           the old engine and the pre-V21 doctrine, kept as history. Not instruction, not discovered
 ```
 
 ## How to run it
 
 ```bash
 npm install
-export CHROME_BIN=$(which google-chrome)   # or chromium / headless_shell
-npm run render:variants                    # all ten background variants
-npm run render:variant -- 7                # just one
-npm run render:reel -- 1 video 40 0 599    # frames 0-599 of the reel
+npm run verify:brand                       # palette, font and voice identity must pass
+npm run render:reel                        # FAILS ON PURPOSE: no engine exists yet
 ```
+
+There is no render path in this repository today. The old engine was removed as production logic on 2026-12-15
+and its files are kept under `docs/history/engine/` as history. The `render:*` scripts and `npm run sound` are
+wired to fail loudly rather than fall back to the old compositions, so a missing engine stops the work instead
+of silently producing the old look.
 
 Each runner writes an mp4 next to the project. Frames are rendered at 720x1280 and scaled 1.5x on output, so the master is 1080x1920.
 
@@ -58,13 +55,13 @@ ffmpeg -i reel-video.mp4 -i voice.wav -i close.wav -i sfx.wav \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest out.mp4
 ```
 
-Then run the loudness pass from the sound section of `SKILL.md`: two-pass loudnorm to -14 LUFS, true peak at or under -1 dBTP.
+Then run the loudness pass recorded in `docs/history/SKILL-pre-v21.md` (history): two-pass loudnorm to -14 LUFS, true peak at or under -1 dBTP.
 
 ## Adding a new video
 
 1. Pick the hook first. Score five candidates, build only the winner. The scoring rules live outside this repo; the short version is: specific beats big, one idea, the title is confirmed in the first sentence, never open with who you are.
 2. Write the beats as a table, one row per spoken clause. Duration comes from the voice, not from a template.
-3. Choose the registers from `SKILL.md`. Two or more per piece, one palette, one type family, one rhythm.
+3. Choose the registers per episode from `media-os/CREATIVE/V21-POLICY.md` and that episode's reference study. One palette, one type family, and no rhythm imposed across episodes.
 4. Build it in a new composition file, import `display`, `hero`, `fontFaceCss` and `PALETTE` from `theme.ts`. No hex value and no font name inside the composition.
 5. Render, extract frames, look at them, fix, re-render. Then mux the voice, then loudnorm.
 6. Deliver a master plus a frame sheet. Nothing is published from this repo.
@@ -94,19 +91,12 @@ licence file sits beside the binary in `fonts/`, SIL OFL 1.1 from Google Fonts.
 Two workflows render on a runner, so nobody needs a local Chrome or a local Blender.
 
 `reel-render` splits a composition into equal frame ranges, renders the segments in parallel, and joins
-them into one mp4. A new scene needs no workflow edit: drop the scene file in the repo and dispatch with
-its name.
+them into one mp4.
 
-    gh workflow run reel-render.yml -f entry=reel-v2.jsx -f composition=ReelV2
-    gh workflow run reel-render.yml -f segments=6
-
-`entry` defaults to `reel.jsx` and `composition` to `Reel`, so a plain push to `reel.jsx`, `components/`,
-`theme.ts`, `colours.ts`, `scripts/` or `rp.mjs` renders the current reel with no arguments. The mp4 lands
-in the run's artifacts as `reel-mp4`, and each segment as `reel-segment-<i>`.
-
-`blender-render` runs headless Blender 4.4.3 with ffmpeg installed in the job and uploads `blender-test`.
-Measured on a 2-core runner at 720x1280: 17.8 s per frame at 16 samples, 29.0 s at 24. The defaults are
-24 frames at 16 samples, about 7 minutes; a 25-minute job holds about 80 frames at 16 samples or 49 at 24.
+Both workflows, `reel-render.yml` and `blender-render.yml`, are deleted. They were the automatic render path: the
+first defaulted to `entry: reel.jsx`, `composition: Reel`, and fired on pushes to `reel.jsx`, `components/`,
+`theme.ts`, `colours.ts`, `scripts/` and `rp.mjs`. Nothing renders on push any more, and nothing falls back to an
+old composition. When the replacement engine exists, its workflow is written then, with no default entry.
 
 ## What is deliberately not here
 

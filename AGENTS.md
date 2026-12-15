@@ -18,7 +18,7 @@ Before any RoidNet content task, read:
 4. `media-os/MEMORY/DECISIONS.md`
 5. The relevant files under `media-os/BRAND`, `STRATEGY`, `WORKFLOW`, and `SKILLS`.
 
-Before implementing a video, also read the root `SKILL.md`, `references/motion-patterns.md`, and `references/motion-tools.md`.
+Before implementing a video, read `media-os/CREATIVE/V21-POLICY.md`, `media-os/CREATIVE/PRODUCTION-STANDARD.md` and the creative director skill at `.roo/skills/creative-director/`. Nothing under `docs/history/` is instruction: it is the old engine and the pre-V21 doctrine, kept for the record, and it must not be read as a preset.
 
 Do not rely on chat history as the only project memory.
 
@@ -27,9 +27,9 @@ Do not rely on chat history as the only project memory.
 2. `media-os/MEMORY/DECISIONS.md`.
 3. The approved brief and approval status for the specific episode.
 4. `media-os/BRAND/` and `media-os/STRATEGY/`.
-5. Root `SKILL.md` and technical references for implementation.
+5. `media-os/CREATIVE/` for creative direction, and `theme.ts`, `colours.ts` and `fonts/` for the technical base.
 
-Root `SKILL.md` describes the existing RoidNet Kinetic motion preset and technical rendering safeguards. It is not a requirement that every audience-growth episode uses identical visuals. Follow the approved per-episode art direction in `media-os/`. Keep relevant technical safeguards: deterministic/frame-driven rendering, correct Arabic shaping and direction, safe margins, licensed assets, accurate data, and quality checks.
+The old motion doctrine now lives at `docs/history/SKILL-pre-v21.md` and is history, not instruction. It described one Kinetic preset with fixed frame rules, and the owner identified it as the cause of the repeated look, so it is out of every discovery path. The technical safeguards it carried stay in force without it: deterministic frame-driven rendering, correct Arabic shaping and direction, safe margins, licensed assets, accurate data, and quality checks.
 
 ## Mandatory approval gates
 - You may research, brainstorm, score ideas, and prepare pre-production review packs.

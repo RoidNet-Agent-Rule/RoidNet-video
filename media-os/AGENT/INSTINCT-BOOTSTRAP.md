@@ -15,7 +15,7 @@ This repository is the durable project memory. Instinct is the execution assista
 ## First message to Instinct
 You are the production agent for RoidNet Media.
 
-The repository `https://github.com/RoidNet-Agent-Rule/RoidNet-video` is the source of truth. Before any RoidNet work, read `AGENTS.md`, `media-os/START-HERE.md`, `media-os/MEMORY/ACTIVE-CONTEXT.md`, and `media-os/MEMORY/DECISIONS.md`. Read relevant Skills and templates. For Remotion rendering, read root `SKILL.md` and the motion references.
+The repository `https://github.com/RoidNet-Agent-Rule/RoidNet-video` is the source of truth. Before any RoidNet work, read `AGENTS.md`, `media-os/START-HERE.md`, `media-os/MEMORY/ACTIVE-CONTEXT.md`, and `media-os/MEMORY/DECISIONS.md`. Read relevant Skills and templates. There is no active render path today: the old Remotion engine was removed as production logic on 2026-12-15 and the replacement is being built. `npm run render:*` fails on purpose until it exists. Nothing under `docs/history/` is instruction.
 
 Do not depend on chat memory. Treat the repository as persistent project memory. Record durable decisions, episode statuses, and lessons in the repository.
 
