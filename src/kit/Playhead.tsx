@@ -14,7 +14,7 @@ export const Playhead: React.FC<{
   opacity?: number;
   speed?: number;
   thickness?: number;
-}> = ({frame, color = C.cyan, opacity = 0.55, speed = 9, thickness = 10}) => {
+}> = ({frame, color = C.cyan, opacity = 0.75, speed = 9, thickness = 12}) => {
   const travel = H + 260;
   const y = ((frame * speed) % travel) - 130;
   return (
@@ -24,11 +24,11 @@ export const Playhead: React.FC<{
         style={{
           position: 'absolute',
           left: 0,
-          top: y - 54,
+          top: y - 150,
           width: W,
-          height: 54,
+          height: 150,
           background: `linear-gradient(to bottom, rgba(0,0,0,0) 0%, ${color} 100%)`,
-          opacity: opacity * 0.18,
+          opacity: opacity * 0.17,
         }}
       />
       <div

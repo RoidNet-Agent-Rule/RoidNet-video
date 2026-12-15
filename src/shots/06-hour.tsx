@@ -89,7 +89,7 @@ export const Hour: React.FC = () => {
         </div>
       </div>
 
-      {f < 96 ? <Playhead frame={f} opacity={0.5} /> : null}
+      {f < 133 ? <Playhead frame={f} opacity={0.4} /> : null}
       <Grain frame={f} opacity={0.14} />
     </AbsoluteFill>
   );
